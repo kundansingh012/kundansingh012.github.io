@@ -1,0 +1,93 @@
+/* Design tokens: colour, type, spacing. */
+:root {
+  /* Colour: Ember on creamy grey. The old Ember theme's fonts, accent and drawing-sheet details on a
+     light warm-grey page; the old dark Ember survives as the one dark band and the footer's night.
+     Earlier sets: scratchpad/tokens.ember.css (dark), scratchpad/tokens.sky.css (blue). */
+  --bg-primary: #ECE9E2;
+  --bg-surface: #F6F4EF;
+  --bg-raised: #E1DDD4;
+  --text-primary: #1C1712;
+  --text-secondary: #3D352D;
+  --text-muted: #675D52;
+  --accent: #C2560A;
+  --accent-deep: #9A3F06;
+  --accent-ink: #FFFFFF;
+  --rule: rgb(28 23 18 / 0.12);
+  --rule-strong: rgb(28 23 18 / 0.26);
+  --light-shaft: rgb(194 86 10 / 0.07);
+  --light-pool: rgb(194 86 10 / 0.12);
+  --grid-line: rgb(28 23 18 / 0.05);
+  --nav-bg: rgb(236 233 226 / 0.92);
+  --scrim: rgb(28 23 18 / 0.55);
+  --shadow: rgb(28 23 18 / 0.3);
+  /* The contrasting band (What I bring): the old dark Ember */
+  --paper: #17100C;
+  --paper-ink: #F5EDE4;
+  --paper-muted: #B9AC9F;
+  --paper-rule: rgb(245 237 228 / 0.16);
+  --paper-mark: #F7A23D;
+  --paper-tint: rgb(245 237 228 / 0.05);
+  /* Footer sky: ember dusk to night */
+  --sky-day-top: #6E3412;
+  --sky-day-mid: #B8602A;
+  --sky-day-low: #F0B26A;
+  --sky-night-top: #0E0906;
+  --sky-night-mid: #22150D;
+  --sky-night-low: #4A2512;
+  --hill-day: #3A2A1E;
+  --hill-night: #110B07;
+  --sky-ink: #FFF5EA;
+  /* Diagram colours on project pages: blue tape and water, UV lamp */
+  --tape-blue: #3B82C4;
+  --uv-violet: #8E6BF0;
+
+  /* Type: Archivo display, IBM Plex Sans body, IBM Plex Mono labels */
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Fluid type scale, 375px to 1440px */
+  --text-xs: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --text-sm: clamp(0.9375rem, 0.91rem + 0.12vw, 1rem);
+  --text-base: clamp(1rem, 0.97rem + 0.15vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1.06rem + 0.3vw, 1.375rem);
+  --text-xl: clamp(1.375rem, 1.24rem + 0.6vw, 1.875rem);
+  --text-2xl: clamp(1.75rem, 1.45rem + 1.3vw, 2.875rem);
+  --text-3xl: clamp(2.25rem, 1.7rem + 2.4vw, 4.25rem);
+  --text-display: clamp(2.75rem, 1.6rem + 4.9vw, 6.5rem);
+
+  --leading-tight: 1.02;
+  --leading-snug: 1.2;
+  --leading-body: 1.6;
+
+  /* Spacing: 4px base, fluid at the larger steps */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: clamp(2rem, 1.6rem + 1.6vw, 3rem);
+  --space-2xl: clamp(3rem, 2.2rem + 3.2vw, 5rem);
+  --space-3xl: clamp(4.5rem, 3rem + 6vw, 9rem);
+
+  /* Layout */
+  --container: 100%;  /* fluid: content runs to the gutters at every width */
+  --gutter: clamp(1.25rem, 0.25rem + 4vw, 6rem);
+  --column-gap: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  /* Simulation panels (ball-beam page): the drawing code reads these names, from the first portfolio.
+     The rig and the chart sit on the dark paper, so ink is the light paper ink. */
+  --color-paper: #17100C;
+  --color-paper-3: #2A1E16;
+  --color-ink: #F5EDE4;
+  --color-ink-2: #D9CCBF;
+  --color-muted: #B9AC9F;
+  --color-rule: rgb(245 237 228 / 0.24);
+  --color-rule-2: rgb(245 237 228 / 0.12);
+  --color-accent: #F7A23D;
+  --color-accent-deep: #C2560A;
+  --color-accent-wash: rgb(247 162 61 / 0.14);
+  --font-outlier: var(--font-mono);
+
+}

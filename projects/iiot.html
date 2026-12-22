@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor fault monitoring with IIoT, Kundan Singh Shekhawat</title>
+<meta name="description" content="Predictive maintenance on a budget: an Arduino Nano 33 IoT measures motor vibration, sends features over MQTT, and an SVM flags soft-foot or misalignment. Factories use the same idea to fix pumps, fans and conveyors before they fail.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<script src="anim.js" defer></script>
+<script src="../js/explore.js" defer></script>
+<script src="../js/nav.js" defer></script>
+</head>
+<body class="project-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="container">
+    <nav class="nav__bar" aria-label="Main">
+      <a class="wordmark" href="../index.html">Kundan Singh Shekhawat</a>
+      <ul class="nav__links">
+        <li class="nav__item" data-menu><a class="nav__top" href="../index.html#work">Projects</a><button type="button" class="nav__more" aria-expanded="false" aria-controls="menu-work" aria-label="Projects menu"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="nav__menu" id="menu-work"><ul class="nav__list nav__list--two"><li><a href="ball-beam.html"><span class="nav__mi">Ball and beam</span><span class="nav__ms">Control systems, individual project</span></a></li><li><a href="thesis.html"><span class="nav__mi">Swarm positioning</span><span class="nav__ms">Robotics, master’s thesis</span></a></li><li><a href="lane.html"><span class="nav__mi">Lane robot</span><span class="nav__ms">Vision and robot design</span></a></li><li><a href="ros2.html"><span class="nav__mi">ROS 2 rover</span><span class="nav__ms">Robotics, team of three</span></a></li><li><a href="iiot.html"><span class="nav__mi">Motor monitoring</span><span class="nav__ms">IIoT and machine learning, team project</span></a></li><li><a href="plc.html"><span class="nav__mi">Stormwater PLC</span><span class="nav__ms">Industrial automation</span></a></li><li><a href="abb.html"><span class="nav__mi">ABB arm</span><span class="nav__ms">Industrial robotics</span></a></li><li><a href="eeg.html"><span class="nav__mi">EEG rover</span><span class="nav__ms">Biosignals, teaching build</span></a></li></ul><a class="nav__all" href="../index.html#work">All projects</a></div></li>
+        <li class="nav__item" data-menu><a class="nav__top" href="../index.html#bring">What I bring</a><button type="button" class="nav__more" aria-expanded="false" aria-controls="menu-bring" aria-label="What I bring menu"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="nav__menu" id="menu-bring"><ul class="nav__list "><li><a href="../index.html#skill-mechanical"><span class="nav__mi">Mechanical design and CAD</span></a></li><li><a href="../index.html#skill-controls"><span class="nav__mi">Control and system identification</span></a></li><li><a href="../index.html#skill-robotics"><span class="nav__mi">Robot software and navigation</span></a></li><li><a href="../index.html#skill-embedded"><span class="nav__mi">Embedded systems and firmware</span></a></li><li><a href="../index.html#skill-vision"><span class="nav__mi">Machine learning and vision</span></a></li><li><a href="../index.html#skill-automation"><span class="nav__mi">PLC and industrial automation</span></a></li><li><a href="../index.html#skill-medical"><span class="nav__mi">Medical device development and quality</span></a></li></ul><a class="nav__all" href="../index.html#bring">All skills</a></div></li>
+        <li class="nav__item" data-menu><a class="nav__top" href="../index.html#experience">Experience</a><button type="button" class="nav__more" aria-expanded="false" aria-controls="menu-experience" aria-label="Experience menu"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="nav__menu" id="menu-experience"><ul class="nav__list "><li><a href="../index.html#exp-prenten"><span class="nav__mi">Robotics engineer</span><span class="nav__ms">Prenten Robotics, 2026 to now</span></a></li><li><a href="../index.html#exp-nsw"><span class="nav__mi">Rehabilitation engineering intern</span><span class="nav__ms">NSW Health, 2026</span></a></li><li><a href="../index.html#exp-robothink"><span class="nav__mi">STEM and coding educator</span><span class="nav__ms">Robothink, 2025 to 2026</span></a></li><li><a href="../index.html#exp-syrma"><span class="nav__mi">Assistant manager, product design</span><span class="nav__ms">Syrma Johari Medtech, 2023 to 2025</span></a></li><li><a href="../index.html#exp-neuro"><span class="nav__mi">Senior executive, product development</span><span class="nav__ms">NeuroEquilibrium, 2022 to 2023</span></a></li><li><a href="../index.html#exp-metal"><span class="nav__mi">Assistant design engineer</span><span class="nav__ms">Metallizing Equipment, 2019 to 2021</span></a></li></ul><a class="nav__all" href="../index.html#experience">The full timeline</a></div></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#certifications">Certifications</a></li>
+        <li class="nav__item nav__item--phone" data-menu><button type="button" class="nav__menubtn" aria-expanded="false" aria-controls="menu-all">Menu</button><div class="nav__menu nav__sheet" id="menu-all"><section class="nav__group"><h2 class="label">Projects</h2><ul class="nav__list nav__list--two"><li><a href="ball-beam.html"><span class="nav__mi">Ball and beam</span><span class="nav__ms">Control systems, individual project</span></a></li><li><a href="thesis.html"><span class="nav__mi">Swarm positioning</span><span class="nav__ms">Robotics, master’s thesis</span></a></li><li><a href="lane.html"><span class="nav__mi">Lane robot</span><span class="nav__ms">Vision and robot design</span></a></li><li><a href="ros2.html"><span class="nav__mi">ROS 2 rover</span><span class="nav__ms">Robotics, team of three</span></a></li><li><a href="iiot.html"><span class="nav__mi">Motor monitoring</span><span class="nav__ms">IIoT and machine learning, team project</span></a></li><li><a href="plc.html"><span class="nav__mi">Stormwater PLC</span><span class="nav__ms">Industrial automation</span></a></li><li><a href="abb.html"><span class="nav__mi">ABB arm</span><span class="nav__ms">Industrial robotics</span></a></li><li><a href="eeg.html"><span class="nav__mi">EEG rover</span><span class="nav__ms">Biosignals, teaching build</span></a></li></ul><a class="nav__all" href="../index.html#work">All projects</a></section><section class="nav__group"><h2 class="label">What I bring</h2><ul class="nav__list "><li><a href="../index.html#skill-mechanical"><span class="nav__mi">Mechanical design and CAD</span></a></li><li><a href="../index.html#skill-controls"><span class="nav__mi">Control and system identification</span></a></li><li><a href="../index.html#skill-robotics"><span class="nav__mi">Robot software and navigation</span></a></li><li><a href="../index.html#skill-embedded"><span class="nav__mi">Embedded systems and firmware</span></a></li><li><a href="../index.html#skill-vision"><span class="nav__mi">Machine learning and vision</span></a></li><li><a href="../index.html#skill-automation"><span class="nav__mi">PLC and industrial automation</span></a></li><li><a href="../index.html#skill-medical"><span class="nav__mi">Medical device development and quality</span></a></li></ul><a class="nav__all" href="../index.html#bring">All skills</a></section><section class="nav__group"><h2 class="label">Experience</h2><ul class="nav__list "><li><a href="../index.html#exp-prenten"><span class="nav__mi">Robotics engineer</span><span class="nav__ms">Prenten Robotics, 2026 to now</span></a></li><li><a href="../index.html#exp-nsw"><span class="nav__mi">Rehabilitation engineering intern</span><span class="nav__ms">NSW Health, 2026</span></a></li><li><a href="../index.html#exp-robothink"><span class="nav__mi">STEM and coding educator</span><span class="nav__ms">Robothink, 2025 to 2026</span></a></li><li><a href="../index.html#exp-syrma"><span class="nav__mi">Assistant manager, product design</span><span class="nav__ms">Syrma Johari Medtech, 2023 to 2025</span></a></li><li><a href="../index.html#exp-neuro"><span class="nav__mi">Senior executive, product development</span><span class="nav__ms">NeuroEquilibrium, 2022 to 2023</span></a></li><li><a href="../index.html#exp-metal"><span class="nav__mi">Assistant design engineer</span><span class="nav__ms">Metallizing Equipment, 2019 to 2021</span></a></li></ul><a class="nav__all" href="../index.html#experience">The full timeline</a></section><section class="nav__group"><a class="nav__all" href="../index.html#skills">Skills</a></section><section class="nav__group"><a class="nav__all" href="../index.html#certifications">Certifications</a></section></div></li>
+        <li><a class="btn" href="../index.html#contact">Contact me</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="proj">
+  <div class="container">
+    <p class="crumb label"><a href="../index.html#work">All projects</a></p>
+    <div class="proj__top">
+      <header class="proj__head">
+        <p class="label proj__kind">IIoT and machine learning, team project</p>
+        <h1>Motor fault monitoring with IIoT</h1>
+        <p class="proj__line">Predictive maintenance on a budget: an Arduino Nano 33 IoT measures motor vibration, sends features over MQTT, and an SVM flags soft-foot or misalignment. Factories use the same idea to fix pumps, fans and conveyors before they fail.</p>
+        <div class="actions"><a class="btn btn--quiet" href="https://github.com/kundansingh012/Engineering-Project/tree/main/IIOT%20-%20Condition%20Monitoring%20Of%20An%20Electric%20Motor">Code and report on GitHub</a><a class="btn btn--quiet" href="https://github.com/kundansingh012/Engineering-Project/tree/main/IIOT%20-%20Condition%20Monitoring%20Of%20An%20Electric%20Motor/Paper-ICST2026-motor-monitoring.pdf">Read the paper</a></div>
+      </header>
+      <figure class="proj__lead">
+        <img src="../images/work/iiot/testbench.webp" width="700" height="933" alt="Motor testbench with the Arduino sensor node on a breadboard">
+        <figcaption class="label">Motor testbench with the Arduino sensor node on a breadboard</figcaption>
+      </figure>
+    </div>
+    <dl class="proj__facts"><div><dt class="label">My part</dt><dd>Team member and co-author of the ICST 2026 paper</dd></div><div><dt class="label">Skills</dt><dd>IIoT, MQTT, Node-RED, vibration analysis, Python, scikit-learn</dd></div><div><dt class="label">Course</dt><dd>ENGG8201 Internet of Things Systems Design, Macquarie</dd></div><div><dt class="label">Tools</dt><dd>Arduino Nano 33 IoT, MQTT, Node-RED, ThingSpeak, Python, scikit-learn</dd></div></dl>
+    <ul class="proj__nums"><li><p class="pnum">95.0%</p><p>fault classification accuracy with an SVM, against 90.6% for logistic regression</p></li><li><p class="pnum">6 values</p><p>sent every 20 s instead of a raw vibration stream, computed on the node</p></li><li><p class="pnum">ICST 2026</p><p>conference paper accepted, which I co-authored</p></li></ul>
+
+
+    <div class="proj__body">
+      <section class="proj__sec" aria-labelledby="did">
+        <h2 id="did">What I did</h2>
+        <ul class="ticks"><li>Built and tested the sensor node with the team: vibration, current, temperature and speed</li><li>Collected data under four motor conditions on the testbench</li><li>Co-authored the paper “A Low-Cost IIoT Multi-Sensor Platform for Real-Time Electric Motor Fault Detection”</li></ul>
+      </section>
+      <section class="proj__sec" aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <div class="prose"><p>An Arduino Nano 33 IoT reads its onboard IMU, a temperature sensor, a current shunt and a Hall speed sensor. Every 20 seconds it computes RMS and crest factor for each vibration axis.</p><p>Values go over MQTT to a Node-RED dashboard and a Python classifier, and to ThingSpeak for long-term storage. Hall pulses within 50 ms of the last one are rejected as noise.</p><p>Current and temperature barely changed between faults, so the classifier uses only the six vibration features.</p>
+          <figure class="anim" data-anim="iiot">
+            <div class="anim__stage"></div>
+            <figcaption class="label">The three motor conditions the classifier tells apart from vibration features.</figcaption>
+            <button type="button" class="anim__replay" data-replay hidden>Replay</button>
+          </figure>
+        </div>
+      </section>
+      <section class="proj__sec" aria-labelledby="res">
+        <h2 id="res">Results</h2>
+        <table class="results"><tbody><tr><th scope="row">SVM, RBF kernel</th><td>95.0% accuracy, macro F1 0.95</td></tr><tr><th scope="row">Logistic regression</th><td>90.6% accuracy, macro F1 0.91</td></tr><tr><th scope="row">Most common error</th><td>a fault called healthy: 8 times for the SVM, 15 for logistic regression</td></tr><tr><th scope="row">Test set</th><td>201 feature vectors across three classes</td></tr></tbody></table>
+      </section>
+      <section class="proj__sec" aria-labelledby="lim">
+        <h2 id="lim">Limitations and next steps</h2>
+        <ul class="ticks ticks--quiet"><li>The IMU sits on a breadboard beside the motor, not on its housing</li><li>One motor, a narrow speed range and two introduced faults</li><li>Next: direct mounting, more fault types and TinyML on the node</li></ul>
+      </section>
+    </div>
+
+    <section class="gallery" aria-labelledby="fig">
+      <h2 id="fig">Figures from the project</h2>
+      <div class="gallery__grid"><figure class="gallery__item"><img src="../images/work/iiot/architecture.webp" width="1100" height="1108" loading="lazy" alt="Communication architecture: sensors to Arduino, then MQTT to Node-RED and HTTP to ThingSpeak"><figcaption class="label">Communication architecture: sensors to Arduino, then MQTT to Node-RED and HTTP to ThingSpeak</figcaption></figure><figure class="gallery__item gallery__item--wide"><img src="../images/work/iiot/confusion-matrices.webp" width="1300" height="597" loading="lazy" alt="Confusion matrices for the SVM and logistic regression classifiers"><figcaption class="label">Confusion matrices for the SVM and logistic regression classifiers</figcaption></figure><figure class="gallery__item"><img src="../images/work/iiot/feature-boxplots.webp" width="1100" height="889" loading="lazy" alt="Boxplots of each measured feature by class"><figcaption class="label">Boxplots of each measured feature by class</figcaption></figure><figure class="gallery__item"><img src="../images/work/iiot/live-dashboard.webp" width="1100" height="739" loading="lazy" alt="Real-time dashboard showing a detected misalignment with confidence scores"><figcaption class="label">Real-time dashboard showing a detected misalignment with confidence scores</figcaption></figure><figure class="gallery__item"><img src="../images/work/iiot/pca-projection.webp" width="1008" height="780" loading="lazy" alt="PCA projection of the six standardised vibration features"><figcaption class="label">PCA projection of the six standardised vibration features</figcaption></figure><figure class="gallery__item"><img src="../images/work/iiot/wiring-diagram.webp" width="793" height="503" loading="lazy" alt="Wiring diagram of the sensor node"><figcaption class="label">Wiring diagram of the sensor node</figcaption></figure></div>
+    </section>
+
+    <nav class="pager" aria-label="More projects">
+      <a href="ros2.html"><span class="label">Previous project</span>ROS 2 delivery rover</a>
+      <a href="plc.html"><span class="label">Next project</span>Stormwater harvesting PLC</a>
+    </nav>
+  </div>
+</main>
+<footer class="footer footer--slim">
+  <div class="container footer__slim">
+    <p>Kundan Singh Shekhawat, mechatronics engineer, Sydney</p>
+    <a href="../index.html#contact">Get in touch</a>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ball-beam balancing with cascaded PID, Kundan Singh Shekhawat</title>
+<meta name="description" content="Cascaded PID control on a Teensy 4.0, tuned against a MATLAB model I built from my own bench tests of the motor. The same balance-an-unstable-system problem sits behind drone stabilisers, camera gimbals and self-balancing robots.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<script src="anim.js" defer></script>
+<script src="../js/explore.js" defer></script>
+<script src="../js/nav.js" defer></script>
+</head>
+<body class="project-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="container">
+    <nav class="nav__bar" aria-label="Main">
+      <a class="wordmark" href="../index.html">Kundan Singh Shekhawat</a>
+      <ul class="nav__links">
+        <li class="nav__item" data-menu><a class="nav__top" href="../index.html#work">Projects</a><button type="button" class="nav__more" aria-expanded="false" aria-controls="menu-work" aria-label="Projects menu"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="nav__menu" id="menu-work"><ul class="nav__list nav__list--two"><li><a href="ball-beam.html"><span class="nav__mi">Ball and beam</span><span class="nav__ms">Control systems, individual project</span></a></li><li><a href="thesis.html"><span class="nav__mi">Swarm positioning</span><span class="nav__ms">Robotics, master’s thesis</span></a></li><li><a href="lane.html"><span class="nav__mi">Lane robot</span><span class="nav__ms">Vision and robot design</span></a></li><li><a href="ros2.html"><span class="nav__mi">ROS 2 rover</span><span class="nav__ms">Robotics, team of three</span></a></li><li><a href="iiot.html"><span class="nav__mi">Motor monitoring</span><span class="nav__ms">IIoT and machine learning, team project</span></a></li><li><a href="plc.html"><span class="nav__mi">Stormwater PLC</span><span class="nav__ms">Industrial automation</span></a></li><li><a href="abb.html"><span class="nav__mi">ABB arm</span><span class="nav__ms">Industrial robotics</span></a></li><li><a href="eeg.html"><span class="nav__mi">EEG rover</span><span class="nav__ms">Biosignals, teaching build</span></a></li></ul><a class="nav__all" href="../index.html#work">All projects</a></div></li>
+        <li class="nav__item" data-menu><a class="nav__top" href="../index.html#bring">What I bring</a><button type="button" class="nav__more" aria-expanded="false" aria-controls="menu-bring" aria-label="What I bring menu"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="nav__menu" id="menu-bring"><ul class="nav__list "><li><a href="../index.html#skill-mechanical"><span class="nav__mi">Mechanical design and CAD</span></a></li><li><a href="../index.html#skill-controls"><span class="nav__mi">Control and system identification</span></a></li><li><a href="../index.html#skill-robotics"><span class="nav__mi">Robot software and navigation</span></a></li><li><a href="../index.html#skill-embedded"><span class="nav__mi">Embedded systems and firmware</span></a></li><li><a href="../index.html#skill-vision"><span class="nav__mi">Machine learning and vision</span></a></li><li><a href="../index.html#skill-automation"><span class="nav__mi">PLC and industrial automation</span></a></li><li><a href="../index.html#skill-medical"><span class="nav__mi">Medical device development and quality</span></a></li></ul><a class="nav__all" href="../index.html#bring">All skills</a></div></li>
+        <li class="nav__item" data-menu><a class="nav__top" href="../index.html#experience">Experience</a><button type="button" class="nav__more" aria-expanded="false" aria-controls="menu-experience" aria-label="Experience menu"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="nav__menu" id="menu-experience"><ul class="nav__list "><li><a href="../index.html#exp-prenten"><span class="nav__mi">Robotics engineer</span><span class="nav__ms">Prenten Robotics, 2026 to now</span></a></li><li><a href="../index.html#exp-nsw"><span class="nav__mi">Rehabilitation engineering intern</span><span class="nav__ms">NSW Health, 2026</span></a></li><li><a href="../index.html#exp-robothink"><span class="nav__mi">STEM and coding educator</span><span class="nav__ms">Robothink, 2025 to 2026</span></a></li><li><a href="../index.html#exp-syrma"><span class="nav__mi">Assistant manager, product design</span><span class="nav__ms">Syrma Johari Medtech, 2023 to 2025</span></a></li><li><a href="../index.html#exp-neuro"><span class="nav__mi">Senior executive, product development</span><span class="nav__ms">NeuroEquilibrium, 2022 to 2023</span></a></li><li><a href="../index.html#exp-metal"><span class="nav__mi">Assistant design engineer</span><span class="nav__ms">Metallizing Equipment, 2019 to 2021</span></a></li></ul><a class="nav__all" href="../index.html#experience">The full timeline</a></div></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#certifications">Certifications</a></li>
+        <li class="nav__item nav__item--phone" data-menu><button type="button" class="nav__menubtn" aria-expanded="false" aria-controls="menu-all">Menu</button><div class="nav__menu nav__sheet" id="menu-all"><section class="nav__group"><h2 class="label">Projects</h2><ul class="nav__list nav__list--two"><li><a href="ball-beam.html"><span class="nav__mi">Ball and beam</span><span class="nav__ms">Control systems, individual project</span></a></li><li><a href="thesis.html"><span class="nav__mi">Swarm positioning</span><span class="nav__ms">Robotics, master’s thesis</span></a></li><li><a href="lane.html"><span class="nav__mi">Lane robot</span><span class="nav__ms">Vision and robot design</span></a></li><li><a href="ros2.html"><span class="nav__mi">ROS 2 rover</span><span class="nav__ms">Robotics, team of three</span></a></li><li><a href="iiot.html"><span class="nav__mi">Motor monitoring</span><span class="nav__ms">IIoT and machine learning, team project</span></a></li><li><a href="plc.html"><span class="nav__mi">Stormwater PLC</span><span class="nav__ms">Industrial automation</span></a></li><li><a href="abb.html"><span class="nav__mi">ABB arm</span><span class="nav__ms">Industrial robotics</span></a></li><li><a href="eeg.html"><span class="nav__mi">EEG rover</span><span class="nav__ms">Biosignals, teaching build</span></a></li></ul><a class="nav__all" href="../index.html#work">All projects</a></section><section class="nav__group"><h2 class="label">What I bring</h2><ul class="nav__list "><li><a href="../index.html#skill-mechanical"><span class="nav__mi">Mechanical design and CAD</span></a></li><li><a href="../index.html#skill-controls"><span class="nav__mi">Control and system identification</span></a></li><li><a href="../index.html#skill-robotics"><span class="nav__mi">Robot software and navigation</span></a></li><li><a href="../index.html#skill-embedded"><span class="nav__mi">Embedded systems and firmware</span></a></li><li><a href="../index.html#skill-vision"><span class="nav__mi">Machine learning and vision</span></a></li><li><a href="../index.html#skill-automation"><span class="nav__mi">PLC and industrial automation</span></a></li><li><a href="../index.html#skill-medical"><span class="nav__mi">Medical device development and quality</span></a></li></ul><a class="nav__all" href="../index.html#bring">All skills</a></section><section class="nav__group"><h2 class="label">Experience</h2><ul class="nav__list "><li><a href="../index.html#exp-prenten"><span class="nav__mi">Robotics engineer</span><span class="nav__ms">Prenten Robotics, 2026 to now</span></a></li><li><a href="../index.html#exp-nsw"><span class="nav__mi">Rehabilitation engineering intern</span><span class="nav__ms">NSW Health, 2026</span></a></li><li><a href="../index.html#exp-robothink"><span class="nav__mi">STEM and coding educator</span><span class="nav__ms">Robothink, 2025 to 2026</span></a></li><li><a href="../index.html#exp-syrma"><span class="nav__mi">Assistant manager, product design</span><span class="nav__ms">Syrma Johari Medtech, 2023 to 2025</span></a></li><li><a href="../index.html#exp-neuro"><span class="nav__mi">Senior executive, product development</span><span class="nav__ms">NeuroEquilibrium, 2022 to 2023</span></a></li><li><a href="../index.html#exp-metal"><span class="nav__mi">Assistant design engineer</span><span class="nav__ms">Metallizing Equipment, 2019 to 2021</span></a></li></ul><a class="nav__all" href="../index.html#experience">The full timeline</a></section><section class="nav__group"><a class="nav__all" href="../index.html#skills">Skills</a></section><section class="nav__group"><a class="nav__all" href="../index.html#certifications">Certifications</a></section></div></li>
+        <li><a class="btn" href="../index.html#contact">Contact me</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="proj">
+  <div class="container">
+    <p class="crumb label"><a href="../index.html#work">All projects</a></p>
+    <div class="proj__top">
+      <header class="proj__head">
+        <p class="label proj__kind">Control systems, individual project</p>
+        <h1>Ball-beam balancing with cascaded PID</h1>
+        <p class="proj__line">Cascaded PID control on a Teensy 4.0, tuned against a MATLAB model I built from my own bench tests of the motor. The same balance-an-unstable-system problem sits behind drone stabilisers, camera gimbals and self-balancing robots.</p>
+        <div class="actions"><a class="btn" href="ball-beam-sim.html">Try the live simulation</a><a class="btn btn--quiet" href="#video">Watch the video</a><a class="btn btn--quiet" href="https://github.com/kundansingh012/Engineering-Project/tree/main/Ball-Beam%20Balancing%20with%20Cascaded%20PID%20Control">Code and report on GitHub</a></div>
+      </header>
+      <figure class="proj__lead">
+        <img src="../images/work/ball-beam/apparatus-labelled.webp" width="1558" height="1535" alt="Labelled ball-beam apparatus: Teensy 4.0, L298N driver, NeveRest gear motor, encoder, beam and linear displacement sensor">
+        <figcaption class="label">Labelled ball-beam apparatus: Teensy 4.0, L298N driver, NeveRest gear motor, encoder, beam and linear displacement sensor</figcaption>
+      </figure>
+    </div>
+    <dl class="proj__facts"><div><dt class="label">My part</dt><dd>All of it, hardware to software</dd></div><div><dt class="label">Skills</dt><dd>PID control, system identification, MATLAB modelling, embedded C++ on Teensy, KiCad, computer vision</dd></div><div><dt class="label">Course</dt><dd>MTRN8066 Advanced Mechatronics, Macquarie, 2026</dd></div><div><dt class="label">Tools</dt><dd>Teensy 4.0, C++, MATLAB, KiCad, Creo, Python, TensorFlow</dd></div></dl>
+    <ul class="proj__nums"><li><p class="pnum">0.5%</p><p>gap between my model’s overshoot and the real rig’s, 72.9% against 72.4%, so tuning in simulation carries over to hardware</p></li><li><p class="pnum">200 Hz</p><p>inner beam-angle loop on a Teensy 4.0, inside a 50 Hz ball-position loop</p></li><li><p class="pnum">5-state</p><p>MATLAB model built from motor constants I measured on the bench</p></li></ul>
+
+    <section class="pvideo pvideo--tall" id="video" aria-labelledby="video-title">
+      <h2 id="video-title">See it run</h2>
+      <figure class="pvideo__fig">
+        <video controls playsinline preload="metadata" poster="../video/ball-beam-demo-poster.jpg" width="576" height="1024">
+          <source src="../video/ball-beam-demo.mp4" type="video/mp4">
+          <a href="../video/ball-beam-demo.mp4">Download the video</a>
+        </video>
+        <figcaption class="label">The rig moving the ball to new setpoints along the beam</figcaption>
+      </figure>
+    </section>
+
+    <div class="proj__body">
+      <section class="proj__sec" aria-labelledby="did">
+        <h2 id="did">What I did</h2>
+        <ul class="ticks"><li>Assembled and wired the rig, and drew its circuit in KiCad</li><li>Measured the motor on the bench: back-EMF constant 0.36 V·s/rad, resistance 1.3 Ω, time constant 0.19 s, static and dynamic friction</li><li>Derived the equations of motion and built a 5-state Euler simulation in MATLAB</li><li>Wrote the Teensy firmware: cascaded PID, deadband compensation and gravity feedforward, tuned on the hardware</li><li>Validated the model against open-loop and closed-loop experiments</li><li>Built a MobileNetV2 card classifier on a webcam that sends position setpoints to the Teensy over serial</li><li>Wrote the final report</li></ul>
+      </section>
+      <section class="proj__sec" aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <div class="prose"><p>The beam pivots at its centre on the motor shaft. Tilting it by an angle θ makes the ball roll, so the controller moves the ball only indirectly, through θ. Without feedback the ball rolls off, so the system has to run in closed loop.</p><p>An inner loop at 200 Hz holds the beam angle (Kp 65 PWM per degree). An outer loop at 50 Hz turns ball-position error into a target angle, limited to ±10°. Any non-zero motor command is lifted into the 50 to 200 PWM range so the motor always beats static friction, and a gravity feedforward term holds the ball off-centre with less tilt.</p><p>The model uses ẍ = −(5g/7)·θ for the ball, with beam and motor dynamics fitted to the bench tests. Adding a rolling-friction term on the ball brought the simulated step response in line with the rig.</p>
+          <figure class="anim" data-anim="ball-beam">
+            <div class="anim__stage"></div>
+            <figcaption class="label">Drawn from the measured step: 0 to 40 mm, 72% overshoot, settling in about 3 s.</figcaption>
+            <button type="button" class="anim__replay" data-replay hidden>Replay</button>
+          </figure>
+        </div>
+      </section>
+      <section class="proj__sec" aria-labelledby="res">
+        <h2 id="res">Results</h2>
+        <table class="results"><tbody><tr><th scope="row">Overshoot</th><td>72.9% model, 72.4% rig</td></tr><tr><th scope="row">Peak position</th><td>69.0 mm model, 70.0 mm rig</td></tr><tr><th scope="row">Settling time</th><td>1.93 s model, 2.95 s rig</td></tr><tr><th scope="row">Steady-state error</th><td>−0.1 mm model, 3.8 mm rig (no integral term)</td></tr><tr><th scope="row">Card recognition</th><td>about 99% to 75% depending on the card</td></tr></tbody></table>
+      </section>
+      <section class="proj__sec" aria-labelledby="lim">
+        <h2 id="lim">Limitations and next steps</h2>
+        <ul class="ticks ticks--quiet"><li>No integral action yet, so a few millimetres of steady-state error remain</li><li>72% overshoot; more derivative action or an LQR controller would reduce it</li><li>One of the four cards is recognised less reliably and needs more varied training images</li></ul>
+      </section>
+    </div>
+
+    <section class="gallery" aria-labelledby="fig">
+      <h2 id="fig">Figures from the project</h2>
+      <div class="gallery__grid"><figure class="gallery__item"><img src="../images/work/ball-beam/back-emf-constant.webp" width="1600" height="954" loading="lazy" alt="Voltage vs angular speed with linear fit giving Ke = 0.36"><figcaption class="label">Voltage vs angular speed with linear fit giving Ke = 0.36</figcaption></figure><figure class="gallery__item"><img src="../images/work/ball-beam/ball-free-body-diagram.webp" width="1018" height="750" loading="lazy" alt="Free-body diagram of the ball on the tilted beam"><figcaption class="label">Free-body diagram of the ball on the tilted beam</figcaption></figure><figure class="gallery__item"><img src="../images/work/ball-beam/circuit-schematic.webp" width="1400" height="923" loading="lazy" alt="KiCad schematic: Teensy 4.0, L298N motor driver, encoder, motor and potentiometer"><figcaption class="label">KiCad schematic: Teensy 4.0, L298N motor driver, encoder, motor and potentiometer</figcaption></figure><figure class="gallery__item"><img src="../images/work/ball-beam/closed-loop-step-response.webp" width="931" height="620" loading="lazy" alt="Closed-loop step response: Euler model vs experiment, 40 mm setpoint"><figcaption class="label">Closed-loop step response: Euler model vs experiment, 40 mm setpoint</figcaption></figure><figure class="gallery__item"><img src="../images/work/ball-beam/control-flow.webp" width="693" height="390" loading="lazy" alt="Control flow: setpoint to outer position loop, inner angle loop, motor driver, motor, ball-beam, with encoder and potentiometer feedback"><figcaption class="label">Control flow: setpoint to outer position loop, inner angle loop, motor driver, motor, ball-beam, with encoder and potentiometer feedback</figcaption></figure><figure class="gallery__item"><img src="../images/work/ball-beam/motor-time-constant.webp" width="750" height="516" loading="lazy" alt="Measured motor speed step response vs first-order model"><figcaption class="label">Measured motor speed step response vs first-order model</figcaption></figure><figure class="gallery__item"><img src="../images/work/ball-beam/open-loop-ball-position.webp" width="946" height="577" loading="lazy" alt="Open-loop ball position: Euler model vs experiment"><figcaption class="label">Open-loop ball position: Euler model vs experiment</figcaption></figure><figure class="gallery__item gallery__item--wide"><img src="../images/work/ball-beam/open-loop-motor-speed.webp" width="931" height="420" loading="lazy" alt="Motor speed for CW and CCW PWM steps: Euler model vs experiment"><figcaption class="label">Motor speed for CW and CCW PWM steps: Euler model vs experiment</figcaption></figure></div>
+    </section>
+
+    <nav class="pager" aria-label="More projects">
+      <a href="eeg.html"><span class="label">Previous project</span>Rover driven by EEG and EMG</a>
+      <a href="thesis.html"><span class="label">Next project</span>Camera-free positioning for a robot swarm</a>
+    </nav>
+  </div>
+</main>
+<footer class="footer footer--slim">
+  <div class="container footer__slim">
+    <p>Kundan Singh Shekhawat, mechatronics engineer, Sydney</p>
+    <a href="../index.html#contact">Get in touch</a>
+  </div>
+</footer>
+</body>
+</html>

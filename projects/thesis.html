@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camera-free positioning for a robot swarm, Kundan Singh Shekhawat</title>
+<meta name="description" content="On-board positioning for a mecanum robot: wheel encoders fused with an IMU on an 8-bit Arduino, talking to a PC over an nRF24L01 radio link. Warehouse robots and AGVs use the same approach where cameras and GPS cannot reach.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<script src="anim.js" defer></script>
+<script src="../js/explore.js" defer></script>
+<script src="../js/nav.js" defer></script>
+</head>
+<body class="project-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="container">
+    <nav class="nav__bar" aria-label="Main">
+      <a class="wordmark" href="../index.html">Kundan Singh Shekhawat</a>
+      <ul class="nav__links">
+        <li class="nav__item" data-menu><a class="nav__top" href="../index.html#work">Projects</a><button type="button" class="nav__more" aria-expanded="false" aria-controls="menu-work" aria-label="Projects menu"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="nav__menu" id="menu-work"><ul class="nav__list nav__list--two"><li><a href="ball-beam.html"><span class="nav__mi">Ball and beam</span><span class="nav__ms">Control systems, individual project</span></a></li><li><a href="thesis.html"><span class="nav__mi">Swarm positioning</span><span class="nav__ms">Robotics, master’s thesis</span></a></li><li><a href="lane.html"><span class="nav__mi">Lane robot</span><span class="nav__ms">Vision and robot design</span></a></li><li><a href="ros2.html"><span class="nav__mi">ROS 2 rover</span><span class="nav__ms">Robotics, team of three</span></a></li><li><a href="iiot.html"><span class="nav__mi">Motor monitoring</span><span class="nav__ms">IIoT and machine learning, team project</span></a></li><li><a href="plc.html"><span class="nav__mi">Stormwater PLC</span><span class="nav__ms">Industrial automation</span></a></li><li><a href="abb.html"><span class="nav__mi">ABB arm</span><span class="nav__ms">Industrial robotics</span></a></li><li><a href="eeg.html"><span class="nav__mi">EEG rover</span><span class="nav__ms">Biosignals, teaching build</span></a></li></ul><a class="nav__all" href="../index.html#work">All projects</a></div></li>
+        <li class="nav__item" data-menu><a class="nav__top" href="../index.html#bring">What I bring</a><button type="button" class="nav__more" aria-expanded="false" aria-controls="menu-bring" aria-label="What I bring menu"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="nav__menu" id="menu-bring"><ul class="nav__list "><li><a href="../index.html#skill-mechanical"><span class="nav__mi">Mechanical design and CAD</span></a></li><li><a href="../index.html#skill-controls"><span class="nav__mi">Control and system identification</span></a></li><li><a href="../index.html#skill-robotics"><span class="nav__mi">Robot software and navigation</span></a></li><li><a href="../index.html#skill-embedded"><span class="nav__mi">Embedded systems and firmware</span></a></li><li><a href="../index.html#skill-vision"><span class="nav__mi">Machine learning and vision</span></a></li><li><a href="../index.html#skill-automation"><span class="nav__mi">PLC and industrial automation</span></a></li><li><a href="../index.html#skill-medical"><span class="nav__mi">Medical device development and quality</span></a></li></ul><a class="nav__all" href="../index.html#bring">All skills</a></div></li>
+        <li class="nav__item" data-menu><a class="nav__top" href="../index.html#experience">Experience</a><button type="button" class="nav__more" aria-expanded="false" aria-controls="menu-experience" aria-label="Experience menu"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="nav__menu" id="menu-experience"><ul class="nav__list "><li><a href="../index.html#exp-prenten"><span class="nav__mi">Robotics engineer</span><span class="nav__ms">Prenten Robotics, 2026 to now</span></a></li><li><a href="../index.html#exp-nsw"><span class="nav__mi">Rehabilitation engineering intern</span><span class="nav__ms">NSW Health, 2026</span></a></li><li><a href="../index.html#exp-robothink"><span class="nav__mi">STEM and coding educator</span><span class="nav__ms">Robothink, 2025 to 2026</span></a></li><li><a href="../index.html#exp-syrma"><span class="nav__mi">Assistant manager, product design</span><span class="nav__ms">Syrma Johari Medtech, 2023 to 2025</span></a></li><li><a href="../index.html#exp-neuro"><span class="nav__mi">Senior executive, product development</span><span class="nav__ms">NeuroEquilibrium, 2022 to 2023</span></a></li><li><a href="../index.html#exp-metal"><span class="nav__mi">Assistant design engineer</span><span class="nav__ms">Metallizing Equipment, 2019 to 2021</span></a></li></ul><a class="nav__all" href="../index.html#experience">The full timeline</a></div></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#certifications">Certifications</a></li>
+        <li class="nav__item nav__item--phone" data-menu><button type="button" class="nav__menubtn" aria-expanded="false" aria-controls="menu-all">Menu</button><div class="nav__menu nav__sheet" id="menu-all"><section class="nav__group"><h2 class="label">Projects</h2><ul class="nav__list nav__list--two"><li><a href="ball-beam.html"><span class="nav__mi">Ball and beam</span><span class="nav__ms">Control systems, individual project</span></a></li><li><a href="thesis.html"><span class="nav__mi">Swarm positioning</span><span class="nav__ms">Robotics, master’s thesis</span></a></li><li><a href="lane.html"><span class="nav__mi">Lane robot</span><span class="nav__ms">Vision and robot design</span></a></li><li><a href="ros2.html"><span class="nav__mi">ROS 2 rover</span><span class="nav__ms">Robotics, team of three</span></a></li><li><a href="iiot.html"><span class="nav__mi">Motor monitoring</span><span class="nav__ms">IIoT and machine learning, team project</span></a></li><li><a href="plc.html"><span class="nav__mi">Stormwater PLC</span><span class="nav__ms">Industrial automation</span></a></li><li><a href="abb.html"><span class="nav__mi">ABB arm</span><span class="nav__ms">Industrial robotics</span></a></li><li><a href="eeg.html"><span class="nav__mi">EEG rover</span><span class="nav__ms">Biosignals, teaching build</span></a></li></ul><a class="nav__all" href="../index.html#work">All projects</a></section><section class="nav__group"><h2 class="label">What I bring</h2><ul class="nav__list "><li><a href="../index.html#skill-mechanical"><span class="nav__mi">Mechanical design and CAD</span></a></li><li><a href="../index.html#skill-controls"><span class="nav__mi">Control and system identification</span></a></li><li><a href="../index.html#skill-robotics"><span class="nav__mi">Robot software and navigation</span></a></li><li><a href="../index.html#skill-embedded"><span class="nav__mi">Embedded systems and firmware</span></a></li><li><a href="../index.html#skill-vision"><span class="nav__mi">Machine learning and vision</span></a></li><li><a href="../index.html#skill-automation"><span class="nav__mi">PLC and industrial automation</span></a></li><li><a href="../index.html#skill-medical"><span class="nav__mi">Medical device development and quality</span></a></li></ul><a class="nav__all" href="../index.html#bring">All skills</a></section><section class="nav__group"><h2 class="label">Experience</h2><ul class="nav__list "><li><a href="../index.html#exp-prenten"><span class="nav__mi">Robotics engineer</span><span class="nav__ms">Prenten Robotics, 2026 to now</span></a></li><li><a href="../index.html#exp-nsw"><span class="nav__mi">Rehabilitation engineering intern</span><span class="nav__ms">NSW Health, 2026</span></a></li><li><a href="../index.html#exp-robothink"><span class="nav__mi">STEM and coding educator</span><span class="nav__ms">Robothink, 2025 to 2026</span></a></li><li><a href="../index.html#exp-syrma"><span class="nav__mi">Assistant manager, product design</span><span class="nav__ms">Syrma Johari Medtech, 2023 to 2025</span></a></li><li><a href="../index.html#exp-neuro"><span class="nav__mi">Senior executive, product development</span><span class="nav__ms">NeuroEquilibrium, 2022 to 2023</span></a></li><li><a href="../index.html#exp-metal"><span class="nav__mi">Assistant design engineer</span><span class="nav__ms">Metallizing Equipment, 2019 to 2021</span></a></li></ul><a class="nav__all" href="../index.html#experience">The full timeline</a></section><section class="nav__group"><a class="nav__all" href="../index.html#skills">Skills</a></section><section class="nav__group"><a class="nav__all" href="../index.html#certifications">Certifications</a></section></div></li>
+        <li><a class="btn" href="../index.html#contact">Contact me</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="proj">
+  <div class="container">
+    <p class="crumb label"><a href="../index.html#work">All projects</a></p>
+    <div class="proj__top">
+      <header class="proj__head">
+        <p class="label proj__kind">Robotics, master’s thesis</p>
+        <h1>Camera-free positioning for a robot swarm</h1>
+        <p class="proj__line">On-board positioning for a mecanum robot: wheel encoders fused with an IMU on an 8-bit Arduino, talking to a PC over an nRF24L01 radio link. Warehouse robots and AGVs use the same approach where cameras and GPS cannot reach.</p>
+        <div class="actions"><a class="btn btn--quiet" href="https://github.com/kundansingh012/Engineering-Project/tree/main/Thesis%20-%20Robust%202D%20Positioning%20System%20for%20a%20Mobile%20Robot%20Swarm">Code and report on GitHub</a></div>
+      </header>
+      <figure class="proj__lead">
+        <img src="../images/work/thesis/rover-nrf-link.webp" width="1284" height="670" alt="Thesis robot with its nRF24L01 radio, and the PC-side bridge transmitter on an Arduino Mega">
+        <figcaption class="label">Thesis robot with its nRF24L01 radio, and the PC-side bridge transmitter on an Arduino Mega</figcaption>
+      </figure>
+    </div>
+    <dl class="proj__facts"><div><dt class="label">My part</dt><dd>Individual thesis; the robot base and controller board came from the lab</dd></div><div><dt class="label">Skills</dt><dd>Embedded C++, IMU and encoder fusion, nRF24L01 radio protocol, Python tools, A* path planning, test design</dd></div><div><dt class="label">When</dt><dd>Macquarie, November 2026</dd></div><div><dt class="label">Supervisors</dt><dd>Dr Subhas Mukhopadhyay, Meer Shadman Saeed</dd></div><div><dt class="label">Tools</dt><dd>Arduino Mega, C++, BNO055 IMU, nRF24L01, Python, A*</dd></div></dl>
+    <ul class="proj__nums"><li><p class="pnum">0.4 cm</p><p>estimate error after a 4 m square, while the robot itself drifted 21.4 cm and a wheel-only estimate missed it</p></li><li><p class="pnum">1.4 cm</p><p>estimated final error on a 3.5 m waypoint mission</p></li><li><p class="pnum">6 faults</p><p>caught by my validation tests that would otherwise have given plausible but wrong results</p></li></ul>
+
+
+    <div class="proj__body">
+      <section class="proj__sec" aria-labelledby="did">
+        <h2 id="did">What I did</h2>
+        <ul class="ticks"><li>Designed the on-board positioning architecture and the PC-to-robot radio protocol</li><li>Wrote the robot firmware: per-wheel PI speed control, calibrated odometry, IMU fusion, closed-loop drive and turn commands, and a radio watchdog</li><li>Wrote the PC tools in Python: teleoperation, automated tests, waypoint and homing missions, a map builder, an A* planner and a live pose view</li><li>Designed and ran every validation test against tape-measured ground truth</li><li>Wrote the thesis and the poster</li></ul>
+      </section>
+      <section class="proj__sec" aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <div class="prose"><p>Translation comes from the wheel encoders through mecanum forward kinematics; heading comes from the BNO055’s on-chip fusion. No Kalman filter is needed for this range.</p><p>A PC sends commands through a bridge Arduino over 2.4 GHz nRF24L01 radio, and the robot returns its pose and wheel speeds in the radio’s acknowledgement payload. If no command arrives for 400 ms, the robot stops.</p><p>On top of the pose estimate: homing that re-aims at each recorded waypoint in reverse, waypoint missions with a final convergence step, and an A* planner on a costmap inflated by the robot’s size.</p>
+          <figure class="anim" data-anim="thesis">
+            <div class="anim__stage"></div>
+            <figcaption class="label">The 4 m square test: the IMU-fused estimate stays on the square; a wheel-only estimate drifts at every turn.</figcaption>
+            <button type="button" class="anim__replay" data-replay hidden>Replay</button>
+          </figure>
+        </div>
+      </section>
+      <section class="proj__sec" aria-labelledby="res">
+        <h2 id="res">Results</h2>
+        <table class="results"><tbody><tr><th scope="row">4 m open-loop square</th><td>0.4 cm and 0.3° error; the robot itself drifted 21.4 cm, which the wheel-only estimate missed</td></tr><tr><th scope="row">Homing, 8 legs</th><td>5.0 cm return error</td></tr><tr><th scope="row">Waypoint mission, 3.5 m</th><td>1.4 cm estimated final error</td></tr><tr><th scope="row">Map navigation</th><td>Drove round a mapped obstacle; a higher collision cost removed the one collision seen</td></tr><tr><th scope="row">Validation</th><td>Found six faults that would have produced plausible but wrong results</td></tr></tbody></table>
+      </section>
+      <section class="proj__sec" aria-labelledby="lim">
+        <h2 id="lim">Limitations and next steps</h2>
+        <ul class="ticks ticks--quiet"><li>Long-term drift is unbounded; ArUco markers or UWB in an extended Kalman filter would fix it</li><li>No range sensor yet for unknown or moving obstacles</li><li>Next: port to the other robots and share poses for multi-robot coordination</li></ul>
+      </section>
+    </div>
+
+    <section class="gallery" aria-labelledby="fig">
+      <h2 id="fig">Figures from the project</h2>
+      <div class="gallery__grid"><figure class="gallery__item gallery__item--wide"><img src="../images/work/thesis/calibration-accuracy.webp" width="1600" height="667" loading="lazy" alt="Drive calibration accuracy"><figcaption class="label">Drive calibration accuracy</figcaption></figure><figure class="gallery__item"><img src="../images/work/thesis/error-progression.webp" width="1500" height="840" loading="lazy" alt="Position error across development stages"><figcaption class="label">Position error across development stages</figcaption></figure><figure class="gallery__item"><img src="../images/work/thesis/ground-truth-square.webp" width="1200" height="1200" loading="lazy" alt="Commanded vs IMU-fused vs wheel-only vs measured pose on a 1 m square"><figcaption class="label">Commanded vs IMU-fused vs wheel-only vs measured pose on a 1 m square</figcaption></figure><figure class="gallery__item"><img src="../images/work/thesis/homing-outbound.webp" width="1050" height="1050" loading="lazy" alt="Homing test outbound leg"><figcaption class="label">Homing test outbound leg</figcaption></figure><figure class="gallery__item"><img src="../images/work/thesis/homing-return.webp" width="1050" height="1050" loading="lazy" alt="Homing test return leg"><figcaption class="label">Homing test return leg</figcaption></figure><figure class="gallery__item"><img src="../images/work/thesis/navigation-obstacle-avoidance.webp" width="766" height="746" loading="lazy" alt="Click-to-navigate run around a mapped obstacle, returning home"><figcaption class="label">Click-to-navigate run around a mapped obstacle, returning home</figcaption></figure><figure class="gallery__item"><img src="../images/work/thesis/path-planning.webp" width="1600" height="1067" loading="lazy" alt="A* path planner self-test on an inflated costmap"><figcaption class="label">A* path planner self-test on an inflated costmap</figcaption></figure><figure class="gallery__item"><img src="../images/work/thesis/pid-step-response.webp" width="1600" height="1018" loading="lazy" alt="Per-wheel PI speed step response"><figcaption class="label">Per-wheel PI speed step response</figcaption></figure><figure class="gallery__item"><img src="../images/work/thesis/poster-preview.webp" width="1600" height="1130" loading="lazy" alt="Thesis B poster"><figcaption class="label">Thesis B poster</figcaption></figure><figure class="gallery__item gallery__item--wide"><img src="../images/work/thesis/system-overview.webp" width="1600" height="469" loading="lazy" alt="System overview: PC (Python) to bridge transmitter over USB serial, bridge to rover over 2.4 GHz nRF24L01, telemetry returned on the ACK payload"><figcaption class="label">System overview: PC (Python) to bridge transmitter over USB serial, bridge to rover over 2.4 GHz nRF24L01, telemetry returned on the ACK payload</figcaption></figure><figure class="gallery__item"><img src="../images/work/thesis/waypoint-convergence.webp" width="1200" height="1200" loading="lazy" alt="Waypoint convergence on a rectangle mission"><figcaption class="label">Waypoint convergence on a rectangle mission</figcaption></figure><figure class="gallery__item"><img src="../images/work/thesis/wheel-vs-imu.webp" width="1200" height="1200" loading="lazy" alt="Wheel-only vs IMU heading comparison"><figcaption class="label">Wheel-only vs IMU heading comparison</figcaption></figure></div>
+    </section>
+
+    <nav class="pager" aria-label="More projects">
+      <a href="ball-beam.html"><span class="label">Previous project</span>Ball-beam balancing with cascaded PID</a>
+      <a href="lane.html"><span class="label">Next project</span>Lane-following mecanum robot</a>
+    </nav>
+  </div>
+</main>
+<footer class="footer footer--slim">
+  <div class="container footer__slim">
+    <p>Kundan Singh Shekhawat, mechatronics engineer, Sydney</p>
+    <a href="../index.html#contact">Get in touch</a>
+  </div>
+</footer>
+</body>
+</html>

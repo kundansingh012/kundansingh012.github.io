@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ball-beam live simulation, Kundan Singh Shekhawat</title>
+<meta name="description" content="Try my ball-beam controller live: the firmware’s cascaded PID running on a model built from bench tests, next to the real rig’s measured step.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<script src="anim.js" defer></script>
+<script src="../js/explore.js" defer></script>
+<script src="../js/nav.js" defer></script>
+</head>
+<body class="project-page sim-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="container">
+    <nav class="nav__bar" aria-label="Main">
+      <a class="wordmark" href="../index.html">Kundan Singh Shekhawat</a>
+      <ul class="nav__links">
+        <li class="nav__item" data-menu><a class="nav__top" href="../index.html#work">Projects</a><button type="button" class="nav__more" aria-expanded="false" aria-controls="menu-work" aria-label="Projects menu"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="nav__menu" id="menu-work"><ul class="nav__list nav__list--two"><li><a href="ball-beam.html"><span class="nav__mi">Ball and beam</span><span class="nav__ms">Control systems, individual project</span></a></li><li><a href="thesis.html"><span class="nav__mi">Swarm positioning</span><span class="nav__ms">Robotics, master’s thesis</span></a></li><li><a href="lane.html"><span class="nav__mi">Lane robot</span><span class="nav__ms">Vision and robot design</span></a></li><li><a href="ros2.html"><span class="nav__mi">ROS 2 rover</span><span class="nav__ms">Robotics, team of three</span></a></li><li><a href="iiot.html"><span class="nav__mi">Motor monitoring</span><span class="nav__ms">IIoT and machine learning, team project</span></a></li><li><a href="plc.html"><span class="nav__mi">Stormwater PLC</span><span class="nav__ms">Industrial automation</span></a></li><li><a href="abb.html"><span class="nav__mi">ABB arm</span><span class="nav__ms">Industrial robotics</span></a></li><li><a href="eeg.html"><span class="nav__mi">EEG rover</span><span class="nav__ms">Biosignals, teaching build</span></a></li></ul><a class="nav__all" href="../index.html#work">All projects</a></div></li>
+        <li class="nav__item" data-menu><a class="nav__top" href="../index.html#bring">What I bring</a><button type="button" class="nav__more" aria-expanded="false" aria-controls="menu-bring" aria-label="What I bring menu"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="nav__menu" id="menu-bring"><ul class="nav__list "><li><a href="../index.html#skill-mechanical"><span class="nav__mi">Mechanical design and CAD</span></a></li><li><a href="../index.html#skill-controls"><span class="nav__mi">Control and system identification</span></a></li><li><a href="../index.html#skill-robotics"><span class="nav__mi">Robot software and navigation</span></a></li><li><a href="../index.html#skill-embedded"><span class="nav__mi">Embedded systems and firmware</span></a></li><li><a href="../index.html#skill-vision"><span class="nav__mi">Machine learning and vision</span></a></li><li><a href="../index.html#skill-automation"><span class="nav__mi">PLC and industrial automation</span></a></li><li><a href="../index.html#skill-medical"><span class="nav__mi">Medical device development and quality</span></a></li></ul><a class="nav__all" href="../index.html#bring">All skills</a></div></li>
+        <li class="nav__item" data-menu><a class="nav__top" href="../index.html#experience">Experience</a><button type="button" class="nav__more" aria-expanded="false" aria-controls="menu-experience" aria-label="Experience menu"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="nav__menu" id="menu-experience"><ul class="nav__list "><li><a href="../index.html#exp-prenten"><span class="nav__mi">Robotics engineer</span><span class="nav__ms">Prenten Robotics, 2026 to now</span></a></li><li><a href="../index.html#exp-nsw"><span class="nav__mi">Rehabilitation engineering intern</span><span class="nav__ms">NSW Health, 2026</span></a></li><li><a href="../index.html#exp-robothink"><span class="nav__mi">STEM and coding educator</span><span class="nav__ms">Robothink, 2025 to 2026</span></a></li><li><a href="../index.html#exp-syrma"><span class="nav__mi">Assistant manager, product design</span><span class="nav__ms">Syrma Johari Medtech, 2023 to 2025</span></a></li><li><a href="../index.html#exp-neuro"><span class="nav__mi">Senior executive, product development</span><span class="nav__ms">NeuroEquilibrium, 2022 to 2023</span></a></li><li><a href="../index.html#exp-metal"><span class="nav__mi">Assistant design engineer</span><span class="nav__ms">Metallizing Equipment, 2019 to 2021</span></a></li></ul><a class="nav__all" href="../index.html#experience">The full timeline</a></div></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#certifications">Certifications</a></li>
+        <li class="nav__item nav__item--phone" data-menu><button type="button" class="nav__menubtn" aria-expanded="false" aria-controls="menu-all">Menu</button><div class="nav__menu nav__sheet" id="menu-all"><section class="nav__group"><h2 class="label">Projects</h2><ul class="nav__list nav__list--two"><li><a href="ball-beam.html"><span class="nav__mi">Ball and beam</span><span class="nav__ms">Control systems, individual project</span></a></li><li><a href="thesis.html"><span class="nav__mi">Swarm positioning</span><span class="nav__ms">Robotics, master’s thesis</span></a></li><li><a href="lane.html"><span class="nav__mi">Lane robot</span><span class="nav__ms">Vision and robot design</span></a></li><li><a href="ros2.html"><span class="nav__mi">ROS 2 rover</span><span class="nav__ms">Robotics, team of three</span></a></li><li><a href="iiot.html"><span class="nav__mi">Motor monitoring</span><span class="nav__ms">IIoT and machine learning, team project</span></a></li><li><a href="plc.html"><span class="nav__mi">Stormwater PLC</span><span class="nav__ms">Industrial automation</span></a></li><li><a href="abb.html"><span class="nav__mi">ABB arm</span><span class="nav__ms">Industrial robotics</span></a></li><li><a href="eeg.html"><span class="nav__mi">EEG rover</span><span class="nav__ms">Biosignals, teaching build</span></a></li></ul><a class="nav__all" href="../index.html#work">All projects</a></section><section class="nav__group"><h2 class="label">What I bring</h2><ul class="nav__list "><li><a href="../index.html#skill-mechanical"><span class="nav__mi">Mechanical design and CAD</span></a></li><li><a href="../index.html#skill-controls"><span class="nav__mi">Control and system identification</span></a></li><li><a href="../index.html#skill-robotics"><span class="nav__mi">Robot software and navigation</span></a></li><li><a href="../index.html#skill-embedded"><span class="nav__mi">Embedded systems and firmware</span></a></li><li><a href="../index.html#skill-vision"><span class="nav__mi">Machine learning and vision</span></a></li><li><a href="../index.html#skill-automation"><span class="nav__mi">PLC and industrial automation</span></a></li><li><a href="../index.html#skill-medical"><span class="nav__mi">Medical device development and quality</span></a></li></ul><a class="nav__all" href="../index.html#bring">All skills</a></section><section class="nav__group"><h2 class="label">Experience</h2><ul class="nav__list "><li><a href="../index.html#exp-prenten"><span class="nav__mi">Robotics engineer</span><span class="nav__ms">Prenten Robotics, 2026 to now</span></a></li><li><a href="../index.html#exp-nsw"><span class="nav__mi">Rehabilitation engineering intern</span><span class="nav__ms">NSW Health, 2026</span></a></li><li><a href="../index.html#exp-robothink"><span class="nav__mi">STEM and coding educator</span><span class="nav__ms">Robothink, 2025 to 2026</span></a></li><li><a href="../index.html#exp-syrma"><span class="nav__mi">Assistant manager, product design</span><span class="nav__ms">Syrma Johari Medtech, 2023 to 2025</span></a></li><li><a href="../index.html#exp-neuro"><span class="nav__mi">Senior executive, product development</span><span class="nav__ms">NeuroEquilibrium, 2022 to 2023</span></a></li><li><a href="../index.html#exp-metal"><span class="nav__mi">Assistant design engineer</span><span class="nav__ms">Metallizing Equipment, 2019 to 2021</span></a></li></ul><a class="nav__all" href="../index.html#experience">The full timeline</a></section><section class="nav__group"><a class="nav__all" href="../index.html#skills">Skills</a></section><section class="nav__group"><a class="nav__all" href="../index.html#certifications">Certifications</a></section></div></li>
+        <li><a class="btn" href="../index.html#contact">Contact me</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="proj sim">
+  <div class="container">
+    <p class="crumb label"><a href="ball-beam.html">Ball-beam project</a></p>
+    <div class="sim__top">
+      <header class="sim__head">
+        <p class="label proj__kind">Live simulation</p>
+        <h1>Try the ball-beam controller</h1>
+        <p class="proj__line">My firmware’s cascaded PID and the model I built from bench tests, running live in your browser. Pick a card to move the ball, click the beam to set a target, drag the ball to throw it, or drag around it to turn the rig.</p>
+        <div class="actions"><a class="btn" href="ball-beam.html">Read the project</a><a class="btn btn--quiet" href="https://github.com/kundansingh012/Engineering-Project/tree/main/Ball-Beam%20Balancing%20with%20Cascaded%20PID%20Control">Code on GitHub</a></div>
+      </header>
+      <figure class="rig panel" aria-labelledby="rig-cap">
+        <figcaption id="rig-cap" class="visually-hidden">Live model of the ball-beam rig running the firmware’s cascaded PID controller.</figcaption>
+        <div class="rig__stage">
+          <canvas id="rig" tabindex="0" role="img" aria-label="Ball-beam model. Arrow keys move the target by 5 mm."></canvas>
+          <p class="rig__fallback">The live model needs JavaScript. The measured run is in the table below.</p>
+        </div>
+        <dl class="rig__read" aria-live="off">
+          <div><dt>Ball</dt><dd id="r-x">0.0 mm</dd></div>
+          <div><dt>Target</dt><dd id="r-t">0 mm</dd></div>
+          <div><dt>Beam</dt><dd id="r-th">0.0°</dd></div>
+          <div><dt>Motor</dt><dd id="r-pwm">0 PWM</dd></div>
+        </dl>
+        <div class="rig__controls">
+          <fieldset class="seg">
+            <legend>Card shown to the webcam</legend>
+            <input type="radio" name="card" id="c0" value="0" checked><label for="c0">GameTrader</label>
+            <input type="radio" name="card" id="c1" value="15"><label for="c1">Medibank</label>
+            <input type="radio" name="card" id="c2" value="30"><label for="c2">NRMA</label>
+            <input type="radio" name="card" id="c3" value="45"><label for="c3">RSA</label>
+          </fieldset>
+          <button class="btn btn--quiet btn--onpanel" type="button" id="nudge">Flick the ball</button>
+        </div>
+      </figure>
+    </div>
+
+    <section class="sim__sec" aria-labelledby="tune-title">
+      <div class="sim__sechead">
+        <h2 id="tune-title">Change a gain, rerun the step</h2>
+        <p>The solid line is the real rig moving the ball from 0 to 40&nbsp;mm. The dashed line is my model, running your gains.</p>
+      </div>
+      <div class="tuner">
+        <div class="tuner__panel">
+          <div class="range">
+            <label for="g-kp">Outer K<sub>P</sub>, °/mm</label><output for="g-kp" id="o-kp">0.22</output>
+            <input type="range" id="g-kp" min="0.05" max="0.6" step="0.01" value="0.22">
+          </div>
+          <div class="range">
+            <label for="g-kd">Outer K<sub>D</sub>, °/(mm/s)</label><output for="g-kd" id="o-kd">0.001</output>
+            <input type="range" id="g-kd" min="0" max="0.08" step="0.001" value="0.001">
+          </div>
+          <div class="range">
+            <label for="g-kpi">Inner K<sub>p</sub>, PWM/°</label><output for="g-kpi" id="o-kpi">65</output>
+            <input type="range" id="g-kpi" min="10" max="150" step="1" value="65">
+          </div>
+          <table class="compare">
+            <thead><tr><th scope="col"><span class="visually-hidden">Metric</span></th><th scope="col">Rig</th><th scope="col">Model now</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Peak</th><td>70.0 mm</td><td id="m-peak">66.6 mm</td></tr>
+              <tr><th scope="row">Overshoot</th><td>72.4 %</td><td id="m-os">66.4 %</td></tr>
+              <tr><th scope="row">Final</th><td>43.7 mm</td><td id="m-final">40.3 mm</td></tr>
+            </tbody>
+          </table>
+          <button class="btn btn--quiet" type="button" id="g-reset">Back to firmware gains</button>
+        </div>
+        <figure class="chart panel" aria-labelledby="chart-cap">
+          <svg id="chart" viewBox="0 0 800 440" role="img" aria-labelledby="chart-cap"></svg>
+          <figcaption id="chart-cap" class="visually-hidden">Ball position over 8 seconds after a 40 mm step: the measured run from the rig and the model on the chosen gains.</figcaption>
+          <p class="chart__fallback">Measured peak 70.0 mm, settling to 43.7 mm. The interactive chart needs JavaScript.</p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sim__sec" aria-labelledby="loops-title">
+      <div class="sim__sechead">
+        <h2 id="loops-title">Two loops, one motor</h2>
+        <p>The outer loop picks a beam angle. The inner loop holds it.</p>
+      </div>
+      <table class="register">
+        <thead><tr><th scope="col">Stage</th><th scope="col">Rate</th><th scope="col">Takes, gives</th><th scope="col">Gain and limit</th></tr></thead>
+        <tbody>
+          <tr><td>Ball position</td><td class="num">50 Hz</td><td>Position error to a target angle</td><td><span class="num">0.22 °/mm</span>, held to <span class="num">±10°</span></td></tr>
+          <tr><td>Beam angle</td><td class="num">200 Hz</td><td>Angle error to motor PWM</td><td><span class="num">65 PWM/°</span>, held to <span class="num">±200</span></td></tr>
+          <tr><td>Deadband</td><td class="num">200 Hz</td><td>Any command to the range the motor obeys</td><td><span class="num">50 to 200 PWM</span></td></tr>
+          <tr><td>Feedforward</td><td class="num">200 Hz</td><td>Ball offset to holding voltage, V = mgxR/K<sub>t</sub></td><td>up to <span class="num">±0.19 V</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <nav class="pager" aria-label="More">
+      <a href="ball-beam.html"><span class="label">Back to</span>Ball-beam balancing with cascaded PID</a>
+      <a href="../index.html#work"><span class="label">See</span>All projects</a>
+    </nav>
+  </div>
+</main>
+<footer class="footer footer--slim">
+  <div class="container footer__slim">
+    <p>Kundan Singh Shekhawat, mechatronics engineer, Sydney. The model runs the equations and parameters from the project report and the gains from the Teensy firmware; the solid line is logged data from the rig.</p>
+    <a href="../index.html#contact">Get in touch</a>
+  </div>
+</footer>
+<script src="../js/sim/ballbeam-model.js"></script>
+<script src="../js/sim/ballbeam-cad.js" defer></script>
+<script src="../js/sim/rig3d.js" defer></script>
+<script src="../js/sim/ballbeam.js" defer></script>
+</body>
+</html>

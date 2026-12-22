@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kundan Singh Shekhawat, mechatronics engineer</title>
+<meta name="description" content="Kundan Singh Shekhawat, mechatronics engineer in Sydney: six years in medical device and machine design, and projects in control, robotics, vision and automation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script src="visitor.js" defer></script>
+<script src="js/rover-model.js" defer></script>
+<script src="js/rover3d.js" defer></script>
+<script src="js/shelf.js" defer></script>
+<script src="js/explore.js" defer></script>
+<script src="js/nav.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container">
+    <nav class="nav__bar" aria-label="Main">
+      <a class="wordmark" href="index.html">Kundan Singh Shekhawat</a>
+      <ul class="nav__links">
+        <li class="nav__item" data-menu><a class="nav__top" href="index.html#work">Projects</a><button type="button" class="nav__more" aria-expanded="false" aria-controls="menu-work" aria-label="Projects menu"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="nav__menu" id="menu-work"><ul class="nav__list nav__list--two"><li><a href="projects/ball-beam.html"><span class="nav__mi">Ball and beam</span><span class="nav__ms">Control systems, individual project</span></a></li><li><a href="projects/thesis.html"><span class="nav__mi">Swarm positioning</span><span class="nav__ms">Robotics, master’s thesis</span></a></li><li><a href="projects/lane.html"><span class="nav__mi">Lane robot</span><span class="nav__ms">Vision and robot design</span></a></li><li><a href="projects/ros2.html"><span class="nav__mi">ROS 2 rover</span><span class="nav__ms">Robotics, team of three</span></a></li><li><a href="projects/iiot.html"><span class="nav__mi">Motor monitoring</span><span class="nav__ms">IIoT and machine learning, team project</span></a></li><li><a href="projects/plc.html"><span class="nav__mi">Stormwater PLC</span><span class="nav__ms">Industrial automation</span></a></li><li><a href="projects/abb.html"><span class="nav__mi">ABB arm</span><span class="nav__ms">Industrial robotics</span></a></li><li><a href="projects/eeg.html"><span class="nav__mi">EEG rover</span><span class="nav__ms">Biosignals, teaching build</span></a></li></ul><a class="nav__all" href="index.html#work">All projects</a></div></li>
+        <li class="nav__item" data-menu><a class="nav__top" href="index.html#bring">What I bring</a><button type="button" class="nav__more" aria-expanded="false" aria-controls="menu-bring" aria-label="What I bring menu"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="nav__menu" id="menu-bring"><ul class="nav__list "><li><a href="index.html#skill-mechanical"><span class="nav__mi">Mechanical design and CAD</span></a></li><li><a href="index.html#skill-controls"><span class="nav__mi">Control and system identification</span></a></li><li><a href="index.html#skill-robotics"><span class="nav__mi">Robot software and navigation</span></a></li><li><a href="index.html#skill-embedded"><span class="nav__mi">Embedded systems and firmware</span></a></li><li><a href="index.html#skill-vision"><span class="nav__mi">Machine learning and vision</span></a></li><li><a href="index.html#skill-automation"><span class="nav__mi">PLC and industrial automation</span></a></li><li><a href="index.html#skill-medical"><span class="nav__mi">Medical device development and quality</span></a></li></ul><a class="nav__all" href="index.html#bring">All skills</a></div></li>
+        <li class="nav__item" data-menu><a class="nav__top" href="index.html#experience">Experience</a><button type="button" class="nav__more" aria-expanded="false" aria-controls="menu-experience" aria-label="Experience menu"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="nav__menu" id="menu-experience"><ul class="nav__list "><li><a href="index.html#exp-prenten"><span class="nav__mi">Robotics engineer</span><span class="nav__ms">Prenten Robotics, 2026 to now</span></a></li><li><a href="index.html#exp-nsw"><span class="nav__mi">Rehabilitation engineering intern</span><span class="nav__ms">NSW Health, 2026</span></a></li><li><a href="index.html#exp-robothink"><span class="nav__mi">STEM and coding educator</span><span class="nav__ms">Robothink, 2025 to 2026</span></a></li><li><a href="index.html#exp-syrma"><span class="nav__mi">Assistant manager, product design</span><span class="nav__ms">Syrma Johari Medtech, 2023 to 2025</span></a></li><li><a href="index.html#exp-neuro"><span class="nav__mi">Senior executive, product development</span><span class="nav__ms">NeuroEquilibrium, 2022 to 2023</span></a></li><li><a href="index.html#exp-metal"><span class="nav__mi">Assistant design engineer</span><span class="nav__ms">Metallizing Equipment, 2019 to 2021</span></a></li></ul><a class="nav__all" href="index.html#experience">The full timeline</a></div></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#certifications">Certifications</a></li>
+        <li class="nav__item nav__item--phone" data-menu><button type="button" class="nav__menubtn" aria-expanded="false" aria-controls="menu-all">Menu</button><div class="nav__menu nav__sheet" id="menu-all"><section class="nav__group"><h2 class="label">Projects</h2><ul class="nav__list nav__list--two"><li><a href="projects/ball-beam.html"><span class="nav__mi">Ball and beam</span><span class="nav__ms">Control systems, individual project</span></a></li><li><a href="projects/thesis.html"><span class="nav__mi">Swarm positioning</span><span class="nav__ms">Robotics, master’s thesis</span></a></li><li><a href="projects/lane.html"><span class="nav__mi">Lane robot</span><span class="nav__ms">Vision and robot design</span></a></li><li><a href="projects/ros2.html"><span class="nav__mi">ROS 2 rover</span><span class="nav__ms">Robotics, team of three</span></a></li><li><a href="projects/iiot.html"><span class="nav__mi">Motor monitoring</span><span class="nav__ms">IIoT and machine learning, team project</span></a></li><li><a href="projects/plc.html"><span class="nav__mi">Stormwater PLC</span><span class="nav__ms">Industrial automation</span></a></li><li><a href="projects/abb.html"><span class="nav__mi">ABB arm</span><span class="nav__ms">Industrial robotics</span></a></li><li><a href="projects/eeg.html"><span class="nav__mi">EEG rover</span><span class="nav__ms">Biosignals, teaching build</span></a></li></ul><a class="nav__all" href="index.html#work">All projects</a></section><section class="nav__group"><h2 class="label">What I bring</h2><ul class="nav__list "><li><a href="index.html#skill-mechanical"><span class="nav__mi">Mechanical design and CAD</span></a></li><li><a href="index.html#skill-controls"><span class="nav__mi">Control and system identification</span></a></li><li><a href="index.html#skill-robotics"><span class="nav__mi">Robot software and navigation</span></a></li><li><a href="index.html#skill-embedded"><span class="nav__mi">Embedded systems and firmware</span></a></li><li><a href="index.html#skill-vision"><span class="nav__mi">Machine learning and vision</span></a></li><li><a href="index.html#skill-automation"><span class="nav__mi">PLC and industrial automation</span></a></li><li><a href="index.html#skill-medical"><span class="nav__mi">Medical device development and quality</span></a></li></ul><a class="nav__all" href="index.html#bring">All skills</a></section><section class="nav__group"><h2 class="label">Experience</h2><ul class="nav__list "><li><a href="index.html#exp-prenten"><span class="nav__mi">Robotics engineer</span><span class="nav__ms">Prenten Robotics, 2026 to now</span></a></li><li><a href="index.html#exp-nsw"><span class="nav__mi">Rehabilitation engineering intern</span><span class="nav__ms">NSW Health, 2026</span></a></li><li><a href="index.html#exp-robothink"><span class="nav__mi">STEM and coding educator</span><span class="nav__ms">Robothink, 2025 to 2026</span></a></li><li><a href="index.html#exp-syrma"><span class="nav__mi">Assistant manager, product design</span><span class="nav__ms">Syrma Johari Medtech, 2023 to 2025</span></a></li><li><a href="index.html#exp-neuro"><span class="nav__mi">Senior executive, product development</span><span class="nav__ms">NeuroEquilibrium, 2022 to 2023</span></a></li><li><a href="index.html#exp-metal"><span class="nav__mi">Assistant design engineer</span><span class="nav__ms">Metallizing Equipment, 2019 to 2021</span></a></li></ul><a class="nav__all" href="index.html#experience">The full timeline</a></section><section class="nav__group"><a class="nav__all" href="index.html#skills">Skills</a></section><section class="nav__group"><a class="nav__all" href="index.html#certifications">Certifications</a></section></div></li>
+        <li><a class="btn" href="index.html#contact">Contact me</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="home-title">
+    <div class="container">
+      <div class="sheet">
+
+        <h1 id="home-title" class="hero__title" data-title>Mechatronics engineer, from CAD to control.</h1>
+
+        <div class="hero__body">
+          <p class="hero__lead" data-lead>Six years developing regulated medical devices and industrial machines, now a robotics engineer in Sydney with a master’s in mechatronics. I design the hardware, write the firmware, tune the control and test it on the real build.</p>
+          <div class="actions">
+            <a class="btn" href="#work">See the projects</a>
+            <a class="btn btn--quiet" href="#experience">My experience</a>
+          </div>
+        </div>
+
+        <figure class="hero__rig">
+          <div class="rover" data-rover>
+            <img class="rover__poster" src="images/home/rover-poster.webp" width="1198" height="998" fetchpriority="high" alt="My lane-following robot, exploded from its SolidWorks assembly: mecanum wheels and motors pulled outward, plates, covers and camera mount lifted above the base">
+          </div>
+          <figcaption class="label">My lane-following robot, from its SolidWorks assembly. Drag to turn it.</figcaption>
+        </figure>
+
+        <dl class="titleblock">
+          <div><dt class="label">name</dt><dd>K. S. Shekhawat</dd></div>
+          <div><dt class="label">now</dt><dd>Robotics engineer, Prenten Robotics</dd></div>
+          <div><dt class="label">study</dt><dd>M.Eng Mechatronics, Macquarie, 2025 to 2026</dd></div>
+          <div><dt class="label">based in</dt><dd>Sydney, Australia</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visitor prompt: a two-question dialog on the first visit, and a bar to change the answer.
+       Shown only when scripting runs; without it the page keeps its default order. -->
+  <section class="tailor" id="tailor" aria-label="Tailor this page" hidden>
+    <div class="container tailor__bar">
+      <p data-status>See the work most relevant to you first.</p>
+      <button type="button" class="btn btn--quiet" data-open>Tailor this page</button>
+      <button type="button" class="linkbtn" data-reset hidden>Show everything in the default order</button>
+    </div>
+  </section>
+
+  <dialog class="ask" id="ask" aria-labelledby="ask-title">
+    <form method="dialog" class="ask__form" data-ask tabindex="-1">
+      <p class="label ask__step" data-step-label>Question 1 of 2</p>
+
+      <fieldset class="ask__q" data-step="1">
+        <legend><h2 id="ask-title" class="ask__title">What brings you here?</h2></legend>
+        <p class="ask__hint">Pick your field and I’ll show the most relevant work first.</p>
+        <div class="chips">
+          <label><input type="radio" name="field" value="robotics"><span>Robotics</span></label>
+          <label><input type="radio" name="field" value="mechanical"><span>Mechanical design and CAD</span></label>
+          <label><input type="radio" name="field" value="embedded"><span>Embedded software</span></label>
+          <label><input type="radio" name="field" value="controls"><span>Controls</span></label>
+          <label><input type="radio" name="field" value="automation"><span>PLC and automation</span></label>
+          <label><input type="radio" name="field" value="medical"><span>Medical devices</span></label>
+          <label><input type="radio" name="field" value="other"><span>Something else</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="ask__q" data-step="2" hidden>
+        <legend><h2 class="ask__title">What are you hiring for?</h2></legend>
+        <p class="ask__hint">Optional. It fills in the contact form for you.</p>
+        <div class="chips">
+          <label><input type="radio" name="role" value="A graduate role"><span>A graduate role</span></label>
+          <label><input type="radio" name="role" value="An internship"><span>An internship</span></label>
+          <label><input type="radio" name="role" value="A full-time role"><span>A full-time role</span></label>
+          <label><input type="radio" name="role" value="A contract"><span>A contract</span></label>
+          <label><input type="radio" name="role" value="Just looking"><span>Just looking</span></label>
+        </div>
+      </fieldset>
+
+      <div class="ask__actions">
+        <button type="button" class="btn" data-next disabled>Next</button>
+        <button type="button" class="btn" data-finish hidden>Show my page</button>
+        <button type="button" class="btn btn--quiet" data-back hidden>Back</button>
+        <button type="button" class="linkbtn" data-skip>Skip, show everything</button>
+      </div>
+    </form>
+  </dialog>
+
+  <section class="tools" id="skills" aria-labelledby="tools-title">
+    <div class="container">
+      <div class="tools__head">
+        <h2 id="tools-title">Skills</h2>
+        <p>What I work with, and a result from each. The skills for your field come first.</p>
+      </div>
+      <div class="tools__list" data-tools>
+        <article class="tile" data-g="cad">
+          <h3>CAD and simulation</h3>
+          <p class="tile__keys">SolidWorks (incl. Flow Simulation), Creo, CATIA V6, AutoCAD, FEA, GD&amp;T, tolerance analysis</p>
+          <ul class="tile__proof" data-cycle><li><p class="tile__num">30<span>%</span></p><p class="tile__head">lighter medical enclosures, redesigned and proven with FEA</p><a class="label" href="#exp-neuro">NeuroEquilibrium</a></li><li hidden><p class="tile__num">5<span>min</span></p><p class="tile__head">or less to mount the sensor rig I designed for a K9 quadruped</p><a class="label" href="#exp-prenten">Prenten Robotics</a></li><li hidden><p class="tile__num">97<span>%</span></p><p class="tile__head">accuracy on a CNC-machined welding fixture, against 80% by hand</p><a class="label" href="#experience">Borana Pumps</a></li></ul>
+        </article>
+        <article class="tile" data-g="embedded">
+          <h3>Embedded</h3>
+          <p class="tile__keys">C, C++, Arduino (AVR, ARM), ESP32, STM32, Teensy, NVIDIA Jetson, UART, SPI, I2C, BLE, nRF24L01, KiCad</p>
+          <ul class="tile__proof" data-cycle><li><p class="tile__num">400<span>ms</span></p><p class="tile__head">to a safe stop if the radio link drops, on an 8-bit Arduino</p><a class="label" href="projects/thesis.html">Master’s thesis</a></li><li hidden><p class="tile__num">200<span>Hz</span></p><p class="tile__head">inner PID loop on a Teensy 4.0, inside a 50&nbsp;Hz outer loop</p><a class="label" href="projects/ball-beam.html">Ball-beam rig</a></li><li hidden><p class="tile__num">6<span>values</span></p><p class="tile__head">sent every 20&nbsp;s instead of raw vibration, computed on the node</p><a class="label" href="projects/iiot.html">Motor fault monitoring</a></li></ul>
+        </article>
+        <article class="tile" data-g="controls">
+          <h3>Controls</h3>
+          <p class="tile__keys">PID and cascaded control, system identification, modelling and simulation in MATLAB, motor control, sensor fusion</p>
+          <ul class="tile__proof" data-cycle><li><p class="tile__num">0.5<span>%</span></p><p class="tile__head">overshoot gap between my model and the real rig</p><a class="label" href="projects/ball-beam.html">Ball-beam rig</a></li><li hidden><p class="tile__num">0.5<span>s</span></p><p class="tile__head">to reach wheel speed, with 0% steady-state error</p><a class="label" href="projects/lane.html">Lane-following robot</a></li><li hidden><p class="tile__num">0.4<span>cm</span></p><p class="tile__head">position error after a 4&nbsp;m drive, with no overhead camera</p><a class="label" href="projects/thesis.html">Master’s thesis</a></li></ul>
+        </article>
+        <article class="tile" data-g="robotics">
+          <h3>Robotics and vision</h3>
+          <p class="tile__keys">ROS&nbsp;2, Nav2, SLAM, LiDAR, OpenCV, YOLO, TensorRT, camera calibration, CVAT</p>
+          <ul class="tile__proof" data-cycle><li><p class="tile__num">0.4<span>cm</span></p><p class="tile__head">position error after a 4&nbsp;m drive, with no overhead camera</p><a class="label" href="projects/thesis.html">Master’s thesis</a></li><li hidden><p class="tile__num">14.9<span>ms</span></p><p class="tile__head">to recognise a road sign on a Jetson Nano with TensorRT</p><a class="label" href="projects/lane.html">Lane-following robot</a></li><li hidden><p class="tile__num">5<span>stages</span></p><p class="tile__head">of a ROS&nbsp;2 delivery mission, run hands-off</p><a class="label" href="projects/ros2.html">ROS 2 delivery rover</a></li></ul>
+        </article>
+        <article class="tile" data-g="automation">
+          <h3>Automation</h3>
+          <p class="tile__keys">Omron PLC (Sysmac Studio), ladder logic, HMI, pneumatics, ABB RobotStudio and RAPID, MQTT, Node-RED</p>
+          <ul class="tile__proof" data-cycle><li><p class="tile__num">2<span>stages</span></p><p class="tile__head">of UV lamp protection in ladder logic, with interlocked valves</p><a class="label" href="projects/plc.html">Stormwater PLC</a></li><li hidden><p class="tile__num">4<span>points</span></p><p class="tile__head">to calibrate an ABB tool, then run on the real IRB120</p><a class="label" href="projects/abb.html">ABB robot arm</a></li><li hidden><p class="tile__num">95<span>%</span></p><p class="tile__head">accuracy telling motor faults apart, in a paper accepted at ICST&nbsp;2026</p><a class="label" href="projects/iiot.html">Motor fault monitoring</a></li></ul>
+        </article>
+        <article class="tile" data-g="quality">
+          <h3>Quality and regulatory</h3>
+          <p class="tile__keys">ISO&nbsp;13485, ISO&nbsp;14971, IEC&nbsp;60601-1, DFMEA, PFMEA, FAI, V&amp;V, ECR and ECN, TGA documentation, Six Sigma Green Belt</p>
+          <ul class="tile__proof" data-cycle><li><p class="tile__num">0<span>issues</span></p><p class="tile__head">at the ISO&nbsp;13485 audit, with ISO&nbsp;14971 risk files kept current</p><a class="label" href="#exp-syrma">Syrma Johari Medtech</a></li><li hidden><p class="tile__num">1<span>recall</span></p><p class="tile__head">closed for good by a solenoid valve redesign</p><a class="label" href="#exp-syrma">Syrma Johari Medtech</a></li><li hidden><p class="tile__num">200<span>N</span></p><p class="tile__head">foam test jig, fully 3D printed, for pressure-injury risk</p><a class="label" href="#exp-nsw">NSW Health</a></li></ul>
+        </article>
+        <article class="tile" data-g="software">
+          <h3>Software</h3>
+          <p class="tile__keys">Python (NumPy, Pandas, scikit-learn, Matplotlib), Linux, Git, Docker, REST APIs</p>
+          <ul class="tile__proof" data-cycle><li><p class="tile__num">95<span>%</span></p><p class="tile__head">accuracy telling motor faults apart, in a paper accepted at ICST&nbsp;2026</p><a class="label" href="projects/iiot.html">Motor fault monitoring</a></li><li hidden><p class="tile__num">5<span>stages</span></p><p class="tile__head">of a ROS&nbsp;2 delivery mission, run hands-off</p><a class="label" href="projects/ros2.html">ROS 2 delivery rover</a></li><li hidden><p class="tile__num">14.9<span>ms</span></p><p class="tile__head">to recognise a road sign on a Jetson Nano with TensorRT</p><a class="label" href="projects/lane.html">Lane-following robot</a></li></ul>
+        </article>
+        <article class="tile" data-g="mfg">
+          <h3>Manufacturing</h3>
+          <p class="tile__keys">Injection moulding DFM, thermoforming, vacuum casting, sheet metal, CNC, MJF, SLA and FDM 3D printing</p>
+          <ul class="tile__proof" data-cycle><li><p class="tile__num">40<span>%</span></p><p class="tile__head">lower production cost: a medical trolley moved to thermoforming</p><a class="label" href="#exp-syrma">Syrma Johari Medtech</a></li><li hidden><p class="tile__num">97<span>%</span></p><p class="tile__head">accuracy on a CNC-machined welding fixture, against 80% by hand</p><a class="label" href="#experience">Borana Pumps</a></li></ul>
+        </article>
+        <article class="tile" data-g="lab">
+          <h3>Lab and bench</h3>
+          <p class="tile__keys">Oscilloscope, multimeter, bench power supply, THT and SMD soldering, wiring harnesses, crimping</p>
+          <ul class="tile__proof" data-cycle><li><p class="tile__num">0<span>shutdowns</span></p><p class="tile__head">on battery at full GPU and motor load, after I traced a Jetson Nano brown-out and fixed it with low-ESR capacitors</p><a class="label" href="projects/lane.html">Lane-following robot</a></li><li hidden><p class="tile__num">200<span>N</span></p><p class="tile__head">foam test jig, fully 3D printed, for pressure-injury risk</p><a class="label" href="#exp-nsw">NSW Health</a></li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="flow" data-flow>
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="container">
+      <div class="work__head">
+        <h2 id="work-title">Projects</h2>
+        <p>Eight builds. Turn the shelf, open one for the short version, then read its full page.</p>
+      </div>
+      <div class="cards" data-cards>
+        <article class="card" data-slug="ball-beam" data-short="Ball and beam" id="p-ball-beam" data-photos="[{&quot;s&quot;: &quot;images/work/ball-beam/apparatus-labelled.webp&quot;, &quot;w&quot;: 1558, &quot;h&quot;: 1535, &quot;c&quot;: &quot;Labelled ball-beam apparatus: Teensy 4.0, L298N driver, NeveRest gear motor, encoder, beam and linear displacement sensor&quot;}, {&quot;s&quot;: &quot;images/work/ball-beam/back-emf-constant.webp&quot;, &quot;w&quot;: 1600, &quot;h&quot;: 954, &quot;c&quot;: &quot;Voltage vs angular speed with linear fit giving Ke = 0.36&quot;}, {&quot;s&quot;: &quot;images/work/ball-beam/ball-free-body-diagram.webp&quot;, &quot;w&quot;: 1018, &quot;h&quot;: 750, &quot;c&quot;: &quot;Free-body diagram of the ball on the tilted beam&quot;}, {&quot;s&quot;: &quot;images/work/ball-beam/circuit-schematic.webp&quot;, &quot;w&quot;: 1400, &quot;h&quot;: 923, &quot;c&quot;: &quot;KiCad schematic: Teensy 4.0, L298N motor driver, encoder, motor and potentiometer&quot;}, {&quot;s&quot;: &quot;images/work/ball-beam/closed-loop-step-response.webp&quot;, &quot;w&quot;: 931, &quot;h&quot;: 620, &quot;c&quot;: &quot;Closed-loop step response: Euler model vs experiment, 40 mm setpoint&quot;}, {&quot;s&quot;: &quot;images/work/ball-beam/control-flow.webp&quot;, &quot;w&quot;: 693, &quot;h&quot;: 390, &quot;c&quot;: &quot;Control flow: setpoint to outer position loop, inner angle loop, motor driver, motor, ball-beam, with encoder and potentiometer feedback&quot;}, {&quot;s&quot;: &quot;images/work/ball-beam/motor-time-constant.webp&quot;, &quot;w&quot;: 750, &quot;h&quot;: 516, &quot;c&quot;: &quot;Measured motor speed step response vs first-order model&quot;}, {&quot;s&quot;: &quot;images/work/ball-beam/open-loop-ball-position.webp&quot;, &quot;w&quot;: 946, &quot;h&quot;: 577, &quot;c&quot;: &quot;Open-loop ball position: Euler model vs experiment&quot;}, {&quot;s&quot;: &quot;images/work/ball-beam/open-loop-motor-speed.webp&quot;, &quot;w&quot;: 931, &quot;h&quot;: 420, &quot;c&quot;: &quot;Motor speed for CW and CCW PWM steps: Euler model vs experiment&quot;}]">
+          <a class="card__media" href="projects/ball-beam.html" tabindex="-1" aria-hidden="true"><img src="images/work/ball-beam/apparatus-labelled.webp" width="1558" height="1535" loading="lazy" alt=""></a>
+          <p class="label card__kind">Control systems, individual project</p>
+          <h3><a href="projects/ball-beam.html">Ball-beam balancing with cascaded PID</a></h3>
+          <p class="card__line">Cascaded PID control on a Teensy 4.0, tuned against a MATLAB model I built from my own bench tests of the motor. The same balance-an-unstable-system problem sits behind drone stabilisers, camera gimbals and self-balancing robots.</p>
+          <ul class="card__nums"><li><strong>0.5%</strong> gap between my model’s overshoot and the real rig’s, 72.9% against 72.4%, so tuning in simulation carries over to hardware</li><li><strong>200 Hz</strong> inner beam-angle loop on a Teensy 4.0, inside a 50 Hz ball-position loop</li><li><strong>5-state</strong> MATLAB model built from motor constants I measured on the bench</li></ul>
+          <p class="card__part"><span class="label">My part</span> All of it, hardware to software</p>
+          <p class="card__skills"><span class="label">Skills</span> PID control, system identification, MATLAB modelling, embedded C++ on Teensy, KiCad, computer vision</p>
+          <div class="card__links"><a class="btn" href="projects/ball-beam.html">Read the project</a><a class="card__gh" href="https://github.com/kundansingh012/Engineering-Project/tree/main/Ball-Beam%20Balancing%20with%20Cascaded%20PID%20Control">Code on GitHub</a></div>
+        </article>
+        <article class="card" data-slug="thesis" data-short="Swarm positioning" id="p-thesis" data-photos="[{&quot;s&quot;: &quot;images/work/thesis/rover-nrf-link.webp&quot;, &quot;w&quot;: 1284, &quot;h&quot;: 670, &quot;c&quot;: &quot;Thesis robot with its nRF24L01 radio, and the PC-side bridge transmitter on an Arduino Mega&quot;}, {&quot;s&quot;: &quot;images/work/thesis/calibration-accuracy.webp&quot;, &quot;w&quot;: 1600, &quot;h&quot;: 667, &quot;c&quot;: &quot;Drive calibration accuracy&quot;}, {&quot;s&quot;: &quot;images/work/thesis/error-progression.webp&quot;, &quot;w&quot;: 1500, &quot;h&quot;: 840, &quot;c&quot;: &quot;Position error across development stages&quot;}, {&quot;s&quot;: &quot;images/work/thesis/ground-truth-square.webp&quot;, &quot;w&quot;: 1200, &quot;h&quot;: 1200, &quot;c&quot;: &quot;Commanded vs IMU-fused vs wheel-only vs measured pose on a 1 m square&quot;}, {&quot;s&quot;: &quot;images/work/thesis/homing-outbound.webp&quot;, &quot;w&quot;: 1050, &quot;h&quot;: 1050, &quot;c&quot;: &quot;Homing test outbound leg&quot;}, {&quot;s&quot;: &quot;images/work/thesis/homing-return.webp&quot;, &quot;w&quot;: 1050, &quot;h&quot;: 1050, &quot;c&quot;: &quot;Homing test return leg&quot;}, {&quot;s&quot;: &quot;images/work/thesis/navigation-obstacle-avoidance.webp&quot;, &quot;w&quot;: 766, &quot;h&quot;: 746, &quot;c&quot;: &quot;Click-to-navigate run around a mapped obstacle, returning home&quot;}, {&quot;s&quot;: &quot;images/work/thesis/path-planning.webp&quot;, &quot;w&quot;: 1600, &quot;h&quot;: 1067, &quot;c&quot;: &quot;A* path planner self-test on an inflated costmap&quot;}, {&quot;s&quot;: &quot;images/work/thesis/pid-step-response.webp&quot;, &quot;w&quot;: 1600, &quot;h&quot;: 1018, &quot;c&quot;: &quot;Per-wheel PI speed step response&quot;}, {&quot;s&quot;: &quot;images/work/thesis/poster-preview.webp&quot;, &quot;w&quot;: 1600, &quot;h&quot;: 1130, &quot;c&quot;: &quot;Thesis B poster&quot;}, {&quot;s&quot;: &quot;images/work/thesis/system-overview.webp&quot;, &quot;w&quot;: 1600, &quot;h&quot;: 469, &quot;c&quot;: &quot;System overview: PC (Python) to bridge transmitter over USB serial, bridge to rover over 2.4 GHz nRF24L01, telemetry returned on the ACK payload&quot;}, {&quot;s&quot;: &quot;images/work/thesis/waypoint-convergence.webp&quot;, &quot;w&quot;: 1200, &quot;h&quot;: 1200, &quot;c&quot;: &quot;Waypoint convergence on a rectangle mission&quot;}, {&quot;s&quot;: &quot;images/work/thesis/wheel-vs-imu.webp&quot;, &quot;w&quot;: 1200, &quot;h&quot;: 1200, &quot;c&quot;: &quot;Wheel-only vs IMU heading comparison&quot;}]">
+          <a class="card__media" href="projects/thesis.html" tabindex="-1" aria-hidden="true"><img src="images/work/thesis/rover-nrf-link.webp" width="1284" height="670" loading="lazy" alt=""></a>
+          <p class="label card__kind">Robotics, master’s thesis</p>
+          <h3><a href="projects/thesis.html">Camera-free positioning for a robot swarm</a></h3>
+          <p class="card__line">On-board positioning for a mecanum robot: wheel encoders fused with an IMU on an 8-bit Arduino, talking to a PC over an nRF24L01 radio link. Warehouse robots and AGVs use the same approach where cameras and GPS cannot reach.</p>
+          <ul class="card__nums"><li><strong>0.4 cm</strong> estimate error after a 4 m square, while the robot itself drifted 21.4 cm and a wheel-only estimate missed it</li><li><strong>1.4 cm</strong> estimated final error on a 3.5 m waypoint mission</li><li><strong>6 faults</strong> caught by my validation tests that would otherwise have given plausible but wrong results</li></ul>
+          <p class="card__part"><span class="label">My part</span> Individual thesis; the robot base and controller board came from the lab</p>
+          <p class="card__skills"><span class="label">Skills</span> Embedded C++, IMU and encoder fusion, nRF24L01 radio protocol, Python tools, A* path planning, test design</p>
+          <div class="card__links"><a class="btn" href="projects/thesis.html">Read the project</a><a class="card__gh" href="https://github.com/kundansingh012/Engineering-Project/tree/main/Thesis%20-%20Robust%202D%20Positioning%20System%20for%20a%20Mobile%20Robot%20Swarm">Code on GitHub</a></div>
+        </article>
+        <article class="card" data-slug="lane" data-short="Lane robot" id="p-lane" data-photos="[{&quot;s&quot;: &quot;images/work/lane/live-run-with-app.webp&quot;, &quot;w&quot;: 1600, &quot;h&quot;: 900, &quot;c&quot;: &quot;The robot following the blue-tape track, next to the live web app showing the camera view, bird's-eye view, track map and drive controls&quot;}, {&quot;s&quot;: &quot;images/work/lane/robot-cad-render.webp&quot;, &quot;w&quot;: 715, &quot;h&quot;: 517, &quot;c&quot;: &quot;SolidWorks render of the robot with Jetson Nano, camera mount and mecanum wheels&quot;}, {&quot;s&quot;: &quot;images/work/lane/track-map.webp&quot;, &quot;w&quot;: 800, &quot;h&quot;: 800, &quot;c&quot;: &quot;Track map built while driving: tape seen by the camera, placed at the robot’s odometry pose&quot;}]">
+          <a class="card__media" href="projects/lane.html" tabindex="-1" aria-hidden="true"><img src="images/work/lane/live-run-with-app.webp" width="1600" height="900" loading="lazy" alt=""></a>
+          <p class="label card__kind">Vision and robot design</p>
+          <h3><a href="projects/lane.html">Lane-following mecanum robot</a></h3>
+          <p class="card__line">A robot I designed in SolidWorks and built around a Jetson Nano, using OpenCV to follow lanes and YOLO with TensorRT to read road signs. It is a small-scale version of lane keeping and sign recognition in driver-assist systems and factory AGVs.</p>
+          <ul class="card__nums"><li><strong>14.9 ms</strong> per road-sign detection on the Jetson Nano, after I converted YOLO to TensorRT</li><li><strong>22.4 fps</strong> for the whole program, with camera, web app and sign detection all running</li><li><strong>35 runs</strong> 74 minutes of logged runs, replayed to test rule changes without the robot</li></ul>
+          <p class="card__part"><span class="label">My part</span> Designed and built the robot; extended our Group 14 course software on my own</p>
+          <p class="card__skills"><span class="label">Skills</span> SolidWorks, 3D printing, OpenCV, YOLO and TensorRT, Python, pure pursuit, PI control, power debugging</p>
+          <div class="card__links"><a class="btn" href="projects/lane.html">Read the project</a><a class="card__gh" href="https://github.com/kundansingh012/Engineering-Project/tree/main/Vision-Based%20Lane-Following%20Mecanum%20Robot">Code on GitHub</a></div>
+        </article>
+        <article class="card" data-slug="ros2" data-short="ROS 2 rover" id="p-ros2" data-photos="[{&quot;s&quot;: &quot;images/work/ros2/rover-waypoints.webp&quot;, &quot;w&quot;: 1100, &quot;h&quot;: 284, &quot;c&quot;: &quot;The rover at its pickup waypoints in the sandbox&quot;}, {&quot;s&quot;: &quot;images/work/ros2/boom-gate-wiring.webp&quot;, &quot;w&quot;: 1100, &quot;h&quot;: 817, &quot;c&quot;: &quot;Boom gate wiring: Arduino Uno, two ultrasonic sensors and a servo&quot;}, {&quot;s&quot;: &quot;images/work/ros2/boom-gate-workflow.webp&quot;, &quot;w&quot;: 1100, &quot;h&quot;: 520, &quot;c&quot;: &quot;Boom gate workflow: either proximity sensor opens the gate, otherwise it closes&quot;}, {&quot;s&quot;: &quot;images/work/ros2/slam-map.webp&quot;, &quot;w&quot;: 459, &quot;h&quot;: 383, &quot;c&quot;: &quot;2D map of the sandbox generated with SLAM, shown in RViz&quot;}]">
+          <a class="card__media" href="projects/ros2.html" tabindex="-1" aria-hidden="true"><img src="images/work/ros2/rover-waypoints.webp" width="1100" height="284" loading="lazy" alt=""></a>
+          <p class="label card__kind">Robotics, team of three</p>
+          <h3><a href="projects/ros2.html">ROS 2 delivery rover</a></h3>
+          <p class="card__line">Autonomous delivery on ROS 2: LiDAR SLAM builds the map, Nav2 drives the route, and my Python node runs the mission and an Arduino boom gate. Warehouse and hospital delivery robots move goods between stations the same way.</p>
+          <ul class="card__nums"><li><strong>5 stages</strong> pickup, gate, drop-off, gate and home, run hands-off in testing by my mission-control node</li><li><strong>0.2 m</strong> LiDAR reading that tells the rover the gate is open; rover and gate share no link</li><li><strong>5 s</strong> gate hold after the rover is seen, so the boom cannot close on it</li></ul>
+          <p class="card__part"><span class="label">My part</span> Python mission control, the boom gate, integration tests, documentation</p>
+          <p class="card__skills"><span class="label">Skills</span> ROS 2, Nav2, SLAM, Python, Arduino, ultrasonic sensing, integration testing</p>
+          <div class="card__links"><a class="btn" href="projects/ros2.html">Read the project</a><a class="card__gh" href="https://github.com/kundansingh012/Engineering-Project/tree/main/Autonomous%20Rover%20using%20ROS2%20%26%20SLAM">Code on GitHub</a></div>
+        </article>
+        <article class="card" data-slug="iiot" data-short="Motor monitoring" id="p-iiot" data-photos="[{&quot;s&quot;: &quot;images/work/iiot/testbench.webp&quot;, &quot;w&quot;: 700, &quot;h&quot;: 933, &quot;c&quot;: &quot;Motor testbench with the Arduino sensor node on a breadboard&quot;}, {&quot;s&quot;: &quot;images/work/iiot/architecture.webp&quot;, &quot;w&quot;: 1100, &quot;h&quot;: 1108, &quot;c&quot;: &quot;Communication architecture: sensors to Arduino, then MQTT to Node-RED and HTTP to ThingSpeak&quot;}, {&quot;s&quot;: &quot;images/work/iiot/confusion-matrices.webp&quot;, &quot;w&quot;: 1300, &quot;h&quot;: 597, &quot;c&quot;: &quot;Confusion matrices for the SVM and logistic regression classifiers&quot;}, {&quot;s&quot;: &quot;images/work/iiot/feature-boxplots.webp&quot;, &quot;w&quot;: 1100, &quot;h&quot;: 889, &quot;c&quot;: &quot;Boxplots of each measured feature by class&quot;}, {&quot;s&quot;: &quot;images/work/iiot/live-dashboard.webp&quot;, &quot;w&quot;: 1100, &quot;h&quot;: 739, &quot;c&quot;: &quot;Real-time dashboard showing a detected misalignment with confidence scores&quot;}, {&quot;s&quot;: &quot;images/work/iiot/pca-projection.webp&quot;, &quot;w&quot;: 1008, &quot;h&quot;: 780, &quot;c&quot;: &quot;PCA projection of the six standardised vibration features&quot;}, {&quot;s&quot;: &quot;images/work/iiot/wiring-diagram.webp&quot;, &quot;w&quot;: 793, &quot;h&quot;: 503, &quot;c&quot;: &quot;Wiring diagram of the sensor node&quot;}]">
+          <a class="card__media" href="projects/iiot.html" tabindex="-1" aria-hidden="true"><img src="images/work/iiot/testbench.webp" width="700" height="933" loading="lazy" alt=""></a>
+          <p class="label card__kind">IIoT and machine learning, team project</p>
+          <h3><a href="projects/iiot.html">Motor fault monitoring with IIoT</a></h3>
+          <p class="card__line">Predictive maintenance on a budget: an Arduino Nano 33 IoT measures motor vibration, sends features over MQTT, and an SVM flags soft-foot or misalignment. Factories use the same idea to fix pumps, fans and conveyors before they fail.</p>
+          <ul class="card__nums"><li><strong>95.0%</strong> fault classification accuracy with an SVM, against 90.6% for logistic regression</li><li><strong>6 values</strong> sent every 20 s instead of a raw vibration stream, computed on the node</li><li><strong>ICST 2026</strong> conference paper accepted, which I co-authored</li></ul>
+          <p class="card__part"><span class="label">My part</span> Team member and co-author of the ICST 2026 paper</p>
+          <p class="card__skills"><span class="label">Skills</span> IIoT, MQTT, Node-RED, vibration analysis, Python, scikit-learn</p>
+          <div class="card__links"><a class="btn" href="projects/iiot.html">Read the project</a><a class="card__gh" href="https://github.com/kundansingh012/Engineering-Project/tree/main/IIOT%20-%20Condition%20Monitoring%20Of%20An%20Electric%20Motor">Code on GitHub</a></div>
+        </article>
+        <article class="card" data-slug="plc" data-short="Stormwater PLC" id="p-plc" data-photos="[{&quot;s&quot;: &quot;images/work/plc/control-module.webp&quot;, &quot;w&quot;: 621, &quot;h&quot;: 827, &quot;c&quot;: &quot;Main control module with PLC, HMI, pushbuttons and lamps&quot;}, {&quot;s&quot;: &quot;images/work/plc/hmi-overview.webp&quot;, &quot;w&quot;: 1003, &quot;h&quot;: 597, &quot;c&quot;: &quot;HMI system overview screen&quot;}, {&quot;s&quot;: &quot;images/work/plc/hmi-process-control.webp&quot;, &quot;w&quot;: 1005, &quot;h&quot;: 604, &quot;c&quot;: &quot;HMI process control screen showing tanks, valves, pump and UV filter&quot;}, {&quot;s&quot;: &quot;images/work/plc/ladder-pump-logic.webp&quot;, &quot;w&quot;: 846, &quot;h&quot;: 596, &quot;c&quot;: &quot;Ladder logic rungs for pump start/stop and Valve 1 opening&quot;}, {&quot;s&quot;: &quot;images/work/plc/pid-diagram.webp&quot;, &quot;w&quot;: 1100, &quot;h&quot;: 574, &quot;c&quot;: &quot;Piping and instrumentation diagram of the stormwater harvesting system&quot;}, {&quot;s&quot;: &quot;images/work/plc/pneumatic-rig.webp&quot;, &quot;w&quot;: 726, &quot;h&quot;: 545, &quot;c&quot;: &quot;Pneumatic cylinders and solenoid valves on the rig&quot;}]">
+          <a class="card__media" href="projects/plc.html" tabindex="-1" aria-hidden="true"><img src="images/work/plc/control-module.webp" width="621" height="827" loading="lazy" alt=""></a>
+          <p class="label card__kind">Industrial automation</p>
+          <h3><a href="projects/plc.html">Stormwater harvesting PLC</a></h3>
+          <p class="card__line">Industrial control on an Omron PLC: ladder logic with safety interlocks and an HMI that runs a stormwater filtering plant on a training rig. The same kind of logic runs water treatment, irrigation and process plants.</p>
+          <ul class="card__nums"><li><strong>2 stages</strong> of UV lamp protection: cut-out at its temperature limit, then lock-out with forced cooling</li><li><strong>16 inputs</strong> from 4 pushbuttons, read as binary combinations, with timers that reject half-presses</li><li><strong>4 valves</strong> each with its own maintenance counter, plus alarm logging and a self-test from the HMI</li></ul>
+          <p class="card__part"><span class="label">My part</span> Ladder logic, safety logic and HMI</p>
+          <p class="card__skills"><span class="label">Skills</span> Omron Sysmac Studio, ladder logic, interlocks and safety logic, HMI design, pneumatics, P&amp;ID</p>
+          <div class="card__links"><a class="btn" href="projects/plc.html">Read the project</a><a class="card__gh" href="https://github.com/kundansingh012/Engineering-Project/tree/main/PLC-Based%20Smart%20Stormwater%20Harvesting%20System">Code on GitHub</a></div>
+        </article>
+        <article class="card" data-slug="abb" data-short="ABB arm" id="p-abb" data-photos="[{&quot;s&quot;: &quot;images/work/abb/workstation.webp&quot;, &quot;w&quot;: 748, &quot;h&quot;: 585, &quot;c&quot;: &quot;Workstation with robot, pen tool, reference cone, table and A4 paper&quot;}, {&quot;s&quot;: &quot;images/work/abb/flexpendant-tcp.webp&quot;, &quot;w&quot;: 803, &quot;h&quot;: 601, &quot;c&quot;: &quot;FlexPendant tool frame definition using the TCP and Z method&quot;}, {&quot;s&quot;: &quot;images/work/abb/tcp-calibration.webp&quot;, &quot;w&quot;: 723, &quot;h&quot;: 502, &quot;c&quot;: &quot;Pen tip touching the reference cone during TCP calibration&quot;}, {&quot;s&quot;: &quot;images/work/abb/work-envelope.webp&quot;, &quot;w&quot;: 807, &quot;h&quot;: 650, &quot;c&quot;: &quot;IRB120 with its work envelope displayed&quot;}, {&quot;s&quot;: &quot;images/work/abb/writing-path.webp&quot;, &quot;w&quot;: 720, &quot;h&quot;: 395, &quot;c&quot;: &quot;Generated writing path over the paper in RobotStudio&quot;}]">
+          <a class="card__media" href="projects/abb.html" tabindex="-1" aria-hidden="true"><img src="images/work/abb/workstation.webp" width="748" height="585" loading="lazy" alt=""></a>
+          <p class="label card__kind">Industrial robotics</p>
+          <h3><a href="projects/abb.html">ABB IRB120 writing with a pen</a></h3>
+          <p class="card__line">Offline robot programming: an ABB IRB120 path built and checked in RobotStudio, calibrated to a real pen tool, then run on the physical arm. Factories set up welding, gluing and painting robots this way without stopping the line.</p>
+          <ul class="card__nums"><li><strong>4 points</strong> to calibrate the pen tip with the TCP &amp; Z method, as on a production cell</li><li><strong>0</strong> unreachable targets: every point checked in simulation before the program ran on the real robot</li><li><strong>1 workstation</strong> modelled from the lab, so simulated targets land on the real table and paper</li></ul>
+          <p class="card__part"><span class="label">My part</span> Tool, TCP calibration, workstation, path and transfer</p>
+          <p class="card__skills"><span class="label">Skills</span> ABB RobotStudio, RAPID, TCP calibration, offline programming, FlexPendant</p>
+          <div class="card__links"><a class="btn" href="projects/abb.html">Read the project</a><a class="card__gh" href="https://github.com/kundansingh012/Engineering-Project/tree/main/ABB%20IRB120%20Robotic%20Arm%20Simulation">Code on GitHub</a></div>
+        </article>
+        <article class="card" data-slug="eeg" data-short="EEG rover" id="p-eeg" data-photos="[{&quot;s&quot;: &quot;images/work/eeg/rover.webp&quot;, &quot;w&quot;: 1100, &quot;h&quot;: 826, &quot;c&quot;: &quot;The assembled rover with motor driver and XIAO ESP32C6&quot;}, {&quot;s&quot;: &quot;images/work/eeg/electrode-placement.webp&quot;, &quot;w&quot;: 1100, &quot;h&quot;: 368, &quot;c&quot;: &quot;Electrode placement for the EEG and EMG channels&quot;}, {&quot;s&quot;: &quot;images/work/eeg/rover-wiring.webp&quot;, &quot;w&quot;: 1100, &quot;h&quot;: 722, &quot;c&quot;: &quot;Wiring between the XIAO ESP32C6, MX1508 motor driver, battery and two DC motors&quot;}]">
+          <a class="card__media" href="projects/eeg.html" tabindex="-1" aria-hidden="true"><img src="images/work/eeg/rover.webp" width="1100" height="826" loading="lazy" alt=""></a>
+          <p class="label card__kind">Biosignals, teaching build</p>
+          <h3><a href="projects/eeg.html">Rover driven by EEG and EMG</a></h3>
+          <p class="card__line">Brain- and muscle-controlled driving: EEG and EMG signals read by an ESP32 board and sent over Bluetooth to a rover, built as a hands-on lesson for students. Similar signals control prosthetic hands, assistive wheelchairs and rehab devices.</p>
+          <ul class="card__nums"><li><strong>3 channels</strong> one EEG and one EMG from each arm, sampled at 512 Hz</li><li><strong>5 commands</strong> forward, left, right, reverse and stop, sent over Bluetooth LE</li></ul>
+          <p class="card__part"><span class="label">My part</span> Hardware design, build and integration; lesson plan. The firmware is existing NPG Lite code</p>
+          <p class="card__skills"><span class="label">Skills</span> ESP32, Bluetooth LE, EEG and EMG signals, motor drivers, hardware integration, teaching</p>
+          <div class="card__links"><a class="btn" href="projects/eeg.html">Read the project</a><a class="card__gh" href="https://github.com/kundansingh012/Engineering-Project/tree/main/EEG%20%26%20EMG%20Signal-Driven%20Rover">Code on GitHub</a></div>
+        </article>
+      </div>
+    </div>
+    <div class="shelf" data-shelf hidden>
+      <div class="shelf__view" data-view tabindex="0" role="group" aria-roledescription="carousel" aria-label="Project shelf. Use the left and right arrow keys to turn it, Enter to open.">
+        <div class="shelf__stage" data-stage></div>
+      </div>
+      <div class="container shelf__below">
+        <button type="button" class="shelf__arrow" data-prev aria-label="Previous project"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M6 1L1 6l5 5M1 6h23"/></svg></button>
+        <div class="shelf__cap" aria-live="polite">
+          <span class="shelf__ln label" data-cap-kind></span>
+          <span class="shelf__ln shelf__title" data-cap-title></span>
+          <span class="shelf__ln shelf__line" data-cap-line></span>
+          <button type="button" class="btn shelf__open" data-open-project>Open this project</button>
+        </div>
+        <button type="button" class="shelf__arrow" data-next aria-label="Next project"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M18 1l5 5-5 5M23 6H0"/></svg></button>
+      </div>
+      <div class="container">
+        <ol class="shelf__index" data-index aria-label="All projects"><li class="shelf__dot" data-idot aria-hidden="true"></li></ol>
+      </div>
+    </div>
+    <section class="bench" aria-labelledby="bench-title">
+      <div class="container bench__head"><h3 id="bench-title" class="bench__title">From the bench</h3><button type="button" class="linkbtn bench__toggle" data-bench-toggle hidden>Pause</button></div>
+      <div class="bench__strip" data-bench>
+        <figure class="bench__item"><a href="projects/lane.html"><img src="images/work/lane/live-run-with-app.webp" width="1600" height="900" loading="lazy" alt="The robot following the blue-tape track, next to the live web app showing the camera view, bird's-eye view, track map and drive controls"></a><figcaption class="label">Lane robot</figcaption></figure>
+        <figure class="bench__item"><a href="projects/iiot.html"><img src="images/work/iiot/testbench.webp" width="700" height="933" loading="lazy" alt="Motor testbench with the Arduino sensor node on a breadboard"></a><figcaption class="label">Motor monitoring</figcaption></figure>
+        <figure class="bench__item"><a href="projects/plc.html"><img src="images/work/plc/pneumatic-rig.webp" width="726" height="545" loading="lazy" alt="Pneumatic cylinders and solenoid valves on the rig"></a><figcaption class="label">Stormwater PLC</figcaption></figure>
+        <figure class="bench__item"><a href="projects/eeg.html"><img src="images/work/eeg/rover.webp" width="1100" height="826" loading="lazy" alt="The assembled rover with motor driver and XIAO ESP32C6"></a><figcaption class="label">EEG rover</figcaption></figure>
+        <figure class="bench__item"><a href="projects/ball-beam.html"><img src="images/work/ball-beam/apparatus-labelled.webp" width="1558" height="1535" loading="lazy" alt="Labelled ball-beam apparatus: Teensy 4.0, L298N driver, NeveRest gear motor, encoder, beam and linear displacement sensor"></a><figcaption class="label">Ball and beam</figcaption></figure>
+        <figure class="bench__item"><a href="projects/plc.html"><img src="images/work/plc/control-module.webp" width="621" height="827" loading="lazy" alt="Main control module with PLC, HMI, pushbuttons and lamps"></a><figcaption class="label">Stormwater PLC</figcaption></figure>
+        <figure class="bench__item"><a href="projects/ros2.html"><img src="images/work/ros2/boom-gate-wiring.webp" width="1100" height="817" loading="lazy" alt="Boom gate wiring: Arduino Uno, two ultrasonic sensors and a servo"></a><figcaption class="label">ROS 2 rover</figcaption></figure>
+        <figure class="bench__item"><a href="projects/thesis.html"><img src="images/work/thesis/rover-nrf-link.webp" width="1284" height="670" loading="lazy" alt="Thesis robot with its nRF24L01 radio, and the PC-side bridge transmitter on an Arduino Mega"></a><figcaption class="label">Swarm positioning</figcaption></figure>
+        <figure class="bench__item"><a href="projects/eeg.html"><img src="images/work/eeg/rover-wiring.webp" width="1100" height="722" loading="lazy" alt="Wiring between the XIAO ESP32C6, MX1508 motor driver, battery and two DC motors"></a><figcaption class="label">EEG rover</figcaption></figure>
+        <figure class="bench__item"><a href="projects/abb.html"><img src="images/work/abb/workstation.webp" width="748" height="585" loading="lazy" alt="Workstation with robot, pen tool, reference cone, table and A4 paper"></a><figcaption class="label">ABB arm</figcaption></figure>
+        <figure class="bench__item"><a href="projects/lane.html"><img src="images/work/lane/robot-cad-render.webp" width="715" height="517" loading="lazy" alt="SolidWorks render of the robot with Jetson Nano, camera mount and mecanum wheels"></a><figcaption class="label">Lane robot</figcaption></figure>
+      </div>
+    </section>
+    <dialog class="pdetail" data-pdetail aria-labelledby="pd-title">
+      <div class="pdetail__text">
+        <span class="shelf__ln label"><span data-pd-kind></span></span>
+        <h2 id="pd-title"><span class="shelf__ln"><span data-pd-title></span></span></h2>
+        <p class="pdetail__line"><span class="shelf__ln"><span data-pd-line></span></span></p>
+        <ul class="pdetail__nums" data-pd-nums></ul>
+        <p class="pdetail__part"><span class="shelf__ln"><span data-pd-part></span></span></p>
+        <p class="pdetail__part pdetail__skills"><span class="shelf__ln"><span data-pd-skills></span></span></p>
+        <div class="pdetail__links"><span class="shelf__ln"><span data-pd-links></span></span></div>
+      </div>
+      <div class="pdetail__media">
+        <div class="pdetail__photo-bar">
+          <button type="button" class="shelf__arrow pdetail__prev" data-pd-prev aria-label="Previous photo"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M6 1L1 6l5 5M1 6h23"/></svg></button>
+          <p class="label pdetail__count" data-pd-count aria-live="polite"></p>
+          <button type="button" class="shelf__arrow pdetail__next" data-pd-next aria-label="Next photo"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M18 1l5 5-5 5M23 6H0"/></svg></button>
+        </div>
+        <svg data-pd-svg aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <filter id="pd-inkf" x="-30%" y="-30%" width="160%" height="160%">
+              <feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="3" seed="7"/>
+              <feDisplacementMap in="SourceGraphic" data-pd-disp scale="120" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+            <mask id="pd-inkm" maskUnits="userSpaceOnUse" data-pd-mask><g filter="url(#pd-inkf)" data-pd-blobs></g></mask>
+          </defs>
+          <image data-pd-img mask="url(#pd-inkm)" preserveAspectRatio="none"/>
+        </svg>
+        <p class="label pdetail__cap" data-pd-cap></p>
+      </div>
+      <button type="button" class="pdetail__close" data-pd-close>Close</button>
+    </dialog>
+  </section>
+
+  <section class="paper" id="bring" aria-labelledby="bring-title">
+    <div class="container">
+      <div class="paper__head">
+        <h2 id="bring-title">What I bring to a team</h2>
+        <p>Seven skills, each with where I used it and what I did there.</p>
+      </div>
+      <div class="skills" data-skills>
+        <article class="skill" id="skill-mechanical" data-skill="mechanical">
+          <h3>Mechanical design and CAD</h3>
+          <ul>
+            <li><a href="#exp-neuro">NeuroEquilibrium</a><div class="skill__pts"><p>Redesigned Class I and II device enclosures in SolidWorks, using FEA to cut weight by 30%</p><p>Led industrial design for the air caloric irrigator, from hand sketches to the approved structural redesign</p><p>Added a TPU grip to the handpiece for ergonomics and as a thermal barrier</p></div></li>
+            <li><a href="#exp-syrma">Syrma Johari Medtech</a><div class="skill__pts"><p>DFM reviews on plastic and machined fundus-camera parts, resolving tolerance conflicts and mould defects to reach T1 samples</p><p>Moved a medical trolley from manual composite moulding to thermoforming, cutting production cost by 40%</p><p>Designed a solenoid valve mechanism to replace a failing rubber seal</p></div></li>
+            <li><a href="#exp-prenten">Prenten Robotics</a><div class="skill__pts"><p>3D-printable sensor rig for a K9 quadruped, with adjustable camera and LiDAR mounts</p><p>Rated for loads above 30&nbsp;kg at 5&nbsp;m/s, and mounts in under 5 minutes for travel</p></div></li>
+            <li><a href="#exp-metal">Metallizing Equipment</a><div class="skill__pts"><p>GA and detailed manufacturing drawings in AutoCAD and SolidWorks for acoustic chambers, blast rooms and spray booths</p><p>Selected materials, released BOMs, and specified gearboxes and motors</p><p>Designed a ventilation system and a mounting fixture for a collaborative robot</p></div></li>
+            <li><a href="projects/lane.html">Lane robot</a><div class="skill__pts"><p>Designed the chassis, covers, camera mount and brackets in SolidWorks</p><p>3D printed the parts and built the robot around a Jetson Nano, Arduino Mega and 4S battery</p></div></li>
+            <li><a href="#exp-nsw">NSW Health</a><div class="skill__pts"><p>Fully 3D-printed jig that loads seat foam to 200&nbsp;N, compressing it from 75 to 25&nbsp;mm</p><p>Compares suppliers’ foam and flags foam firm enough to risk pressure injury</p></div></li>
+            <li><a href="projects/abb.html">ABB arm</a><div class="skill__pts"><p>Built the pen tool from its holder CAD as a working RobotStudio mechanism</p></div></li>
+          </ul>
+        </article>
+        <article class="skill" id="skill-controls" data-skill="controls">
+          <h3>Control and system identification</h3>
+          <ul>
+            <li><a href="projects/ball-beam.html">Ball-beam</a><div class="skill__pts"><p>Measured the motor on the bench: back-EMF constant, resistance, time constant and friction</p><p>Built a 5-state MATLAB model and validated it against the rig: 72.9% overshoot modelled, 72.4% measured</p><p>Cascaded PID on a Teensy 4.0: a 200&nbsp;Hz beam-angle loop inside a 50&nbsp;Hz ball-position loop</p><p>Deadband compensation and gravity feedforward, tuned on the hardware</p></div></li>
+            <li><a href="projects/thesis.html">Thesis</a><div class="skill__pts"><p>Per-wheel PI speed control on an Arduino Mega</p><p>Closed-loop drive and turn commands using IMU-fused heading</p><p>Homing and waypoint missions with a final convergence step</p></div></li>
+            <li><a href="projects/lane.html">Lane robot</a><div class="skill__pts"><p>Re-tuned the wheel PI gains after the port: target in 0.3 to 0.5&nbsp;s with 0% steady-state error</p><p>Pure pursuit on a remembered centre path, which stopped the swinging in corners</p></div></li>
+            <li><a href="#exp-neuro">NeuroEquilibrium</a><div class="skill__pts"><p>Water caloric irrigator holding water between 23 and 48&nbsp;°C with a Peltier module, liquid cooling and temperature sensors</p></div></li>
+          </ul>
+        </article>
+        <article class="skill" id="skill-robotics" data-skill="robotics">
+          <h3>Robot software and navigation</h3>
+          <ul>
+            <li><a href="#exp-prenten">Prenten Robotics</a><div class="skill__pts"><p>Integrated power distribution, mini PC, Ethernet switch, cameras and LiDAR on a K9 quadruped</p><p>Set up the robot’s network, linking the mini PC, robot and scanning system</p><p>Work with the CTO on the robot’s localisation</p><p>Run camera and LiDAR scans on client sites</p></div></li>
+            <li><a href="projects/thesis.html">Thesis</a><div class="skill__pts"><p>Encoder odometry through mecanum kinematics, fused with IMU heading: 0.4&nbsp;cm error after a 4&nbsp;m square</p><p>Homing over 8 legs to 5.0&nbsp;cm, and waypoint missions to 1.4&nbsp;cm</p><p>A* planner on a costmap inflated by the robot’s size</p><p>Python tools: teleoperation, automated tests, map builder and live pose view</p></div></li>
+            <li><a href="projects/lane.html">Lane robot</a><div class="skill__pts"><p>Pure pursuit along a remembered centre path with a 45&nbsp;cm lookahead</p><p>T and + junction handling with an encoder-measured 90° turn</p><p>Recording, replay, mapping and localisation tools for testing</p></div></li>
+            <li><a href="projects/ros2.html">ROS&nbsp;2 rover</a><div class="skill__pts"><p>Python mission-control node that sends Nav2 goals through the saved waypoints</p><p>Calls the arm’s pick and place services, and logs and retries a failed cycle</p><p>Reads the front LiDAR beam at the gate until the distance passes 0.2&nbsp;m</p></div></li>
+            <li><a href="projects/abb.html">ABB arm</a><div class="skill__pts"><p>Taught the TCP with the FlexPendant’s TCP & Z method</p><p>Checked the offline path for reachability in RobotStudio, then ran it on the real IRB120</p></div></li>
+          </ul>
+        </article>
+        <article class="skill" id="skill-embedded" data-skill="embedded">
+          <h3>Embedded systems and firmware</h3>
+          <ul>
+            <li><a href="projects/ball-beam.html">Ball-beam</a><div class="skill__pts"><p>Teensy 4.0 firmware in C++: cascaded PID, deadband compensation and gravity feedforward</p><p>KiCad schematic for the motor driver, encoder and position sensor</p><p>Serial link that takes setpoints from a Python card classifier</p></div></li>
+            <li><a href="projects/thesis.html">Thesis</a><div class="skill__pts"><p>Arduino Mega firmware: PI speed loops, odometry, IMU fusion, drive and turn commands</p><p>nRF24L01 protocol: commands out, pose and wheel speeds back in the acknowledgement</p><p>400&nbsp;ms watchdog that stops the robot if commands stop arriving</p></div></li>
+            <li><a href="projects/lane.html">Lane robot</a><div class="skill__pts"><p>Traced the Jetson Nano shutting down on battery under full GPU load, and fixed it with low-ESR capacitors</p><p>Wired the Jetson Nano, Arduino Mega, motor drivers, encoders and 4S battery</p><p>Mega stops all wheels if no command arrives for 500&nbsp;ms</p></div></li>
+            <li><a href="projects/iiot.html">Motor IIoT</a><div class="skill__pts"><p>Arduino Nano 33 IoT reading an IMU, temperature sensor, current shunt and Hall speed sensor</p><p>RMS and crest factor computed on the node every 20&nbsp;s and sent over MQTT</p><p>Hall pulses within 50&nbsp;ms rejected as noise</p></div></li>
+            <li><a href="#exp-nsw">NSW Health</a><div class="skill__pts"><p>IoT posture monitor on an Arduino Nano 33 IoT that logs patients’ posture</p><p>LED alerts that prompt the patient to change seating angle</p></div></li>
+            <li><a href="projects/eeg.html">EEG rover</a><div class="skill__pts"><p>Integrated an NPG Lite sensing board and a XIAO ESP32C6 over Bluetooth LE</p><p>Wired the MX1508 motor driver and uploaded firmware to both boards</p></div></li>
+          </ul>
+        </article>
+        <article class="skill" id="skill-vision" data-skill="vision">
+          <h3>Machine learning and vision</h3>
+          <ul>
+            <li><a href="projects/lane.html">Lane robot</a><div class="skill__pts"><p>Classical OpenCV lane finding: HSV threshold, tape segments and line fits</p><p>YOLO sign model exported to ONNX and built as an FP16 TensorRT engine: 14.9&nbsp;ms per image</p><p>Whole program at 22.4&nbsp;fps with the web app streaming</p></div></li>
+            <li><a href="projects/iiot.html">Motor IIoT</a><div class="skill__pts"><p>SVM on six vibration features: 95.0% accuracy, macro F1 0.95</p><p>Against 90.6% for logistic regression on the same features</p><p>Co-authored the paper accepted at ICST&nbsp;2026</p></div></li>
+            <li><a href="projects/ball-beam.html">Ball-beam</a><div class="skill__pts"><p>MobileNetV2 card classifier on a webcam that sets the ball’s target</p><p>Sends a setpoint only when 7 of the last 10 frames agree</p></div></li>
+            <li><a href="#exp-prenten">Prenten Robotics</a><div class="skill__pts"><p>Label captured site images in CVAT</p></div></li>
+          </ul>
+        </article>
+        <article class="skill" id="skill-automation" data-skill="automation">
+          <h3>PLC and industrial automation</h3>
+          <ul>
+            <li><a href="projects/plc.html">Stormwater PLC</a><div class="skill__pts"><p>Ladder logic on an Omron NX1P2 for tank fill, filtration, UV and distribution</p><p>Interlocked valves, debounced sensors, confirmed pump toggle and two-stage UV protection</p><p>16 virtual inputs from 4 pushbuttons, with on-delay timers against half-presses</p><p>Maintenance counters, a self-test, alarm logging and a two-screen HMI</p></div></li>
+            <li><a href="projects/abb.html">ABB arm</a><div class="skill__pts"><p>RobotStudio station modelled on the lab workstation, programmed in RAPID</p><p>Backed up the controller and transferred the program to the real IRB120</p></div></li>
+            <li><a href="projects/iiot.html">Motor IIoT</a><div class="skill__pts"><p>Condition monitoring over MQTT to a Node-RED dashboard and ThingSpeak</p><p>Tells a healthy motor from soft-foot and misalignment</p></div></li>
+            <li><a href="#exp-metal">Metallizing Equipment</a><div class="skill__pts"><p>Specified gearboxes and motors for special-purpose machines</p><p>Designed a mounting fixture for a collaborative robot</p></div></li>
+          </ul>
+        </article>
+        <article class="skill" id="skill-medical" data-skill="medical">
+          <h3>Medical device development and quality</h3>
+          <ul>
+            <li><a href="#exp-syrma">Syrma Johari Medtech</a><div class="skill__pts"><p>DFM and DFMEA on fundus-camera parts through to T1 samples</p><p>ISO&nbsp;14971 risk assessments, ECNs and work instructions; passed the ISO&nbsp;13485 audit without issues</p><p>Wrote FAI, QCP, IIP and BOMs; corrected torque specs near brass inserts to stop parts cracking</p><p>Solenoid valve redesign that closed a high-priority ECR and a recurring recall</p></div></li>
+            <li><a href="#exp-neuro">NeuroEquilibrium</a><div class="skill__pts"><p>Class I and II enclosure redesign with FEA, 30% lighter</p><p>Clinical trials with ENT surgeons and technicians, with their feedback turned into design updates</p><p>Device Master Records and document control under ISO&nbsp;13485</p></div></li>
+            <li><a href="#exp-nsw">NSW Health</a><div class="skill__pts"><p>TGA documentation: risk management file, design history file, V&amp;V protocols, work instructions and inspection plans</p><p>Turned physiotherapist and OT input into technical requirements</p><p>Foam test jig for pressure-injury risk, and a posture monitor with LED alerts</p></div></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="exp" id="experience" aria-labelledby="exp-title">
+    <div class="container">
+      <div class="exp__head">
+        <h2 id="exp-title">Experience</h2>
+        <p>Six years of product development, most of it in regulated medical devices, then a master’s and robotics work in Sydney.</p>
+      </div>
+
+      <figure class="gantt">
+        <figcaption class="visually-hidden">Timeline from 2019 to 2026, drawn to the month</figcaption>
+        <div class="gantt__row gantt__row--ruler" aria-hidden="true">
+          <span></span>
+          <ol class="gantt__track gantt__years"><li style="--s:0">2019</li><li style="--s:12">2020</li><li style="--s:24">2021</li><li style="--s:36">2022</li><li style="--s:48">2023</li><li style="--s:60">2024</li><li style="--s:72">2025</li><li style="--s:84">2026</li></ol>
+        </div>
+        <div class="gantt__row" data-role="exp-metal"><p class="gantt__name">Metallizing Equipment<span>Jun 2019 to Sep 2021</span></p><div class="gantt__track"><span class="gantt__bar" style="--s:5;--e:33"></span></div></div>
+        <div class="gantt__row" data-role="exp-neuro"><p class="gantt__name">NeuroEquilibrium<span>May 2022 to Jul 2023</span></p><div class="gantt__track"><span class="gantt__bar" style="--s:40;--e:55"></span></div></div>
+        <div class="gantt__row" data-role="exp-syrma"><p class="gantt__name">Syrma Johari Medtech<span>Aug 2023 to Jan 2025</span></p><div class="gantt__track"><span class="gantt__bar" style="--s:55;--e:73"></span></div></div>
+        <div class="gantt__row"><p class="gantt__name">Macquarie, M.Eng<span>Feb 2025 to Nov 2026</span></p><div class="gantt__track"><span class="gantt__bar gantt__bar--study" style="--s:73;--e:95"></span></div></div>
+        <div class="gantt__row" data-role="exp-robothink"><p class="gantt__name">Robothink<span>Jun 2025 to Jan 2026</span></p><div class="gantt__track"><span class="gantt__bar" style="--s:77;--e:85"></span></div></div>
+        <div class="gantt__row" data-role="exp-nsw"><p class="gantt__name">NSW Health<span>Jun 2026 to Oct 2026</span></p><div class="gantt__track"><span class="gantt__bar" style="--s:89;--e:93"></span></div></div>
+        <div class="gantt__row" data-role="exp-prenten"><p class="gantt__name">Prenten Robotics<span>Oct 2026 to now</span></p><div class="gantt__track"><span class="gantt__bar gantt__bar--now" style="--s:93;--e:96"></span></div></div>
+        <div class="gantt__row"><p class="gantt__name">Engineers Australia<span>Jun 2026 to now</span></p><div class="gantt__track"><span class="gantt__bar gantt__bar--side" style="--s:89;--e:96"></span></div></div>
+        <p class="gantt__key label"><span class="key key--work"></span>work <span class="key key--now"></span>current role <span class="key key--study"></span>study <span class="key key--side"></span>volunteering</p>
+      </figure>
+
+      <ol class="roles">
+        <li class="role" id="exp-prenten">
+          <div class="role__head"><p class="label">Oct 2026 to now, Sydney</p><h3>Robotics Engineer (casual)</h3><p class="role__org">Prenten Robotics</p></div>
+          <ul class="ticks">
+            <li>Designed a 3D-printable sensor rig for a K9 quadruped robot, with adjustable camera and LiDAR mounts, rated for loads above 30&nbsp;kg at 5&nbsp;m/s and mounting in under 5 minutes for travel.</li>
+            <li>Integrated the power distribution box, mini PC, Ethernet switch, cameras and LiDAR, and set up the robot’s network: the switch links the mini PC and robot, and Wi-Fi connects them to the system that runs the scan.</li>
+            <li>Work with the CTO on hardware and software problems, including the robot’s localisation.</li>
+            <li>Run camera and LiDAR scans on client sites after WHS inductions and site inspections, and label the captured images in CVAT.</li>
+          </ul>
+        </li>
+        <li class="role" id="exp-nsw">
+          <div class="role__head"><p class="label">Jun 2026 to Oct 2026, Sydney</p><h3>Rehabilitation Engineering Intern</h3><p class="role__org">NSW Health, Northern Sydney Local Health District</p></div>
+          <ul class="ticks">
+            <li>Designed a fully 3D-printed foam test jig that produces a 200&nbsp;N load, compressing PU foam from 75 to 25&nbsp;mm, to compare suppliers’ foam and flag foam firm enough to risk pressure injury.</li>
+            <li>Turned physiotherapist and OT input into technical requirements, and reconfigured power wheelchairs and seating for end users.</li>
+            <li>Designed an IoT posture monitor that logs patients’ posture so occupational therapists and physios can adjust rehab and advice.</li>
+            <li>Added LED alerts that prompt the patient to change seating angle, to reduce pressure-injury risk.</li>
+            <li>Supported TGA documentation: risk management file, design history file, V&amp;V protocols, work instructions and inspection plans.</li>
+          </ul>
+        </li>
+        <li class="role" id="exp-robothink">
+          <div class="role__head"><p class="label">Jun 2025 to Jan 2026, Sydney</p><h3>STEM and Coding Educator</h3><p class="role__org">Robothink Australia</p></div>
+          <ul class="ticks">
+            <li>Taught robotics and programming with Arduino, block coding and Python.</li>
+            <li>Ran workshops on sensor integration, logic and robot assembly.</li>
+            <li>Designed the <a href="projects/eeg.html">EEG and EMG rover</a> build and its lesson plan.</li>
+          </ul>
+        </li>
+        <li class="role" id="exp-syrma">
+          <div class="role__head"><p class="label">Aug 2023 to Jan 2025, India</p><h3>Assistant Manager, Product Design and Engineering</h3><p class="role__org">Syrma Johari Medtech</p></div>
+          <ul class="ticks">
+            <li>Ran DFM and DFMEA reviews on plastic and machined parts for a fundus camera, resolving tolerance conflicts and mould defects to reach T1 sampling.</li>
+            <li>Moved a medical trolley from manual FRC moulding to thermoforming, cutting its production cost by 40% with little tooling spend.</li>
+            <li>Designed a solenoid valve mechanism to replace a failing rubber seal, closing a high-priority ECR and a recurring recall.</li>
+            <li>Corrected torque specifications near brass inserts to stop parts cracking on the assembly line; wrote FAI, QCP, IIP and BOMs.</li>
+            <li>Managed ECNs, ISO&nbsp;14971 risk assessments and work instructions, and passed the ISO&nbsp;13485 audit without issues.</li>
+          </ul>
+        </li>
+        <li class="role" id="exp-neuro">
+          <div class="role__head"><p class="label">May 2022 to Jul 2023, India</p><h3>Senior Executive, Product Development</h3><p class="role__org">NeuroEquilibrium Diagnostic Systems</p></div>
+          <ul class="ticks">
+            <li>Redesigned Class I and II device enclosures in SolidWorks, using FEA to cut component weight by 30%.</li>
+            <li>Led industrial design for the air caloric irrigator, from hand sketches to the approved structural redesign.</li>
+            <li>Added a TPU grip to the handpiece that improves ergonomics and acts as a thermal barrier.</li>
+            <li>Worked with ENT surgeons and technicians in clinical trials and turned their feedback into design updates.</li>
+            <li>Standardised document control and drawing names, and updated Device Master Records for ISO&nbsp;13485.</li>
+          </ul>
+        </li>
+        <li class="role" id="exp-metal">
+          <div class="role__head"><p class="label">Jun 2019 to Sep 2021, India</p><h3>Assistant Design Engineer</h3><p class="role__org">Metallizing Equipment Co.</p></div>
+          <ul class="ticks">
+            <li>Drew GA and detailed manufacturing drawings in AutoCAD and SolidWorks for acoustic chambers, blast rooms and spray booths.</li>
+            <li>Selected materials, released BOMs, and specified gearboxes and motors for special-purpose machines.</li>
+            <li>Designed a ventilation system, with suction hood and ducting, and a mounting fixture for a collaborative robot.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <div class="also">
+        <h3>Alongside study</h3>
+        <ul>
+          <li><strong>Engineers Australia</strong>, campus ambassador, Jun 2026 to now.</li>
+          <li><strong>ICF Slalom World Championships</strong>, volunteer, Sep to Oct 2025.</li>
+        </ul>
+      </div>
+
+      <section class="devices" aria-labelledby="devices-title">
+        <h3 id="devices-title">Device and machine design work</h3>
+        <p class="devices__intro">From my industry portfolio. Each line is what I designed and how it turned out.</p>
+        <ul class="devices__list">
+          <li><p class="label">Syrma Johari Medtech</p><h4>Fundus camera</h4><p>DFM reports on every plastic part, a PFMEA for the pilot build, and 3D-printed PCB test fixtures with Arduino data logging. Delivered on time.</p></li>
+          <li><p class="label">Johari Digital Healthcare</p><h4>Heart rate sensor</h4><p>Parametric model and a vacuum-cast charging dock, worked out with the PCB designer. The device and case fitted first time.</p></li>
+          <li><p class="label">NeuroEquilibrium</p><h4>Water caloric irrigator</h4><p>Peltier module with liquid cooling and several temperature sensors, holding water between 23 and 48&nbsp;°C.</p></li>
+          <li><p class="label">NeuroEquilibrium</p><h4>Air caloric irrigator</h4><p>An MJF-printed nozzle and a BLDC pump that fitted inside the enclosure and reduced the pulsing sound in the ear.</p></li>
+          <li><p class="label">NeuroEquilibrium</p><h4>BPPV headset</h4><p>A foldable wearable with self-tightening strap clips and an IMU to track head movement during guided manoeuvres.</p></li>
+          <li><p class="label">NeuroEquilibrium</p><h4>DVA and REN wearables</h4><p>Head and arm wearables that fit any size, one printed in a single piece with no screws.</p></li>
+          <li><p class="label">Spectrum Drilling Tools</p><h4>Wear guide and adapter plates</h4><p>Casting drawings with GD&amp;T based on machine-shop margins, which cut part rejections.</p></li>
+          <li><p class="label">Borana Pumps</p><h4>Impeller welding fixture</h4><p>Designed in Creo, machined from Creo CAM code: 97% accuracy against 80% by hand.</p></li>
+        </ul>
+      </section>
+
+      <p class="exp__edu">Master of Engineering, Mechatronics and Automation, Macquarie University, February 2025 to November 2026. Postgraduate diploma in Tool and Die Design, Indo-German Tool Room. B.Tech in Mechanical Engineering.</p>
+    </div>
+  </section>
+
+  <section class="certs" id="certifications" aria-labelledby="certs-title">
+    <div class="container certs__grid">
+      <h2 id="certs-title">Certifications</h2>
+      <ul class="certs__list">
+        <li class="cert">
+          <p class="label cert__date">January 2026</p>
+          <h3>Six Sigma Green Belt</h3>
+          <p class="cert__org">Issued by Macquarie University</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+  </div>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="container contact__grid">
+      <div class="contact__intro">
+        <h2 id="contact-title">Leave your details</h2>
+        <p>Optional. I’ll reply from my own inbox. Nothing is stored on this site.</p>
+        <p class="contact__direct">Or email me directly at <a href="mailto:kundansingh.shekhawat@students.mq.edu.au">kundansingh.shekhawat<wbr>@students.mq.edu.au</a></p>
+      </div>
+      <form class="contact__form" action="mailto:kundansingh.shekhawat@students.mq.edu.au" method="post" enctype="text/plain" data-contact>
+        <label class="field"><span class="label">Your name</span><input name="name" autocomplete="name" required></label>
+        <label class="field"><span class="label">Company (optional)</span><input name="company" autocomplete="organization"></label>
+        <label class="field"><span class="label">Your email</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="field"><span class="label">What you’re hiring for (optional)</span><input name="hiring" data-hiring></label>
+        <label class="field field--wide"><span class="label">Note (optional)</span><textarea name="note" rows="4"></textarea></label>
+        <div class="field--wide contact__send">
+          <button class="btn" type="submit">Send by email</button>
+          <p class="label">Opens your email app with this filled in.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" aria-labelledby="close-title">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <h2 id="close-title" class="footer__name">Kundan Singh Shekhawat</h2>
+      <p>Mechatronics engineer in Sydney. Open to roles in robotics, controls, automation and medical devices.</p>
+      <a class="footer__mail" href="mailto:kundansingh.shekhawat@students.mq.edu.au">kundansingh.shekhawat<wbr>@students.mq.edu.au</a>
+    </div>
+    <nav class="footer__col" aria-label="Projects">
+      <h3 class="label">Projects</h3>
+      <ul><li><a href="projects/ball-beam.html">Ball and beam</a></li><li><a href="projects/thesis.html">Swarm positioning</a></li><li><a href="projects/lane.html">Lane robot</a></li><li><a href="projects/ros2.html">ROS 2 rover</a></li><li><a href="projects/iiot.html">Motor monitoring</a></li><li><a href="projects/plc.html">Stormwater PLC</a></li><li><a href="projects/abb.html">ABB arm</a></li><li><a href="projects/eeg.html">EEG rover</a></li></ul>
+    </nav>
+    <nav class="footer__col" aria-label="This page">
+      <h3 class="label">This page</h3>
+      <ul><li><a href="#skills">Skills</a></li><li><a href="#work">Projects</a></li><li><a href="#bring">What I bring</a></li><li><a href="#experience">Experience</a></li><li><a href="#certifications">Certifications</a></li><li><a href="#contact">Leave your details</a></li></ul>
+    </nav>
+    <nav class="footer__col" aria-label="Elsewhere">
+      <h3 class="label">Elsewhere</h3>
+      <ul><li><a href="https://linkedin.com/in/kundan-singh-shekhawat">LinkedIn</a></li><li><a href="https://github.com/kundansingh012">GitHub</a></li><li><a href="https://github.com/kundansingh012/DATA-PROJECTS">Data projects</a></li></ul>
+    </nav>
+    <p class="footer__base label">Kundan Singh Shekhawat, 2026</p>
+  </div>
+</footer>
+</body>
+</html>

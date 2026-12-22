@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lane-following mecanum robot, Kundan Singh Shekhawat</title>
+<meta name="description" content="A robot I designed in SolidWorks and built around a Jetson Nano, using OpenCV to follow lanes and YOLO with TensorRT to read road signs. It is a small-scale version of lane keeping and sign recognition in driver-assist systems and factory AGVs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<script src="anim.js" defer></script>
+<script src="../js/explore.js" defer></script>
+<script src="../js/nav.js" defer></script>
+</head>
+<body class="project-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="container">
+    <nav class="nav__bar" aria-label="Main">
+      <a class="wordmark" href="../index.html">Kundan Singh Shekhawat</a>
+      <ul class="nav__links">
+        <li class="nav__item" data-menu><a class="nav__top" href="../index.html#work">Projects</a><button type="button" class="nav__more" aria-expanded="false" aria-controls="menu-work" aria-label="Projects menu"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="nav__menu" id="menu-work"><ul class="nav__list nav__list--two"><li><a href="ball-beam.html"><span class="nav__mi">Ball and beam</span><span class="nav__ms">Control systems, individual project</span></a></li><li><a href="thesis.html"><span class="nav__mi">Swarm positioning</span><span class="nav__ms">Robotics, master’s thesis</span></a></li><li><a href="lane.html"><span class="nav__mi">Lane robot</span><span class="nav__ms">Vision and robot design</span></a></li><li><a href="ros2.html"><span class="nav__mi">ROS 2 rover</span><span class="nav__ms">Robotics, team of three</span></a></li><li><a href="iiot.html"><span class="nav__mi">Motor monitoring</span><span class="nav__ms">IIoT and machine learning, team project</span></a></li><li><a href="plc.html"><span class="nav__mi">Stormwater PLC</span><span class="nav__ms">Industrial automation</span></a></li><li><a href="abb.html"><span class="nav__mi">ABB arm</span><span class="nav__ms">Industrial robotics</span></a></li><li><a href="eeg.html"><span class="nav__mi">EEG rover</span><span class="nav__ms">Biosignals, teaching build</span></a></li></ul><a class="nav__all" href="../index.html#work">All projects</a></div></li>
+        <li class="nav__item" data-menu><a class="nav__top" href="../index.html#bring">What I bring</a><button type="button" class="nav__more" aria-expanded="false" aria-controls="menu-bring" aria-label="What I bring menu"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="nav__menu" id="menu-bring"><ul class="nav__list "><li><a href="../index.html#skill-mechanical"><span class="nav__mi">Mechanical design and CAD</span></a></li><li><a href="../index.html#skill-controls"><span class="nav__mi">Control and system identification</span></a></li><li><a href="../index.html#skill-robotics"><span class="nav__mi">Robot software and navigation</span></a></li><li><a href="../index.html#skill-embedded"><span class="nav__mi">Embedded systems and firmware</span></a></li><li><a href="../index.html#skill-vision"><span class="nav__mi">Machine learning and vision</span></a></li><li><a href="../index.html#skill-automation"><span class="nav__mi">PLC and industrial automation</span></a></li><li><a href="../index.html#skill-medical"><span class="nav__mi">Medical device development and quality</span></a></li></ul><a class="nav__all" href="../index.html#bring">All skills</a></div></li>
+        <li class="nav__item" data-menu><a class="nav__top" href="../index.html#experience">Experience</a><button type="button" class="nav__more" aria-expanded="false" aria-controls="menu-experience" aria-label="Experience menu"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="nav__menu" id="menu-experience"><ul class="nav__list "><li><a href="../index.html#exp-prenten"><span class="nav__mi">Robotics engineer</span><span class="nav__ms">Prenten Robotics, 2026 to now</span></a></li><li><a href="../index.html#exp-nsw"><span class="nav__mi">Rehabilitation engineering intern</span><span class="nav__ms">NSW Health, 2026</span></a></li><li><a href="../index.html#exp-robothink"><span class="nav__mi">STEM and coding educator</span><span class="nav__ms">Robothink, 2025 to 2026</span></a></li><li><a href="../index.html#exp-syrma"><span class="nav__mi">Assistant manager, product design</span><span class="nav__ms">Syrma Johari Medtech, 2023 to 2025</span></a></li><li><a href="../index.html#exp-neuro"><span class="nav__mi">Senior executive, product development</span><span class="nav__ms">NeuroEquilibrium, 2022 to 2023</span></a></li><li><a href="../index.html#exp-metal"><span class="nav__mi">Assistant design engineer</span><span class="nav__ms">Metallizing Equipment, 2019 to 2021</span></a></li></ul><a class="nav__all" href="../index.html#experience">The full timeline</a></div></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#certifications">Certifications</a></li>
+        <li class="nav__item nav__item--phone" data-menu><button type="button" class="nav__menubtn" aria-expanded="false" aria-controls="menu-all">Menu</button><div class="nav__menu nav__sheet" id="menu-all"><section class="nav__group"><h2 class="label">Projects</h2><ul class="nav__list nav__list--two"><li><a href="ball-beam.html"><span class="nav__mi">Ball and beam</span><span class="nav__ms">Control systems, individual project</span></a></li><li><a href="thesis.html"><span class="nav__mi">Swarm positioning</span><span class="nav__ms">Robotics, master’s thesis</span></a></li><li><a href="lane.html"><span class="nav__mi">Lane robot</span><span class="nav__ms">Vision and robot design</span></a></li><li><a href="ros2.html"><span class="nav__mi">ROS 2 rover</span><span class="nav__ms">Robotics, team of three</span></a></li><li><a href="iiot.html"><span class="nav__mi">Motor monitoring</span><span class="nav__ms">IIoT and machine learning, team project</span></a></li><li><a href="plc.html"><span class="nav__mi">Stormwater PLC</span><span class="nav__ms">Industrial automation</span></a></li><li><a href="abb.html"><span class="nav__mi">ABB arm</span><span class="nav__ms">Industrial robotics</span></a></li><li><a href="eeg.html"><span class="nav__mi">EEG rover</span><span class="nav__ms">Biosignals, teaching build</span></a></li></ul><a class="nav__all" href="../index.html#work">All projects</a></section><section class="nav__group"><h2 class="label">What I bring</h2><ul class="nav__list "><li><a href="../index.html#skill-mechanical"><span class="nav__mi">Mechanical design and CAD</span></a></li><li><a href="../index.html#skill-controls"><span class="nav__mi">Control and system identification</span></a></li><li><a href="../index.html#skill-robotics"><span class="nav__mi">Robot software and navigation</span></a></li><li><a href="../index.html#skill-embedded"><span class="nav__mi">Embedded systems and firmware</span></a></li><li><a href="../index.html#skill-vision"><span class="nav__mi">Machine learning and vision</span></a></li><li><a href="../index.html#skill-automation"><span class="nav__mi">PLC and industrial automation</span></a></li><li><a href="../index.html#skill-medical"><span class="nav__mi">Medical device development and quality</span></a></li></ul><a class="nav__all" href="../index.html#bring">All skills</a></section><section class="nav__group"><h2 class="label">Experience</h2><ul class="nav__list "><li><a href="../index.html#exp-prenten"><span class="nav__mi">Robotics engineer</span><span class="nav__ms">Prenten Robotics, 2026 to now</span></a></li><li><a href="../index.html#exp-nsw"><span class="nav__mi">Rehabilitation engineering intern</span><span class="nav__ms">NSW Health, 2026</span></a></li><li><a href="../index.html#exp-robothink"><span class="nav__mi">STEM and coding educator</span><span class="nav__ms">Robothink, 2025 to 2026</span></a></li><li><a href="../index.html#exp-syrma"><span class="nav__mi">Assistant manager, product design</span><span class="nav__ms">Syrma Johari Medtech, 2023 to 2025</span></a></li><li><a href="../index.html#exp-neuro"><span class="nav__mi">Senior executive, product development</span><span class="nav__ms">NeuroEquilibrium, 2022 to 2023</span></a></li><li><a href="../index.html#exp-metal"><span class="nav__mi">Assistant design engineer</span><span class="nav__ms">Metallizing Equipment, 2019 to 2021</span></a></li></ul><a class="nav__all" href="../index.html#experience">The full timeline</a></section><section class="nav__group"><a class="nav__all" href="../index.html#skills">Skills</a></section><section class="nav__group"><a class="nav__all" href="../index.html#certifications">Certifications</a></section></div></li>
+        <li><a class="btn" href="../index.html#contact">Contact me</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="proj">
+  <div class="container">
+    <p class="crumb label"><a href="../index.html#work">All projects</a></p>
+    <div class="proj__top">
+      <header class="proj__head">
+        <p class="label proj__kind">Vision and robot design</p>
+        <h1>Lane-following mecanum robot</h1>
+        <p class="proj__line">A robot I designed in SolidWorks and built around a Jetson Nano, using OpenCV to follow lanes and YOLO with TensorRT to read road signs. It is a small-scale version of lane keeping and sign recognition in driver-assist systems and factory AGVs.</p>
+        <div class="actions"><a class="btn" href="#video">Watch the video</a><a class="btn btn--quiet" href="https://github.com/kundansingh012/Engineering-Project/tree/main/Vision-Based%20Lane-Following%20Mecanum%20Robot">Code and report on GitHub</a></div>
+      </header>
+      <figure class="proj__lead">
+        <img src="../images/work/lane/live-run-with-app.webp" width="1600" height="900" alt="The robot following the blue-tape track, next to the live web app showing the camera view, bird's-eye view, track map and drive controls">
+        <figcaption class="label">The robot following the blue-tape track, next to the live web app showing the camera view, bird's-eye view, track map and drive controls</figcaption>
+      </figure>
+    </div>
+    <dl class="proj__facts"><div><dt class="label">My part</dt><dd>Designed and built the robot; extended our Group 14 course software on my own</dd></div><div><dt class="label">Skills</dt><dd>SolidWorks, 3D printing, OpenCV, YOLO and TensorRT, Python, pure pursuit, PI control, power debugging</dd></div><div><dt class="label">Tools</dt><dd>SolidWorks, 3D printing, Jetson Nano, Python, OpenCV, YOLO, TensorRT, Arduino Mega</dd></div></dl>
+    <ul class="proj__nums"><li><p class="pnum">14.9 ms</p><p>per road-sign detection on the Jetson Nano, after I converted YOLO to TensorRT</p></li><li><p class="pnum">22.4 fps</p><p>for the whole program, with camera, web app and sign detection all running</p></li><li><p class="pnum">35 runs</p><p>74 minutes of logged runs, replayed to test rule changes without the robot</p></li></ul>
+
+    <section class="pvideo" id="video" aria-labelledby="video-title">
+      <h2 id="video-title">See it run</h2>
+      <figure class="pvideo__fig">
+        <video controls playsinline preload="metadata" poster="../video/lane-demo-poster.jpg" width="1280" height="720">
+          <source src="../video/lane-demo.mp4" type="video/mp4">
+          <a href="../video/lane-demo.mp4">Download the video</a>
+        </video>
+        <figcaption class="label">The robot following the taped track, beside the web app it streams to</figcaption>
+      </figure>
+    </section>
+
+    <div class="proj__body">
+      <section class="proj__sec" aria-labelledby="did">
+        <h2 id="did">What I did</h2>
+        <ul class="ticks"><li>Designed the chassis, covers, camera mount and brackets in SolidWorks, 3D printed them, and wired the Jetson Nano, Arduino Mega, motor drivers, encoders and 4S battery</li><li>Ported the code to the original Jetson Nano, recalibrated the encoders and re-tuned the wheel PI gains</li><li>Replaced lane-offset steering with a remembered centre path, odometry and pure pursuit, which stopped the swinging in corners</li><li>Added T and + junction handling with an encoder-measured 90° turn</li><li>Exported the YOLO sign model to ONNX and built an FP16 TensorRT engine on the Nano</li><li>Found why the Nano shut down on battery under full GPU load and fixed it with low-ESR capacitors</li><li>Built recording, replay, mapping and localisation tools for testing</li></ul>
+      </section>
+      <section class="proj__sec" aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <div class="prose"><p>Lane finding is classical computer vision: the frame is thresholded for blue tape in HSV, cleaned, split into tape pieces and fitted with lines. How the lanes end or bend separates corners from junctions. With one lane visible, the centre is that lane plus half the learned lane width.</p><p>Steering is pure pursuit along the remembered centre path with a 45 cm lookahead. Mecanum inverse kinematics turn the motion into four wheel speeds, which the Arduino Mega holds with per-wheel PI control at 10 Hz.</p><p>A Flask web app on the Nano streams the camera, a bird’s-eye view and the track map to a phone, with drive controls and junction questions. The Mega stops all wheels if no command arrives for 500 ms.</p>
+          <figure class="anim" data-anim="lane">
+            <div class="anim__stage"></div>
+            <figcaption class="label">The steering: follow the remembered centre path, aiming at a point 45 cm ahead.</figcaption>
+            <button type="button" class="anim__replay" data-replay hidden>Replay</button>
+          </figure>
+        </div>
+      </section>
+      <section class="proj__sec" aria-labelledby="res">
+        <h2 id="res">Results</h2>
+        <table class="results"><tbody><tr><th scope="row">Wheel speed hold</th><td>38 ± 1 rpm for 15 s; 77 rpm held at 77 to 78</td></tr><tr><th scope="row">Wheel PI step</th><td>target in 0.3 to 0.5 s, 0% steady-state error</td></tr><tr><th scope="row">Safety stop</th><td>wheels at 0 rpm 0.91 s after commands stop</td></tr><tr><th scope="row">Odometry</th><td>100 cm by encoders, about 105 cm measured</td></tr><tr><th scope="row">Battery under full load</th><td>no shutdown after the capacitor fix</td></tr></tbody></table>
+      </section>
+      <section class="proj__sec" aria-labelledby="lim">
+        <h2 id="lim">Limitations and next steps</h2>
+        <ul class="ticks ticks--quiet"><li>An operator chooses the direction at junctions; the robot does not plan it</li><li>Thresholds are tuned for this track, and floor glare can hide a lane in a corner</li><li>Odometry drifts when spinning; the IMU fusion from my thesis is the next step</li></ul>
+      </section>
+    </div>
+
+    <section class="gallery" aria-labelledby="fig">
+      <h2 id="fig">Figures from the project</h2>
+      <div class="gallery__grid"><figure class="gallery__item"><img src="../images/work/lane/robot-cad-render.webp" width="715" height="517" loading="lazy" alt="SolidWorks render of the robot with Jetson Nano, camera mount and mecanum wheels"><figcaption class="label">SolidWorks render of the robot with Jetson Nano, camera mount and mecanum wheels</figcaption></figure><figure class="gallery__item"><img src="../images/work/lane/track-map.webp" width="800" height="800" loading="lazy" alt="Track map built while driving: tape seen by the camera, placed at the robot’s odometry pose"><figcaption class="label">Track map built while driving: tape seen by the camera, placed at the robot’s odometry pose</figcaption></figure></div>
+    </section>
+
+    <nav class="pager" aria-label="More projects">
+      <a href="thesis.html"><span class="label">Previous project</span>Camera-free positioning for a robot swarm</a>
+      <a href="ros2.html"><span class="label">Next project</span>ROS 2 delivery rover</a>
+    </nav>
+  </div>
+</main>
+<footer class="footer footer--slim">
+  <div class="container footer__slim">
+    <p>Kundan Singh Shekhawat, mechatronics engineer, Sydney</p>
+    <a href="../index.html#contact">Get in touch</a>
+  </div>
+</footer>
+</body>
+</html>

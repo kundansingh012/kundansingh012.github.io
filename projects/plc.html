@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stormwater harvesting PLC, Kundan Singh Shekhawat</title>
+<meta name="description" content="Industrial control on an Omron PLC: ladder logic with safety interlocks and an HMI that runs a stormwater filtering plant on a training rig. The same kind of logic runs water treatment, irrigation and process plants.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<script src="anim.js" defer></script>
+<script src="../js/explore.js" defer></script>
+<script src="../js/nav.js" defer></script>
+</head>
+<body class="project-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="container">
+    <nav class="nav__bar" aria-label="Main">
+      <a class="wordmark" href="../index.html">Kundan Singh Shekhawat</a>
+      <ul class="nav__links">
+        <li class="nav__item" data-menu><a class="nav__top" href="../index.html#work">Projects</a><button type="button" class="nav__more" aria-expanded="false" aria-controls="menu-work" aria-label="Projects menu"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="nav__menu" id="menu-work"><ul class="nav__list nav__list--two"><li><a href="ball-beam.html"><span class="nav__mi">Ball and beam</span><span class="nav__ms">Control systems, individual project</span></a></li><li><a href="thesis.html"><span class="nav__mi">Swarm positioning</span><span class="nav__ms">Robotics, master’s thesis</span></a></li><li><a href="lane.html"><span class="nav__mi">Lane robot</span><span class="nav__ms">Vision and robot design</span></a></li><li><a href="ros2.html"><span class="nav__mi">ROS 2 rover</span><span class="nav__ms">Robotics, team of three</span></a></li><li><a href="iiot.html"><span class="nav__mi">Motor monitoring</span><span class="nav__ms">IIoT and machine learning, team project</span></a></li><li><a href="plc.html"><span class="nav__mi">Stormwater PLC</span><span class="nav__ms">Industrial automation</span></a></li><li><a href="abb.html"><span class="nav__mi">ABB arm</span><span class="nav__ms">Industrial robotics</span></a></li><li><a href="eeg.html"><span class="nav__mi">EEG rover</span><span class="nav__ms">Biosignals, teaching build</span></a></li></ul><a class="nav__all" href="../index.html#work">All projects</a></div></li>
+        <li class="nav__item" data-menu><a class="nav__top" href="../index.html#bring">What I bring</a><button type="button" class="nav__more" aria-expanded="false" aria-controls="menu-bring" aria-label="What I bring menu"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="nav__menu" id="menu-bring"><ul class="nav__list "><li><a href="../index.html#skill-mechanical"><span class="nav__mi">Mechanical design and CAD</span></a></li><li><a href="../index.html#skill-controls"><span class="nav__mi">Control and system identification</span></a></li><li><a href="../index.html#skill-robotics"><span class="nav__mi">Robot software and navigation</span></a></li><li><a href="../index.html#skill-embedded"><span class="nav__mi">Embedded systems and firmware</span></a></li><li><a href="../index.html#skill-vision"><span class="nav__mi">Machine learning and vision</span></a></li><li><a href="../index.html#skill-automation"><span class="nav__mi">PLC and industrial automation</span></a></li><li><a href="../index.html#skill-medical"><span class="nav__mi">Medical device development and quality</span></a></li></ul><a class="nav__all" href="../index.html#bring">All skills</a></div></li>
+        <li class="nav__item" data-menu><a class="nav__top" href="../index.html#experience">Experience</a><button type="button" class="nav__more" aria-expanded="false" aria-controls="menu-experience" aria-label="Experience menu"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="nav__menu" id="menu-experience"><ul class="nav__list "><li><a href="../index.html#exp-prenten"><span class="nav__mi">Robotics engineer</span><span class="nav__ms">Prenten Robotics, 2026 to now</span></a></li><li><a href="../index.html#exp-nsw"><span class="nav__mi">Rehabilitation engineering intern</span><span class="nav__ms">NSW Health, 2026</span></a></li><li><a href="../index.html#exp-robothink"><span class="nav__mi">STEM and coding educator</span><span class="nav__ms">Robothink, 2025 to 2026</span></a></li><li><a href="../index.html#exp-syrma"><span class="nav__mi">Assistant manager, product design</span><span class="nav__ms">Syrma Johari Medtech, 2023 to 2025</span></a></li><li><a href="../index.html#exp-neuro"><span class="nav__mi">Senior executive, product development</span><span class="nav__ms">NeuroEquilibrium, 2022 to 2023</span></a></li><li><a href="../index.html#exp-metal"><span class="nav__mi">Assistant design engineer</span><span class="nav__ms">Metallizing Equipment, 2019 to 2021</span></a></li></ul><a class="nav__all" href="../index.html#experience">The full timeline</a></div></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#certifications">Certifications</a></li>
+        <li class="nav__item nav__item--phone" data-menu><button type="button" class="nav__menubtn" aria-expanded="false" aria-controls="menu-all">Menu</button><div class="nav__menu nav__sheet" id="menu-all"><section class="nav__group"><h2 class="label">Projects</h2><ul class="nav__list nav__list--two"><li><a href="ball-beam.html"><span class="nav__mi">Ball and beam</span><span class="nav__ms">Control systems, individual project</span></a></li><li><a href="thesis.html"><span class="nav__mi">Swarm positioning</span><span class="nav__ms">Robotics, master’s thesis</span></a></li><li><a href="lane.html"><span class="nav__mi">Lane robot</span><span class="nav__ms">Vision and robot design</span></a></li><li><a href="ros2.html"><span class="nav__mi">ROS 2 rover</span><span class="nav__ms">Robotics, team of three</span></a></li><li><a href="iiot.html"><span class="nav__mi">Motor monitoring</span><span class="nav__ms">IIoT and machine learning, team project</span></a></li><li><a href="plc.html"><span class="nav__mi">Stormwater PLC</span><span class="nav__ms">Industrial automation</span></a></li><li><a href="abb.html"><span class="nav__mi">ABB arm</span><span class="nav__ms">Industrial robotics</span></a></li><li><a href="eeg.html"><span class="nav__mi">EEG rover</span><span class="nav__ms">Biosignals, teaching build</span></a></li></ul><a class="nav__all" href="../index.html#work">All projects</a></section><section class="nav__group"><h2 class="label">What I bring</h2><ul class="nav__list "><li><a href="../index.html#skill-mechanical"><span class="nav__mi">Mechanical design and CAD</span></a></li><li><a href="../index.html#skill-controls"><span class="nav__mi">Control and system identification</span></a></li><li><a href="../index.html#skill-robotics"><span class="nav__mi">Robot software and navigation</span></a></li><li><a href="../index.html#skill-embedded"><span class="nav__mi">Embedded systems and firmware</span></a></li><li><a href="../index.html#skill-vision"><span class="nav__mi">Machine learning and vision</span></a></li><li><a href="../index.html#skill-automation"><span class="nav__mi">PLC and industrial automation</span></a></li><li><a href="../index.html#skill-medical"><span class="nav__mi">Medical device development and quality</span></a></li></ul><a class="nav__all" href="../index.html#bring">All skills</a></section><section class="nav__group"><h2 class="label">Experience</h2><ul class="nav__list "><li><a href="../index.html#exp-prenten"><span class="nav__mi">Robotics engineer</span><span class="nav__ms">Prenten Robotics, 2026 to now</span></a></li><li><a href="../index.html#exp-nsw"><span class="nav__mi">Rehabilitation engineering intern</span><span class="nav__ms">NSW Health, 2026</span></a></li><li><a href="../index.html#exp-robothink"><span class="nav__mi">STEM and coding educator</span><span class="nav__ms">Robothink, 2025 to 2026</span></a></li><li><a href="../index.html#exp-syrma"><span class="nav__mi">Assistant manager, product design</span><span class="nav__ms">Syrma Johari Medtech, 2023 to 2025</span></a></li><li><a href="../index.html#exp-neuro"><span class="nav__mi">Senior executive, product development</span><span class="nav__ms">NeuroEquilibrium, 2022 to 2023</span></a></li><li><a href="../index.html#exp-metal"><span class="nav__mi">Assistant design engineer</span><span class="nav__ms">Metallizing Equipment, 2019 to 2021</span></a></li></ul><a class="nav__all" href="../index.html#experience">The full timeline</a></section><section class="nav__group"><a class="nav__all" href="../index.html#skills">Skills</a></section><section class="nav__group"><a class="nav__all" href="../index.html#certifications">Certifications</a></section></div></li>
+        <li><a class="btn" href="../index.html#contact">Contact me</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="proj">
+  <div class="container">
+    <p class="crumb label"><a href="../index.html#work">All projects</a></p>
+    <div class="proj__top">
+      <header class="proj__head">
+        <p class="label proj__kind">Industrial automation</p>
+        <h1>Stormwater harvesting PLC</h1>
+        <p class="proj__line">Industrial control on an Omron PLC: ladder logic with safety interlocks and an HMI that runs a stormwater filtering plant on a training rig. The same kind of logic runs water treatment, irrigation and process plants.</p>
+        <div class="actions"><a class="btn" href="#video">Watch the video</a><a class="btn btn--quiet" href="https://github.com/kundansingh012/Engineering-Project/tree/main/PLC-Based%20Smart%20Stormwater%20Harvesting%20System">Code and report on GitHub</a></div>
+      </header>
+      <figure class="proj__lead">
+        <img src="../images/work/plc/control-module.webp" width="621" height="827" alt="Main control module with PLC, HMI, pushbuttons and lamps">
+        <figcaption class="label">Main control module with PLC, HMI, pushbuttons and lamps</figcaption>
+      </figure>
+    </div>
+    <dl class="proj__facts"><div><dt class="label">My part</dt><dd>Ladder logic, safety logic and HMI</dd></div><div><dt class="label">Skills</dt><dd>Omron Sysmac Studio, ladder logic, interlocks and safety logic, HMI design, pneumatics, P&amp;ID</dd></div><div><dt class="label">Tools</dt><dd>Omron NX1P2 PLC, Sysmac Studio, NA5 HMI, pneumatics, P&amp;ID</dd></div></dl>
+    <ul class="proj__nums"><li><p class="pnum">2 stages</p><p>of UV lamp protection: cut-out at its temperature limit, then lock-out with forced cooling</p></li><li><p class="pnum">16 inputs</p><p>from 4 pushbuttons, read as binary combinations, with timers that reject half-presses</p></li><li><p class="pnum">4 valves</p><p>each with its own maintenance counter, plus alarm logging and a self-test from the HMI</p></li></ul>
+
+    <section class="pvideo" id="video" aria-labelledby="video-title">
+      <h2 id="video-title">See it run</h2>
+      <figure class="pvideo__fig">
+        <video controls playsinline preload="metadata" poster="../video/plc-demo-poster.jpg" width="1280" height="720">
+          <source src="../video/plc-demo.mp4" type="video/mp4">
+          <a href="../video/plc-demo.mp4">Download the video</a>
+        </video>
+        <figcaption class="label">The ladder logic, then the plant run from the Omron HMI</figcaption>
+      </figure>
+    </section>
+
+    <div class="proj__body">
+      <section class="proj__sec" aria-labelledby="did">
+        <h2 id="did">What I did</h2>
+        <ul class="ticks"><li>Wrote the ladder logic for every stage: tank fill, filtration, UV and distribution</li><li>Designed the binary input scheme and the timers that stop half-pressed combinations</li><li>Added the safety logic: interlocked valves, debounced sensors, confirmed pump toggle, two-stage UV protection</li><li>Added preventive-maintenance counters, a self-test and alarm logging</li><li>Built the two-screen HMI: system overview and process control</li></ul>
+      </section>
+      <section class="proj__sec" aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <div class="prose"><p>Tank 1 fills between its level switches. Tank 2 closes its valve and stops the pump when filter pressure is high. The UV lamp cuts out at its temperature limit, and locks out with forced cooling if it overheats again. Tank 3 sends water to irrigation only while UV works; otherwise it diverts to drain, and those two valves can never open together.</p><p>The rig has four pushbuttons but the process needs many sensor signals, so each button is one bit and combinations give 16 virtual inputs. Each combination passes an on-delay timer first, so a half-pressed combination cannot trigger the wrong command.</p><p>Pneumatic cylinders with reed switches stand in for the plant’s valves.</p>
+          <figure class="anim" data-anim="plc">
+            <div class="anim__stage"></div>
+            <figcaption class="label">The process the ladder logic runs, with the irrigation and drain interlock.</figcaption>
+            <button type="button" class="anim__replay" data-replay hidden>Replay</button>
+          </figure>
+        </div>
+      </section>
+      <section class="proj__sec" aria-labelledby="res">
+        <h2 id="res">Results</h2>
+        <table class="results"><tbody><tr><th scope="row">Interlocks</th><td>irrigation and drain valves never open together</td></tr><tr><th scope="row">Maintenance</th><td>lamp lights after five cycles per valve; reset from the HMI</td></tr><tr><th scope="row">Self-test</th><td>all four buttons run the pump, check the UV lamp and report on the HMI</td></tr></tbody></table>
+      </section>
+      <section class="proj__sec" aria-labelledby="lim">
+        <h2 id="lim">Lessons</h2>
+        <ul class="ticks ticks--quiet"><li>Every component needs its own safety logic</li><li>The four solenoid valves react at different speeds, so timing had to be tuned per valve</li><li>A PLC program must fail safely in every condition</li></ul>
+      </section>
+    </div>
+
+    <section class="gallery" aria-labelledby="fig">
+      <h2 id="fig">Figures from the project</h2>
+      <div class="gallery__grid"><figure class="gallery__item"><img src="../images/work/plc/hmi-overview.webp" width="1003" height="597" loading="lazy" alt="HMI system overview screen"><figcaption class="label">HMI system overview screen</figcaption></figure><figure class="gallery__item"><img src="../images/work/plc/hmi-process-control.webp" width="1005" height="604" loading="lazy" alt="HMI process control screen showing tanks, valves, pump and UV filter"><figcaption class="label">HMI process control screen showing tanks, valves, pump and UV filter</figcaption></figure><figure class="gallery__item"><img src="../images/work/plc/ladder-pump-logic.webp" width="846" height="596" loading="lazy" alt="Ladder logic rungs for pump start/stop and Valve 1 opening"><figcaption class="label">Ladder logic rungs for pump start/stop and Valve 1 opening</figcaption></figure><figure class="gallery__item gallery__item--wide"><img src="../images/work/plc/pid-diagram.webp" width="1100" height="574" loading="lazy" alt="Piping and instrumentation diagram of the stormwater harvesting system"><figcaption class="label">Piping and instrumentation diagram of the stormwater harvesting system</figcaption></figure><figure class="gallery__item"><img src="../images/work/plc/pneumatic-rig.webp" width="726" height="545" loading="lazy" alt="Pneumatic cylinders and solenoid valves on the rig"><figcaption class="label">Pneumatic cylinders and solenoid valves on the rig</figcaption></figure></div>
+    </section>
+
+    <nav class="pager" aria-label="More projects">
+      <a href="iiot.html"><span class="label">Previous project</span>Motor fault monitoring with IIoT</a>
+      <a href="abb.html"><span class="label">Next project</span>ABB IRB120 writing with a pen</a>
+    </nav>
+  </div>
+</main>
+<footer class="footer footer--slim">
+  <div class="container footer__slim">
+    <p>Kundan Singh Shekhawat, mechatronics engineer, Sydney</p>
+    <a href="../index.html#contact">Get in touch</a>
+  </div>
+</footer>
+</body>
+</html>
