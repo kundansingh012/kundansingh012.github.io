@@ -7,13 +7,14 @@
 <meta name="description" content="Kundan Singh Shekhawat, mechatronics engineer in Sydney: six years in medical device and machine design, and projects in control, robotics, vision and automation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <script src="visitor.js" defer></script>
-<script src="js/rover-model.js" defer></script>
-<script src="js/rover3d.js" defer></script>
+<script src="js/rover-model.js"></script>
+<script src="js/stage.js" defer></script>
 <script src="js/shelf.js" defer></script>
 <script src="js/explore.js" defer></script>
+<script src="js/skillstage.js" defer></script>
 <script src="js/nav.js" defer></script>
 </head>
 <body>
@@ -25,11 +26,9 @@
       <a class="wordmark" href="index.html">Kundan Singh Shekhawat</a>
       <ul class="nav__links">
         <li class="nav__item" data-menu><a class="nav__top" href="index.html#work">Projects</a><button type="button" class="nav__more" aria-expanded="false" aria-controls="menu-work" aria-label="Projects menu"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="nav__menu" id="menu-work"><ul class="nav__list nav__list--two"><li><a href="projects/ball-beam.html"><span class="nav__mi">Ball and beam</span><span class="nav__ms">Control systems, individual project</span></a></li><li><a href="projects/thesis.html"><span class="nav__mi">Swarm positioning</span><span class="nav__ms">Robotics, master’s thesis</span></a></li><li><a href="projects/lane.html"><span class="nav__mi">Lane robot</span><span class="nav__ms">Vision and robot design</span></a></li><li><a href="projects/ros2.html"><span class="nav__mi">ROS 2 rover</span><span class="nav__ms">Robotics, team of three</span></a></li><li><a href="projects/iiot.html"><span class="nav__mi">Motor monitoring</span><span class="nav__ms">IIoT and machine learning, team project</span></a></li><li><a href="projects/plc.html"><span class="nav__mi">Stormwater PLC</span><span class="nav__ms">Industrial automation</span></a></li><li><a href="projects/abb.html"><span class="nav__mi">ABB arm</span><span class="nav__ms">Industrial robotics</span></a></li><li><a href="projects/eeg.html"><span class="nav__mi">EEG rover</span><span class="nav__ms">Biosignals, teaching build</span></a></li></ul><a class="nav__all" href="index.html#work">All projects</a></div></li>
-        <li class="nav__item" data-menu><a class="nav__top" href="index.html#bring">What I bring</a><button type="button" class="nav__more" aria-expanded="false" aria-controls="menu-bring" aria-label="What I bring menu"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="nav__menu" id="menu-bring"><ul class="nav__list "><li><a href="index.html#skill-mechanical"><span class="nav__mi">Mechanical design and CAD</span></a></li><li><a href="index.html#skill-controls"><span class="nav__mi">Control and system identification</span></a></li><li><a href="index.html#skill-robotics"><span class="nav__mi">Robot software and navigation</span></a></li><li><a href="index.html#skill-embedded"><span class="nav__mi">Embedded systems and firmware</span></a></li><li><a href="index.html#skill-vision"><span class="nav__mi">Machine learning and vision</span></a></li><li><a href="index.html#skill-automation"><span class="nav__mi">PLC and industrial automation</span></a></li><li><a href="index.html#skill-medical"><span class="nav__mi">Medical device development and quality</span></a></li></ul><a class="nav__all" href="index.html#bring">All skills</a></div></li>
-        <li class="nav__item" data-menu><a class="nav__top" href="index.html#experience">Experience</a><button type="button" class="nav__more" aria-expanded="false" aria-controls="menu-experience" aria-label="Experience menu"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="nav__menu" id="menu-experience"><ul class="nav__list "><li><a href="index.html#exp-prenten"><span class="nav__mi">Robotics engineer</span><span class="nav__ms">Prenten Robotics, 2026 to now</span></a></li><li><a href="index.html#exp-nsw"><span class="nav__mi">Rehabilitation engineering intern</span><span class="nav__ms">NSW Health, 2026</span></a></li><li><a href="index.html#exp-robothink"><span class="nav__mi">STEM and coding educator</span><span class="nav__ms">Robothink, 2025 to 2026</span></a></li><li><a href="index.html#exp-syrma"><span class="nav__mi">Assistant manager, product design</span><span class="nav__ms">Syrma Johari Medtech, 2023 to 2025</span></a></li><li><a href="index.html#exp-neuro"><span class="nav__mi">Senior executive, product development</span><span class="nav__ms">NeuroEquilibrium, 2022 to 2023</span></a></li><li><a href="index.html#exp-metal"><span class="nav__mi">Assistant design engineer</span><span class="nav__ms">Metallizing Equipment, 2019 to 2021</span></a></li></ul><a class="nav__all" href="index.html#experience">The full timeline</a></div></li>
-        <li><a href="index.html#skills">Skills</a></li>
-        <li><a href="index.html#certifications">Certifications</a></li>
-        <li class="nav__item nav__item--phone" data-menu><button type="button" class="nav__menubtn" aria-expanded="false" aria-controls="menu-all">Menu</button><div class="nav__menu nav__sheet" id="menu-all"><section class="nav__group"><h2 class="label">Projects</h2><ul class="nav__list nav__list--two"><li><a href="projects/ball-beam.html"><span class="nav__mi">Ball and beam</span><span class="nav__ms">Control systems, individual project</span></a></li><li><a href="projects/thesis.html"><span class="nav__mi">Swarm positioning</span><span class="nav__ms">Robotics, master’s thesis</span></a></li><li><a href="projects/lane.html"><span class="nav__mi">Lane robot</span><span class="nav__ms">Vision and robot design</span></a></li><li><a href="projects/ros2.html"><span class="nav__mi">ROS 2 rover</span><span class="nav__ms">Robotics, team of three</span></a></li><li><a href="projects/iiot.html"><span class="nav__mi">Motor monitoring</span><span class="nav__ms">IIoT and machine learning, team project</span></a></li><li><a href="projects/plc.html"><span class="nav__mi">Stormwater PLC</span><span class="nav__ms">Industrial automation</span></a></li><li><a href="projects/abb.html"><span class="nav__mi">ABB arm</span><span class="nav__ms">Industrial robotics</span></a></li><li><a href="projects/eeg.html"><span class="nav__mi">EEG rover</span><span class="nav__ms">Biosignals, teaching build</span></a></li></ul><a class="nav__all" href="index.html#work">All projects</a></section><section class="nav__group"><h2 class="label">What I bring</h2><ul class="nav__list "><li><a href="index.html#skill-mechanical"><span class="nav__mi">Mechanical design and CAD</span></a></li><li><a href="index.html#skill-controls"><span class="nav__mi">Control and system identification</span></a></li><li><a href="index.html#skill-robotics"><span class="nav__mi">Robot software and navigation</span></a></li><li><a href="index.html#skill-embedded"><span class="nav__mi">Embedded systems and firmware</span></a></li><li><a href="index.html#skill-vision"><span class="nav__mi">Machine learning and vision</span></a></li><li><a href="index.html#skill-automation"><span class="nav__mi">PLC and industrial automation</span></a></li><li><a href="index.html#skill-medical"><span class="nav__mi">Medical device development and quality</span></a></li></ul><a class="nav__all" href="index.html#bring">All skills</a></section><section class="nav__group"><h2 class="label">Experience</h2><ul class="nav__list "><li><a href="index.html#exp-prenten"><span class="nav__mi">Robotics engineer</span><span class="nav__ms">Prenten Robotics, 2026 to now</span></a></li><li><a href="index.html#exp-nsw"><span class="nav__mi">Rehabilitation engineering intern</span><span class="nav__ms">NSW Health, 2026</span></a></li><li><a href="index.html#exp-robothink"><span class="nav__mi">STEM and coding educator</span><span class="nav__ms">Robothink, 2025 to 2026</span></a></li><li><a href="index.html#exp-syrma"><span class="nav__mi">Assistant manager, product design</span><span class="nav__ms">Syrma Johari Medtech, 2023 to 2025</span></a></li><li><a href="index.html#exp-neuro"><span class="nav__mi">Senior executive, product development</span><span class="nav__ms">NeuroEquilibrium, 2022 to 2023</span></a></li><li><a href="index.html#exp-metal"><span class="nav__mi">Assistant design engineer</span><span class="nav__ms">Metallizing Equipment, 2019 to 2021</span></a></li></ul><a class="nav__all" href="index.html#experience">The full timeline</a></section><section class="nav__group"><a class="nav__all" href="index.html#skills">Skills</a></section><section class="nav__group"><a class="nav__all" href="index.html#certifications">Certifications</a></section></div></li>
+        <li class="nav__item" data-menu><a class="nav__top" href="index.html#experience">Experience</a><button type="button" class="nav__more" aria-expanded="false" aria-controls="menu-experience" aria-label="Experience menu"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="nav__menu" id="menu-experience"><ul class="nav__list "><li><a href="index.html#exp-prenten"><span class="nav__mi">Robotics engineer</span><span class="nav__ms">Prenten Robotics, 2026 to now</span></a></li><li><a href="index.html#exp-nsw"><span class="nav__mi">Rehabilitation engineering intern</span><span class="nav__ms">NSW Health, 2026</span></a></li><li><a href="index.html#exp-robothink"><span class="nav__mi">STEM and coding educator</span><span class="nav__ms">Robothink, 2025 to 2026</span></a></li><li><a href="index.html#exp-syrma"><span class="nav__mi">Assistant manager, product design</span><span class="nav__ms">Syrma Johari Medtech, 2023 to 2025</span></a></li><li><a href="index.html#exp-neuro"><span class="nav__mi">Senior executive, product development</span><span class="nav__ms">NeuroEquilibrium, 2022 to 2023</span></a></li><li><a href="index.html#exp-metal"><span class="nav__mi">Assistant design engineer</span><span class="nav__ms">Metallizing Equipment, 2019 to 2021</span></a></li><li><a href="index.html#certifications"><span class="nav__mi">Certifications</span><span class="nav__ms">Six Sigma Green Belt</span></a></li></ul><a class="nav__all" href="index.html#experience">The full timeline</a></div></li>
+        <li class="nav__item" data-menu><a class="nav__top" href="index.html#skills">Skills</a><button type="button" class="nav__more" aria-expanded="false" aria-controls="menu-skills" aria-label="Skills menu"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="nav__menu" id="menu-skills"><ul class="nav__list "><li><a href="index.html#skill-mechanical"><span class="nav__mi">Mechanical design and CAD</span></a></li><li><a href="index.html#skill-controls"><span class="nav__mi">Control and system identification</span></a></li><li><a href="index.html#skill-robotics"><span class="nav__mi">Robot software and navigation</span></a></li><li><a href="index.html#skill-embedded"><span class="nav__mi">Embedded systems and firmware</span></a></li><li><a href="index.html#skill-vision"><span class="nav__mi">Machine learning and vision</span></a></li><li><a href="index.html#skill-automation"><span class="nav__mi">PLC and industrial automation</span></a></li><li><a href="index.html#skill-medical"><span class="nav__mi">Medical device development and quality</span></a></li></ul><a class="nav__all" href="index.html#skills">Every skill, with examples</a></div></li>
+        <li class="nav__item nav__item--phone" data-menu><button type="button" class="nav__menubtn" aria-expanded="false" aria-controls="menu-all">Menu</button><div class="nav__menu nav__sheet" id="menu-all"><section class="nav__group"><h2 class="label">Projects</h2><ul class="nav__list nav__list--two"><li><a href="projects/ball-beam.html"><span class="nav__mi">Ball and beam</span><span class="nav__ms">Control systems, individual project</span></a></li><li><a href="projects/thesis.html"><span class="nav__mi">Swarm positioning</span><span class="nav__ms">Robotics, master’s thesis</span></a></li><li><a href="projects/lane.html"><span class="nav__mi">Lane robot</span><span class="nav__ms">Vision and robot design</span></a></li><li><a href="projects/ros2.html"><span class="nav__mi">ROS 2 rover</span><span class="nav__ms">Robotics, team of three</span></a></li><li><a href="projects/iiot.html"><span class="nav__mi">Motor monitoring</span><span class="nav__ms">IIoT and machine learning, team project</span></a></li><li><a href="projects/plc.html"><span class="nav__mi">Stormwater PLC</span><span class="nav__ms">Industrial automation</span></a></li><li><a href="projects/abb.html"><span class="nav__mi">ABB arm</span><span class="nav__ms">Industrial robotics</span></a></li><li><a href="projects/eeg.html"><span class="nav__mi">EEG rover</span><span class="nav__ms">Biosignals, teaching build</span></a></li></ul><a class="nav__all" href="index.html#work">All projects</a></section><section class="nav__group"><h2 class="label">Experience</h2><ul class="nav__list "><li><a href="index.html#exp-prenten"><span class="nav__mi">Robotics engineer</span><span class="nav__ms">Prenten Robotics, 2026 to now</span></a></li><li><a href="index.html#exp-nsw"><span class="nav__mi">Rehabilitation engineering intern</span><span class="nav__ms">NSW Health, 2026</span></a></li><li><a href="index.html#exp-robothink"><span class="nav__mi">STEM and coding educator</span><span class="nav__ms">Robothink, 2025 to 2026</span></a></li><li><a href="index.html#exp-syrma"><span class="nav__mi">Assistant manager, product design</span><span class="nav__ms">Syrma Johari Medtech, 2023 to 2025</span></a></li><li><a href="index.html#exp-neuro"><span class="nav__mi">Senior executive, product development</span><span class="nav__ms">NeuroEquilibrium, 2022 to 2023</span></a></li><li><a href="index.html#exp-metal"><span class="nav__mi">Assistant design engineer</span><span class="nav__ms">Metallizing Equipment, 2019 to 2021</span></a></li><li><a href="index.html#certifications"><span class="nav__mi">Certifications</span><span class="nav__ms">Six Sigma Green Belt</span></a></li></ul><a class="nav__all" href="index.html#experience">The full timeline</a></section><section class="nav__group"><h2 class="label">Skills</h2><ul class="nav__list "><li><a href="index.html#skill-mechanical"><span class="nav__mi">Mechanical design and CAD</span></a></li><li><a href="index.html#skill-controls"><span class="nav__mi">Control and system identification</span></a></li><li><a href="index.html#skill-robotics"><span class="nav__mi">Robot software and navigation</span></a></li><li><a href="index.html#skill-embedded"><span class="nav__mi">Embedded systems and firmware</span></a></li><li><a href="index.html#skill-vision"><span class="nav__mi">Machine learning and vision</span></a></li><li><a href="index.html#skill-automation"><span class="nav__mi">PLC and industrial automation</span></a></li><li><a href="index.html#skill-medical"><span class="nav__mi">Medical device development and quality</span></a></li></ul><a class="nav__all" href="index.html#skills">Every skill, with examples</a></section></div></li>
         <li><a class="btn" href="index.html#contact">Contact me</a></li>
       </ul>
     </nav>
@@ -37,33 +36,46 @@
 </header>
 
 <main id="main">
-  <section class="hero" aria-labelledby="home-title">
-    <div class="container">
-      <div class="sheet">
+  <section class="stage" data-stage aria-labelledby="home-title">
+    <div class="stage__pin">
+      <div class="stage__view" data-view>
+        <img class="stage__poster" src="rover-poster.webp" alt="My lane-following robot, exploded from its SolidWorks assembly" width="1200" height="960">
+      </div>
+      <div class="stage__shade" aria-hidden="true"></div>
 
-        <h1 id="home-title" class="hero__title" data-title>Mechatronics engineer, from CAD to control.</h1>
+      <ol class="stage__rail" aria-hidden="true">
+        <li data-tick>Intro</li><li data-tick>Design</li><li data-tick>Electronics</li><li data-tick>Control</li><li data-tick>Built</li>
+        <span class="stage__bar"><span data-bar></span></span>
+      </ol>
 
-        <div class="hero__body">
-          <p class="hero__lead" data-lead>Six years developing regulated medical devices and industrial machines, now a robotics engineer in Sydney with a master’s in mechatronics. I design the hardware, write the firmware, tune the control and test it on the real build.</p>
-          <div class="actions">
-            <a class="btn" href="#work">See the projects</a>
-            <a class="btn btn--quiet" href="#experience">My experience</a>
-          </div>
-        </div>
-
-        <figure class="hero__rig">
-          <div class="rover" data-rover>
-            <img class="rover__poster" src="images/home/rover-poster.webp" width="1198" height="998" fetchpriority="high" alt="My lane-following robot, exploded from its SolidWorks assembly: mecanum wheels and motors pulled outward, plates, covers and camera mount lifted above the base">
-          </div>
-          <figcaption class="label">My lane-following robot, from its SolidWorks assembly. Drag to turn it.</figcaption>
-        </figure>
-
-        <dl class="titleblock">
-          <div><dt class="label">name</dt><dd>K. S. Shekhawat</dd></div>
-          <div><dt class="label">now</dt><dd>Robotics engineer, Prenten Robotics</dd></div>
-          <div><dt class="label">study</dt><dd>M.Eng Mechatronics, Macquarie, 2025 to 2026</dd></div>
-          <div><dt class="label">based in</dt><dd>Sydney, Australia</dd></div>
-        </dl>
+      <div class="stage__text">
+        <article class="ch ch--intro" data-ch>
+          <h1 id="home-title" data-title>Mechatronics engineer, from CAD to control.</h1>
+          <p data-lead>Six years building medical devices and industrial machines, now a robotics engineer in Sydney. I design the hardware, write the firmware and tune the control.</p>
+          <div class="actions"><a class="btn" href="#work">See my eight projects</a></div>
+          <p class="ch__cue" aria-hidden="true">Scroll to take apart a robot I designed, wired, programmed and tuned</p>
+        </article>
+        <article class="ch" data-ch>
+          <p class="ch__n">01, design</p>
+          <h2>Drawn in SolidWorks, printed and assembled by hand.</h2>
+          <p>Chassis, covers, camera mount and brackets, all mine, built around a Jetson Nano, an Arduino Mega and a 4S battery.</p>
+        </article>
+        <article class="ch" data-ch>
+          <p class="ch__n">02, electronics</p>
+          <h2>When it shut down under load, I found out why.</h2>
+          <p>The Jetson browned out on battery at full GPU load. I traced it and fixed it with low-ESR capacitors: no shutdowns since.</p>
+        </article>
+        <article class="ch" data-ch>
+          <p class="ch__n">03, control</p>
+          <h2>Every wheel runs its own speed loop.</h2>
+          <p>Encoder motors on mecanum wheels, each with a PI loop I re-tuned on the robot: on target in 0.3 to 0.5 s, with no steady-state error.</p>
+        </article>
+        <article class="ch" data-ch>
+          <p class="ch__n">04, on the track</p>
+          <h2>It follows lanes and reads road signs.</h2>
+          <p>OpenCV finds the lane; YOLO on TensorRT reads a sign in 14.9 ms. One of eight builds.</p>
+          <a class="btn" href="projects/lane.html">See how it was built</a>
+        </article>
       </div>
     </div>
   </section>
@@ -121,53 +133,62 @@
     <div class="container">
       <div class="tools__head">
         <h2 id="tools-title">Skills</h2>
-        <p>What I work with, and a result from each. The skills for your field come first.</p>
+        <p>Nine skills, one result each.</p>
       </div>
       <div class="tools__list" data-tools>
         <article class="tile" data-g="cad">
-          <h3>CAD and simulation</h3>
-          <p class="tile__keys">SolidWorks (incl. Flow Simulation), Creo, CATIA V6, AutoCAD, FEA, GD&amp;T, tolerance analysis</p>
-          <ul class="tile__proof" data-cycle><li><p class="tile__num">30<span>%</span></p><p class="tile__head">lighter medical enclosures, redesigned and proven with FEA</p><a class="label" href="#exp-neuro">NeuroEquilibrium</a></li><li hidden><p class="tile__num">5<span>min</span></p><p class="tile__head">or less to mount the sensor rig I designed for a K9 quadruped</p><a class="label" href="#exp-prenten">Prenten Robotics</a></li><li hidden><p class="tile__num">97<span>%</span></p><p class="tile__head">accuracy on a CNC-machined welding fixture, against 80% by hand</p><a class="label" href="#experience">Borana Pumps</a></li></ul>
+          <h3><a href="#exp-neuro">CAD and simulation</a></h3>
+          <p class="tile__num">30<span>%</span></p>
+          <p class="tile__head">lighter medical enclosures, FEA-proven</p>
+          <p class="tile__keys">SolidWorks, Creo, CATIA, FEA</p>
         </article>
         <article class="tile" data-g="embedded">
-          <h3>Embedded</h3>
-          <p class="tile__keys">C, C++, Arduino (AVR, ARM), ESP32, STM32, Teensy, NVIDIA Jetson, UART, SPI, I2C, BLE, nRF24L01, KiCad</p>
-          <ul class="tile__proof" data-cycle><li><p class="tile__num">400<span>ms</span></p><p class="tile__head">to a safe stop if the radio link drops, on an 8-bit Arduino</p><a class="label" href="projects/thesis.html">Master’s thesis</a></li><li hidden><p class="tile__num">200<span>Hz</span></p><p class="tile__head">inner PID loop on a Teensy 4.0, inside a 50&nbsp;Hz outer loop</p><a class="label" href="projects/ball-beam.html">Ball-beam rig</a></li><li hidden><p class="tile__num">6<span>values</span></p><p class="tile__head">sent every 20&nbsp;s instead of raw vibration, computed on the node</p><a class="label" href="projects/iiot.html">Motor fault monitoring</a></li></ul>
+          <h3><a href="projects/thesis.html">Embedded</a></h3>
+          <p class="tile__num">400<span>ms</span></p>
+          <p class="tile__head">to a safe stop if the radio drops</p>
+          <p class="tile__keys">C/C++, ESP32, STM32, Teensy</p>
         </article>
         <article class="tile" data-g="controls">
-          <h3>Controls</h3>
-          <p class="tile__keys">PID and cascaded control, system identification, modelling and simulation in MATLAB, motor control, sensor fusion</p>
-          <ul class="tile__proof" data-cycle><li><p class="tile__num">0.5<span>%</span></p><p class="tile__head">overshoot gap between my model and the real rig</p><a class="label" href="projects/ball-beam.html">Ball-beam rig</a></li><li hidden><p class="tile__num">0.5<span>s</span></p><p class="tile__head">to reach wheel speed, with 0% steady-state error</p><a class="label" href="projects/lane.html">Lane-following robot</a></li><li hidden><p class="tile__num">0.4<span>cm</span></p><p class="tile__head">position error after a 4&nbsp;m drive, with no overhead camera</p><a class="label" href="projects/thesis.html">Master’s thesis</a></li></ul>
+          <h3><a href="projects/ball-beam.html">Controls</a></h3>
+          <p class="tile__num">0.5<span>%</span></p>
+          <p class="tile__head">overshoot gap, model against rig</p>
+          <p class="tile__keys">PID, MATLAB, system ID</p>
         </article>
         <article class="tile" data-g="robotics">
-          <h3>Robotics and vision</h3>
-          <p class="tile__keys">ROS&nbsp;2, Nav2, SLAM, LiDAR, OpenCV, YOLO, TensorRT, camera calibration, CVAT</p>
-          <ul class="tile__proof" data-cycle><li><p class="tile__num">0.4<span>cm</span></p><p class="tile__head">position error after a 4&nbsp;m drive, with no overhead camera</p><a class="label" href="projects/thesis.html">Master’s thesis</a></li><li hidden><p class="tile__num">14.9<span>ms</span></p><p class="tile__head">to recognise a road sign on a Jetson Nano with TensorRT</p><a class="label" href="projects/lane.html">Lane-following robot</a></li><li hidden><p class="tile__num">5<span>stages</span></p><p class="tile__head">of a ROS&nbsp;2 delivery mission, run hands-off</p><a class="label" href="projects/ros2.html">ROS 2 delivery rover</a></li></ul>
+          <h3><a href="projects/thesis.html">Robotics and vision</a></h3>
+          <p class="tile__num">0.4<span>cm</span></p>
+          <p class="tile__head">error after a 4 m drive</p>
+          <p class="tile__keys">ROS 2, SLAM, OpenCV, YOLO</p>
         </article>
         <article class="tile" data-g="automation">
-          <h3>Automation</h3>
-          <p class="tile__keys">Omron PLC (Sysmac Studio), ladder logic, HMI, pneumatics, ABB RobotStudio and RAPID, MQTT, Node-RED</p>
-          <ul class="tile__proof" data-cycle><li><p class="tile__num">2<span>stages</span></p><p class="tile__head">of UV lamp protection in ladder logic, with interlocked valves</p><a class="label" href="projects/plc.html">Stormwater PLC</a></li><li hidden><p class="tile__num">4<span>points</span></p><p class="tile__head">to calibrate an ABB tool, then run on the real IRB120</p><a class="label" href="projects/abb.html">ABB robot arm</a></li><li hidden><p class="tile__num">95<span>%</span></p><p class="tile__head">accuracy telling motor faults apart, in a paper accepted at ICST&nbsp;2026</p><a class="label" href="projects/iiot.html">Motor fault monitoring</a></li></ul>
+          <h3><a href="projects/plc.html">Automation</a></h3>
+          <p class="tile__num">2<span>stages</span></p>
+          <p class="tile__head">of UV lamp protection, interlocked</p>
+          <p class="tile__keys">Omron PLC, ladder logic, ABB RAPID</p>
         </article>
         <article class="tile" data-g="quality">
-          <h3>Quality and regulatory</h3>
-          <p class="tile__keys">ISO&nbsp;13485, ISO&nbsp;14971, IEC&nbsp;60601-1, DFMEA, PFMEA, FAI, V&amp;V, ECR and ECN, TGA documentation, Six Sigma Green Belt</p>
-          <ul class="tile__proof" data-cycle><li><p class="tile__num">0<span>issues</span></p><p class="tile__head">at the ISO&nbsp;13485 audit, with ISO&nbsp;14971 risk files kept current</p><a class="label" href="#exp-syrma">Syrma Johari Medtech</a></li><li hidden><p class="tile__num">1<span>recall</span></p><p class="tile__head">closed for good by a solenoid valve redesign</p><a class="label" href="#exp-syrma">Syrma Johari Medtech</a></li><li hidden><p class="tile__num">200<span>N</span></p><p class="tile__head">foam test jig, fully 3D printed, for pressure-injury risk</p><a class="label" href="#exp-nsw">NSW Health</a></li></ul>
+          <h3><a href="#exp-syrma">Quality and regulatory</a></h3>
+          <p class="tile__num">0<span>issues</span></p>
+          <p class="tile__head">at the ISO 13485 audit</p>
+          <p class="tile__keys">ISO 13485, ISO 14971, DFMEA</p>
         </article>
         <article class="tile" data-g="software">
-          <h3>Software</h3>
-          <p class="tile__keys">Python (NumPy, Pandas, scikit-learn, Matplotlib), Linux, Git, Docker, REST APIs</p>
-          <ul class="tile__proof" data-cycle><li><p class="tile__num">95<span>%</span></p><p class="tile__head">accuracy telling motor faults apart, in a paper accepted at ICST&nbsp;2026</p><a class="label" href="projects/iiot.html">Motor fault monitoring</a></li><li hidden><p class="tile__num">5<span>stages</span></p><p class="tile__head">of a ROS&nbsp;2 delivery mission, run hands-off</p><a class="label" href="projects/ros2.html">ROS 2 delivery rover</a></li><li hidden><p class="tile__num">14.9<span>ms</span></p><p class="tile__head">to recognise a road sign on a Jetson Nano with TensorRT</p><a class="label" href="projects/lane.html">Lane-following robot</a></li></ul>
+          <h3><a href="projects/iiot.html">Software</a></h3>
+          <p class="tile__num">95<span>%</span></p>
+          <p class="tile__head">accuracy telling motor faults apart</p>
+          <p class="tile__keys">Python, scikit-learn, Linux, Git</p>
         </article>
         <article class="tile" data-g="mfg">
-          <h3>Manufacturing</h3>
-          <p class="tile__keys">Injection moulding DFM, thermoforming, vacuum casting, sheet metal, CNC, MJF, SLA and FDM 3D printing</p>
-          <ul class="tile__proof" data-cycle><li><p class="tile__num">40<span>%</span></p><p class="tile__head">lower production cost: a medical trolley moved to thermoforming</p><a class="label" href="#exp-syrma">Syrma Johari Medtech</a></li><li hidden><p class="tile__num">97<span>%</span></p><p class="tile__head">accuracy on a CNC-machined welding fixture, against 80% by hand</p><a class="label" href="#experience">Borana Pumps</a></li></ul>
+          <h3><a href="#exp-syrma">Manufacturing</a></h3>
+          <p class="tile__num">40<span>%</span></p>
+          <p class="tile__head">lower trolley production cost</p>
+          <p class="tile__keys">DFM, thermoforming, CNC, 3D printing</p>
         </article>
         <article class="tile" data-g="lab">
-          <h3>Lab and bench</h3>
-          <p class="tile__keys">Oscilloscope, multimeter, bench power supply, THT and SMD soldering, wiring harnesses, crimping</p>
-          <ul class="tile__proof" data-cycle><li><p class="tile__num">0<span>shutdowns</span></p><p class="tile__head">on battery at full GPU and motor load, after I traced a Jetson Nano brown-out and fixed it with low-ESR capacitors</p><a class="label" href="projects/lane.html">Lane-following robot</a></li><li hidden><p class="tile__num">200<span>N</span></p><p class="tile__head">foam test jig, fully 3D printed, for pressure-injury risk</p><a class="label" href="#exp-nsw">NSW Health</a></li></ul>
+          <h3><a href="projects/lane.html">Lab and bench</a></h3>
+          <p class="tile__num">0<span>shutdowns</span></p>
+          <p class="tile__head">after I fixed a brown-out</p>
+          <p class="tile__keys">Oscilloscope, soldering, harnesses</p>
         </article>
       </div>
     </div>
@@ -178,7 +199,7 @@
     <div class="container">
       <div class="work__head">
         <h2 id="work-title">Projects</h2>
-        <p>Eight builds. Turn the shelf, open one for the short version, then read its full page.</p>
+        <p>Eight builds. Open one for the short version.</p>
       </div>
       <div class="cards" data-cards>
         <article class="card" data-slug="ball-beam" data-short="Ball and beam" id="p-ball-beam" data-photos="[{&quot;s&quot;: &quot;images/work/ball-beam/apparatus-labelled.webp&quot;, &quot;w&quot;: 1558, &quot;h&quot;: 1535, &quot;c&quot;: &quot;Labelled ball-beam apparatus: Teensy 4.0, L298N driver, NeveRest gear motor, encoder, beam and linear displacement sensor&quot;}, {&quot;s&quot;: &quot;images/work/ball-beam/back-emf-constant.webp&quot;, &quot;w&quot;: 1600, &quot;h&quot;: 954, &quot;c&quot;: &quot;Voltage vs angular speed with linear fit giving Ke = 0.36&quot;}, {&quot;s&quot;: &quot;images/work/ball-beam/ball-free-body-diagram.webp&quot;, &quot;w&quot;: 1018, &quot;h&quot;: 750, &quot;c&quot;: &quot;Free-body diagram of the ball on the tilted beam&quot;}, {&quot;s&quot;: &quot;images/work/ball-beam/circuit-schematic.webp&quot;, &quot;w&quot;: 1400, &quot;h&quot;: 923, &quot;c&quot;: &quot;KiCad schematic: Teensy 4.0, L298N motor driver, encoder, motor and potentiometer&quot;}, {&quot;s&quot;: &quot;images/work/ball-beam/closed-loop-step-response.webp&quot;, &quot;w&quot;: 931, &quot;h&quot;: 620, &quot;c&quot;: &quot;Closed-loop step response: Euler model vs experiment, 40 mm setpoint&quot;}, {&quot;s&quot;: &quot;images/work/ball-beam/control-flow.webp&quot;, &quot;w&quot;: 693, &quot;h&quot;: 390, &quot;c&quot;: &quot;Control flow: setpoint to outer position loop, inner angle loop, motor driver, motor, ball-beam, with encoder and potentiometer feedback&quot;}, {&quot;s&quot;: &quot;images/work/ball-beam/motor-time-constant.webp&quot;, &quot;w&quot;: 750, &quot;h&quot;: 516, &quot;c&quot;: &quot;Measured motor speed step response vs first-order model&quot;}, {&quot;s&quot;: &quot;images/work/ball-beam/open-loop-ball-position.webp&quot;, &quot;w&quot;: 946, &quot;h&quot;: 577, &quot;c&quot;: &quot;Open-loop ball position: Euler model vs experiment&quot;}, {&quot;s&quot;: &quot;images/work/ball-beam/open-loop-motor-speed.webp&quot;, &quot;w&quot;: 931, &quot;h&quot;: 420, &quot;c&quot;: &quot;Motor speed for CW and CCW PWM steps: Euler model vs experiment&quot;}]">
@@ -500,7 +521,6 @@
 
       <section class="devices" aria-labelledby="devices-title">
         <h3 id="devices-title">Device and machine design work</h3>
-        <p class="devices__intro">From my industry portfolio. Each line is what I designed and how it turned out.</p>
         <ul class="devices__list">
           <li><p class="label">Syrma Johari Medtech</p><h4>Fundus camera</h4><p>DFM reports on every plastic part, a PFMEA for the pilot build, and 3D-printed PCB test fixtures with Arduino data logging. Delivered on time.</p></li>
           <li><p class="label">Johari Digital Healthcare</p><h4>Heart rate sensor</h4><p>Parametric model and a vacuum-cast charging dock, worked out with the PCB designer. The device and case fitted first time.</p></li>

@@ -4,7 +4,7 @@
   const KEY = "ks-visitor";
   const DEFAULT = {
     title: "Mechatronics engineer, from CAD to control.",
-    lead: "Six years developing regulated medical devices and industrial machines, now a robotics engineer in Sydney with a master’s in mechatronics. I design the hardware, write the firmware, tune the control and test it on the real build.",
+    lead: "Six years building medical devices and industrial machines, now a robotics engineer in Sydney. I design the hardware, write the firmware and tune the control.",
     tools: ["cad", "embedded", "controls", "robotics", "automation", "quality", "software", "mfg", "lab"],
     projects: ["ball-beam", "thesis", "lane", "ros2", "iiot", "plc", "abb", "eeg"],
     skills: ["mechanical", "controls", "robotics", "embedded", "vision", "automation", "medical"],
@@ -14,7 +14,7 @@
     robotics: {
       title: "Robotics engineer, from chassis to navigation.",
       name: "robotics",
-      lead: "Robotics engineer at Prenten Robotics, building the sensor rig, network and localisation for a K9 quadruped. At Macquarie I built mobile robots end to end, from SolidWorks chassis to firmware, navigation and vision.",
+      lead: "Robotics engineer at Prenten Robotics, working on a K9 quadruped’s sensors, network and localisation. At Macquarie I built mobile robots from chassis to navigation.",
       tools: ["robotics", "embedded", "software", "controls", "cad", "automation", "lab", "mfg", "quality"],
       projects: ["thesis", "lane", "ros2", "ball-beam", "abb", "eeg", "iiot", "plc"],
       skills: ["robotics", "controls", "embedded", "vision", "mechanical", "automation", "medical"],
@@ -22,7 +22,7 @@
     mechanical: {
       title: "Mechanical design engineer, from CAD to production.",
       name: "mechanical design and CAD",
-      lead: "Six years in SolidWorks, Creo and AutoCAD, taking medical devices and special-purpose machines from concept through FEA, DFM and tooling to production samples.",
+      lead: "Six years in SolidWorks, Creo and AutoCAD, taking medical devices and machines from concept through FEA and DFM to production.",
       tools: ["cad", "mfg", "quality", "embedded", "controls", "automation", "robotics", "software", "lab"],
       projects: ["lane", "ball-beam", "abb", "thesis", "eeg", "plc", "ros2", "iiot"],
       skills: ["mechanical", "medical", "automation", "controls", "embedded", "robotics", "vision"],
@@ -31,7 +31,7 @@
     embedded: {
       title: "Embedded engineer, from schematic to firmware.",
       name: "embedded software",
-      lead: "I write firmware for hardware I designed myself: control loops on a Teensy 4.0, a radio protocol on an 8-bit Arduino, and BLE and IoT nodes on ESP32 and Nano 33 IoT boards, debugged down to the power rail.",
+      lead: "Firmware for hardware I designed: control loops on a Teensy, a radio protocol on an 8-bit Arduino, and BLE and IoT nodes on ESP32 boards.",
       tools: ["embedded", "software", "lab", "controls", "robotics", "automation", "cad", "quality", "mfg"],
       projects: ["ball-beam", "thesis", "eeg", "iiot", "lane", "ros2", "plc", "abb"],
       skills: ["embedded", "controls", "robotics", "vision", "automation", "mechanical", "medical"],
@@ -39,7 +39,7 @@
     controls: {
       title: "Controls engineer, from bench test to firmware.",
       name: "controls",
-      lead: "I start on the bench: measure the plant, model it, then tune on the hardware. My ball-beam model predicted the real rig’s overshoot to within half a percentage point, and the same method runs my robots’ wheel loops.",
+      lead: "I measure the plant, model it, then tune on the hardware. My ball-beam model matched the real rig’s overshoot to within half a percent.",
       tools: ["controls", "embedded", "software", "robotics", "automation", "cad", "lab", "mfg", "quality"],
       projects: ["ball-beam", "thesis", "lane", "iiot", "eeg", "plc", "ros2", "abb"],
       skills: ["controls", "embedded", "robotics", "vision", "automation", "mechanical", "medical"],
@@ -47,7 +47,7 @@
     automation: {
       title: "Automation engineer, from ladder logic to robot arm.",
       name: "PLC and automation",
-      lead: "Ladder logic with safety interlocks and an HMI on an Omron PLC, ABB robots programmed offline, and IIoT condition monitoring. Before my master’s, I designed special-purpose machines and a cobot fixture in industry.",
+      lead: "Omron PLC ladder logic with interlocks and an HMI, ABB robots programmed offline, and IIoT condition monitoring, after years designing special-purpose machines.",
       tools: ["automation", "controls", "embedded", "robotics", "software", "cad", "lab", "quality", "mfg"],
       projects: ["plc", "abb", "iiot", "ros2", "ball-beam", "thesis", "lane", "eeg"],
       skills: ["automation", "controls", "embedded", "robotics", "mechanical", "vision", "medical"],
@@ -55,7 +55,7 @@
     medical: {
       title: "Medical device engineer, from concept to audit.",
       name: "medical devices",
-      lead: "Six years in regulated medical device development: ISO 13485, ISO 14971 risk files, DFMEA and clinical trials with ENT surgeons, and most recently rehab devices and TGA documentation at NSW Health.",
+      lead: "Six years in regulated medical devices: ISO 13485, ISO 14971 risk files, DFMEA, clinical trials with ENT surgeons, and TGA documentation.",
       tools: ["quality", "cad", "mfg", "embedded", "lab", "controls", "software", "robotics", "automation"],
       projects: ["eeg", "iiot", "ball-beam", "thesis", "lane", "plc", "abb", "ros2"],
       skills: ["medical", "mechanical", "embedded", "controls", "vision", "robotics", "automation"],
