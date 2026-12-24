@@ -53,10 +53,13 @@
       if (url.pathname !== location.pathname) return;
       const sk = skillFromHash(url.hash); if (!sk) return;
       e.preventDefault(); history.replaceState(null, "", url.hash); pickSkill(sk, true);
-      sk.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      scrollTarget(sk).scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     });
+    // A picked skill has no box of its own (display: contents), so scroll to something that does: the whole
+    // list when the evidence sits beside it, or the skill's heading when it opens below it (phones).
+    const scrollTarget = (sk) => { const ul = sk.querySelector("ul"); return getComputedStyle(ul).gridColumnStart === "2" ? skills : sk.querySelector("h3"); };
     const fromHash = skillFromHash(location.hash);
-    if (fromHash) { pickSkill(fromHash, false); requestAnimationFrame(() => fromHash.scrollIntoView({ block: "start" })); }
+    if (fromHash) { pickSkill(fromHash, false); requestAnimationFrame(() => scrollTarget(fromHash).scrollIntoView({ block: "start" })); }
     // when the visitor's field reorders the skills, open the new first one
     document.addEventListener("ks:order", () => pickSkill(skills.querySelector(":scope > .skill"), false));
   }
