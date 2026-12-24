@@ -1,4 +1,4 @@
-// "What do you hire for?": reorders projects, skills and sections for the visitor's field.
+// "What role, which industry?": reorders projects, skills and sections for the visitor's role and industry.
 // The choice stays in this browser only (localStorage). Without scripting the default order shows.
 (() => {
   const KEY = "ks-visitor";
@@ -12,6 +12,7 @@
   };
   const FIELDS = {
     robotics: {
+      short: "Robotics engineer",
       title: "Robotics engineer, from chassis to navigation.",
       name: "robotics",
       lead: "Robotics engineer at Prenten Robotics, working on a K9 quadruped’s sensors, network and localisation. At Macquarie I built mobile robots from chassis to navigation.",
@@ -20,6 +21,7 @@
       skills: ["robotics", "controls", "embedded", "vision", "mechanical", "automation", "medical"],
     },
     mechanical: {
+      short: "Mechanical design engineer",
       title: "Mechanical design engineer, from CAD to production.",
       name: "mechanical design and CAD",
       lead: "Six years in SolidWorks, Creo and AutoCAD, taking medical devices and machines from concept through FEA and DFM to production.",
@@ -29,6 +31,7 @@
       sections: ["experience", "work", "bring"],
     },
     embedded: {
+      short: "Embedded engineer",
       title: "Embedded engineer, from schematic to firmware.",
       name: "embedded software",
       lead: "Firmware for hardware I designed: control loops on a Teensy, a radio protocol on an 8-bit Arduino, and BLE and IoT nodes on ESP32 boards.",
@@ -37,6 +40,7 @@
       skills: ["embedded", "controls", "robotics", "vision", "automation", "mechanical", "medical"],
     },
     controls: {
+      short: "Controls engineer",
       title: "Controls engineer, from bench test to firmware.",
       name: "controls",
       lead: "I measure the plant, model it, then tune on the hardware. My ball-beam model matched the real rig’s overshoot to within half a percent.",
@@ -45,6 +49,7 @@
       skills: ["controls", "embedded", "robotics", "vision", "automation", "mechanical", "medical"],
     },
     automation: {
+      short: "Automation engineer",
       title: "Automation engineer, from ladder logic to robot arm.",
       name: "PLC and automation",
       lead: "Omron PLC ladder logic with interlocks and an HMI, ABB robots programmed offline, and IIoT condition monitoring, after years designing special-purpose machines.",
@@ -52,10 +57,11 @@
       projects: ["plc", "abb", "iiot", "ros2", "ball-beam", "thesis", "lane", "eeg"],
       skills: ["automation", "controls", "embedded", "robotics", "mechanical", "vision", "medical"],
     },
-    medical: {
-      title: "Medical device engineer, from concept to audit.",
-      name: "medical devices",
-      lead: "Six years in regulated medical devices: ISO 13485, ISO 14971 risk files, DFMEA, clinical trials with ENT surgeons, and TGA documentation.",
+    product: {
+      title: "Product development engineer, from concept to production.",
+      short: "Product development engineer",
+      name: "product development",
+      lead: "Six years taking regulated medical devices and machines from concept to production: ISO 13485, ISO 14971 risk files, DFMEA, clinical trials with ENT surgeons and TGA documentation.",
       tools: ["quality", "cad", "mfg", "embedded", "lab", "controls", "software", "robotics", "automation"],
       projects: ["eeg", "iiot", "ball-beam", "thesis", "lane", "plc", "abb", "ros2"],
       skills: ["medical", "mechanical", "embedded", "controls", "vision", "robotics", "automation"],
@@ -63,6 +69,34 @@
     },
     other: { name: "", lead: DEFAULT.lead, title: DEFAULT.title },
   };
+
+  // Question 2: the industry. It leads with that industry's work and adds one line to the intro.
+  // "same" lists the roles that already describe the industry, so nothing is said twice.
+  const INDUSTRIES = {
+    medical: {
+      name: "medical devices", phrase: "for medical devices", same: ["product"],
+      line: "In medical devices I worked under ISO 13485 and ISO 14971, from DFMEA to clinical trials.",
+      tools: ["quality"], skills: ["medical"], projects: ["eeg", "iiot"], sections: ["experience", "work", "bring"],
+    },
+    robotics: {
+      name: "robotics", phrase: "for robotics", same: ["robotics"],
+      line: "Now a robotics engineer at Prenten Robotics.",
+      tools: ["robotics"], skills: ["robotics"], projects: ["thesis", "lane", "ros2"],
+    },
+    industrial: {
+      name: "manufacturing and automation", phrase: "for manufacturing and automation", same: ["automation"],
+      line: "I have designed special-purpose machines, CNC production fixtures and thermoformed parts.",
+      tools: ["automation", "mfg"], skills: ["automation"], projects: ["plc", "abb", "iiot"],
+    },
+  };
+  // Keep the role's own first pick first, then the industry's picks, then the rest in the role's order.
+  const lead2 = (order, picks) => {
+    if (!picks || !picks.length) return order;
+    const first = order[0], ps = picks.filter((k) => order.includes(k) && k !== first);
+    return [first, ...ps, ...order.filter((k) => k !== first && !ps.includes(k))];
+  };
+  // Answers saved before the questions changed
+  const migrate = (st) => { if (st && st.field === "medical") { st.field = "product"; st.industry = st.industry || "medical"; } return st; };
 
   const $ = (s, r = document) => r.querySelector(s);
   const bar = $("#tailor");
@@ -77,7 +111,7 @@
   const hiring = $("[data-hiring]");
   const steps = [...dlg.querySelectorAll("[data-step]")];
   const stepLabel = $("[data-step-label]", dlg);
-  const next = $("[data-next]", dlg), back = $("[data-back]", dlg), finish = $("[data-finish]", dlg);
+  const back = $("[data-back]", dlg);
 
   function reorder(container, attr, order) {
     if (!container) return;
@@ -88,12 +122,23 @@
   }
   function sections(order) {
     const flow = $("[data-flow]");
-    [...order, "certifications"].forEach((id) => { const el = document.getElementById(id); if (el && el.parentElement === flow) flow.appendChild(el); });
+    // Recognition always follows Projects
+    const ids = order.flatMap((id) => (id === "work" ? ["work", "recognition"] : [id]));
+    [...ids, "certifications"].forEach((id) => { const el = document.getElementById(id); if (el && el.parentElement === flow) flow.appendChild(el); });
   }
 
   function apply(state) {
     const f = state && FIELDS[state.field];
+    const ind = state && INDUSTRIES[state.industry];
     const cfg = Object.assign({}, DEFAULT, f || {});
+    const extra = ind && !(f && ind.same.includes(state.field));
+    if (ind) {
+      cfg.tools = lead2(cfg.tools, ind.tools); cfg.skills = lead2(cfg.skills, ind.skills);
+      cfg.projects = lead2(cfg.projects, ind.projects);
+      if (ind.sections) cfg.sections = ind.sections;
+    }
+    if (extra && f && f.short) cfg.title = `${f.short} ${ind.phrase}.`;
+    if (extra) cfg.lead = `${cfg.lead} ${ind.line}`;
     reorder($("[data-cards]"), "data-slug", cfg.projects);
     reorder($("[data-skills]"), "data-skill", cfg.skills);
     sections(cfg.sections);
@@ -102,38 +147,46 @@
     if (title) title.textContent = cfg.title;
     // Prefill "hiring for", but never overwrite what the visitor typed themselves.
     if (hiring) {
-      const auto = state ? [f && f.name, state.role].filter(Boolean).join(", ") : "";
+      const auto = state ? [f && f.short, ind && !(f && f.name === ind.name) && ind.name].filter(Boolean).join(", ") : "";
       if (!hiring.value || hiring.value === hiring.dataset.auto) { hiring.value = auto; hiring.dataset.auto = auto; }
     }
-    const tailored = !!(f && f.name);
-    status.textContent = tailored ? `Showing ${f.name} work first.` : "See the work most relevant to you first.";
+    const what = [f && f.name ? `${f.name} work` : (ind ? "work" : ""), ind && !(f && f.name === ind.name) ? `for ${ind.name}` : ""].filter(Boolean).join(" ");
+    const tailored = !!((f && f.name) || ind);
+    status.textContent = tailored ? `Showing ${what} first.` : "See the work most relevant to you first.";
     openBtn.textContent = tailored ? "Change" : "Tailor this page";
     resetBtn.hidden = !tailored;
     document.dispatchEvent(new CustomEvent("ks:order")); // the project shelf rebuilds in the new order
   }
 
-  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch { return null; } }
+  function load() { try { return migrate(JSON.parse(localStorage.getItem(KEY))) || null; } catch { return null; } }
   function save(state) { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
 
   function show(n) {
     steps.forEach((s) => { s.hidden = s.dataset.step !== String(n); });
     stepLabel.textContent = `Question ${n} of ${steps.length}`;
-    next.hidden = n !== 1; finish.hidden = n !== 2; back.hidden = n !== 2;
-    next.disabled = !form.elements.field.value;
+    back.hidden = n !== 2;
     // Focus the chosen answer if there is one; otherwise the form, so nothing looks pre-selected.
     (steps[n - 1].querySelector("input:checked") || form).focus();
   }
   function ask() { show(1); dlg.showModal(); }
   function done(state) { save(state); apply(state); if (dlg.open) dlg.close(); openBtn.focus({ preventScroll: true }); }
 
-  // Choosing a field moves straight on to question 2; choosing a role finishes.
-  form.addEventListener("change", (e) => {
-    if (e.target.name === "field") { next.disabled = false; show(2); }
-    else if (e.target.name === "role") finish.focus();
+  // No Next or Finish buttons: picking a role moves straight to question 2, picking an industry shows the page.
+  // A click or tap answers at once (also on the answer already chosen, after Back). Arrow keys only move the
+  // selection, so keyboard users confirm with Enter or Space.
+  const answer = (input) => {
+    if (input.name === "field") show(2);
+    else if (input.name === "industry") done({ field: form.elements.field.value, industry: input.value });
+  };
+  form.addEventListener("click", (e) => {
+    const input = e.target.closest("input[type=radio]");
+    if (input && e.detail > 0) answer(input); // detail is 0 for clicks made by arrow keys
   });
-  next.addEventListener("click", () => show(2));
+  form.addEventListener("keydown", (e) => {
+    const input = e.target.closest("input[type=radio]");
+    if (input && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); input.checked = true; answer(input); }
+  });
   back.addEventListener("click", () => show(1));
-  finish.addEventListener("click", () => done({ field: form.elements.field.value, role: form.elements.role.value }));
   $("[data-skip]", dlg).addEventListener("click", () => done({ skip: true }));
   dlg.addEventListener("cancel", () => { const s = load(); if (!s) save({ skip: true }); }); // Esc counts as skip
   dlg.addEventListener("click", (e) => { if (e.target === dlg) { dlg.close(); const s = load(); if (!s) save({ skip: true }); } }); // click outside
@@ -143,7 +196,7 @@
   const saved = load();
   if (saved && saved.field) {
     const r = form.querySelector(`input[name=field][value="${saved.field}"]`); if (r) r.checked = true;
-    const q = saved.role && form.querySelector(`input[name=role][value="${saved.role}"]`); if (q) q.checked = true;
+    const q = saved.industry && form.querySelector(`input[name=industry][value="${saved.industry}"]`); if (q) q.checked = true;
   }
   bar.hidden = false;
   apply(saved);
@@ -164,7 +217,7 @@
         v("hiring") && `Hiring for: ${v("hiring")}`,
       ].filter(Boolean).join("\n");
       const body = v("note") ? `${head}\n\n${v("note")}` : head;
-      location.href = `mailto:kundansingh.shekhawat@students.mq.edu.au?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      location.href = `mailto:kunalshekhawat33@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
   }
 })();
