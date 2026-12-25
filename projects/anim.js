@@ -290,7 +290,7 @@
         { at: 1.9, parts: box(320, 130, 124, 56, "Logic buck", "5 V, 3 A") },
         { at: 2.6, parts: box(470, 130, 110, 56, "LDO", "3.3 V") },
         { at: 1.6, parts: box(320, 330, 124, 50, "4 x DRV8874", "motor bridges") },
-        { at: 2.9, parts: box(320, 240, 124, 56, "Mega, encoders", "5 V logic") },
+        { at: 2.9, parts: box(320, 240, 124, 56, "ATmega2560", "MCU 5 V, USB-C") },
         { at: 3.3, parts: box(470, 222, 110, 56, "BMI088 IMU", "3.3 V, I2C") },
       ];
       const W = [

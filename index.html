@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="site.css?v=9afb67a0">
 <script src="visitor.js?v=68ac4375" defer></script>
 <script src="js/rover-model.js?v=b7d424cb"></script>
-<script src="js/stage.js?v=3205ae95" defer></script>
+<script src="js/stage.js?v=d7d63c71" defer></script>
 <script src="js/shelf.js?v=b9eb38b1" defer></script>
 <script src="js/explore.js?v=97125336" defer></script>
 <script src="js/skillstage.js?v=a4c1b64e" defer></script>
@@ -41,7 +41,7 @@
 </header>
 
 <main id="main">
-  <section class="stage" data-stage data-board-src="js/board-model.js?v=a8db1ae3" aria-labelledby="home-title">
+  <section class="stage" data-stage data-board-src="js/board-model.js?v=7b1b552b" aria-labelledby="home-title">
     <div class="stage__pin">
       <div class="stage__view" data-view>
         <img class="stage__poster" src="rover-poster.webp" alt="My lane-following robot, exploded from its SolidWorks assembly" width="1200" height="960">
@@ -84,7 +84,7 @@
         </article>
       </div>
     </div>
-    <template data-board-chapters data-ticks="Intro,Power,Drivers,Sensors,Test" data-cue="Scroll to take apart a control board I designed for my rover">
+    <template data-board-chapters data-ticks="Intro,Power,Drivers,MCU,Test" data-cue="Scroll to take apart a control board I designed for my rover">
       <article data-ch-board>
         <p class="ch__n">01, power</p>
         <h2>One battery, three clean rails.</h2>
@@ -96,14 +96,14 @@
         <p>Four DRV8874 drivers with a 3 A current limit and current sense, and the encoders on the same connector as their motor.</p>
       </article>
       <article data-ch-board>
-        <p class="ch__n">03, sensors and links</p>
-        <h2>An IMU on the board, level-shifted to the Mega.</h2>
-        <p>A BMI088 on 3.3 V I2C, a Qwiic port for more sensors, a UART to the Jetson and ten 5 V IO ports.</p>
+        <p class="ch__n">03, microcontroller and sensors</p>
+        <h2>The Mega's processor, on the board.</h2>
+        <p>An ATmega2560 with the Arduino Mega pinout, programmed over USB-C, next to a BMI088 IMU, a UART to the Jetson and ten 5 V IO ports.</p>
       </article>
       <article data-ch-board>
         <p class="ch__n">04, ready to test</p>
         <h2>Designed to be tested when it arrives.</h2>
-        <p>59 labelled test points and a written in-circuit and functional test plan. Designed and checked in KiCad, not yet fabricated.</p>
+        <p>67 labelled test points and a written test plan, from the first power-up to burning the bootloader and the functional test. Designed and checked in KiCad, not yet fabricated.</p>
         <a class="btn" href="projects/pcb.html">See the board design</a>
         <a class="btn btn--quiet" href="https://github.com/kundansingh012/Jetty-Rover-Control-Board">KiCad files on GitHub</a>
       </article>
@@ -260,14 +260,14 @@
           <p class="card__skills"><span class="label">Skills</span> SolidWorks, 3D printing, OpenCV, YOLO and TensorRT, Python, pure pursuit, PI control, power debugging</p>
           <div class="card__links"><a class="btn" href="projects/lane.html">Read the project</a><a class="card__gh" href="https://github.com/kundansingh012/Engineering-Project/tree/main/Vision-Based%20Lane-Following%20Mecanum%20Robot">Code on GitHub</a></div>
         </article>
-        <article class="card" data-slug="pcb" data-short="Rover PCB" id="p-pcb" data-photos="[{&quot;s&quot;: &quot;images/work/pcb/board-iso.webp&quot;, &quot;w&quot;: 1600, &quot;h&quot;: 1237, &quot;c&quot;: &quot;Rev A board in 3D, exported from KiCad with the component models&quot;}, {&quot;s&quot;: &quot;images/work/pcb/board-top.webp&quot;, &quot;w&quot;: 1600, &quot;h&quot;: 1121, &quot;c&quot;: &quot;Top view: motor connectors along the top edge, power on the right, Mega headers and IO ports in the middle&quot;}, {&quot;s&quot;: &quot;images/work/pcb/board-bottom.webp&quot;, &quot;w&quot;: 1600, &quot;h&quot;: 1143, &quot;c&quot;: &quot;Bottom view: ground pour and the Mega shield pins&quot;}, {&quot;s&quot;: &quot;images/work/pcb/schematic-power.webp&quot;, &quot;w&quot;: 1800, &quot;h&quot;: 837, &quot;c&quot;: &quot;Power sheet: battery protection, Jetson and logic buck converters, 3.3 V regulator&quot;}, {&quot;s&quot;: &quot;images/work/pcb/schematic-motors.webp&quot;, &quot;w&quot;: 1800, &quot;h&quot;: 1016, &quot;c&quot;: &quot;Motor sheet: four DRV8874 H-bridges with current sense and encoder connectors&quot;}, {&quot;s&quot;: &quot;images/work/pcb/schematic-mcu.webp&quot;, &quot;w&quot;: 1471, &quot;h&quot;: 1333, &quot;c&quot;: &quot;Microcontroller sheet: Arduino Mega shield connections, IO ports, reset and status LEDs&quot;}, {&quot;s&quot;: &quot;images/work/pcb/schematic-sensors.webp&quot;, &quot;w&quot;: 1729, &quot;h&quot;: 1029, &quot;c&quot;: &quot;Sensor sheet: BMI088 IMU, I2C and UART level shifters, Qwiic port&quot;}, {&quot;s&quot;: &quot;images/work/pcb/layout-front-copper.webp&quot;, &quot;w&quot;: 1800, &quot;h&quot;: 1171, &quot;c&quot;: &quot;Front copper: signal routing, the VBAT trunk to the motor drivers and the power pours&quot;}, {&quot;s&quot;: &quot;images/work/pcb/layout-back-copper.webp&quot;, &quot;w&quot;: 1800, &quot;h&quot;: 1171, &quot;c&quot;: &quot;Back copper: ground plane with signal crossings&quot;}]">
+        <article class="card" data-slug="pcb" data-short="Rover PCB" id="p-pcb" data-photos="[{&quot;s&quot;: &quot;images/work/pcb/board-iso.webp&quot;, &quot;w&quot;: 1600, &quot;h&quot;: 1237, &quot;c&quot;: &quot;Rev B board in 3D, exported from KiCad with the component models&quot;}, {&quot;s&quot;: &quot;images/work/pcb/board-top.webp&quot;, &quot;w&quot;: 1600, &quot;h&quot;: 1121, &quot;c&quot;: &quot;Top view: motor connectors and drivers along the top edge, power on the right, ATmega2560 and USB-C bottom left, IO headers along the bottom edge&quot;}, {&quot;s&quot;: &quot;images/work/pcb/board-bottom.webp&quot;, &quot;w&quot;: 1600, &quot;h&quot;: 1143, &quot;c&quot;: &quot;Bottom view: ground pour stitched to the inner GND plane&quot;}, {&quot;s&quot;: &quot;images/work/pcb/schematic-power.webp&quot;, &quot;w&quot;: 1800, &quot;h&quot;: 837, &quot;c&quot;: &quot;Power sheet: battery protection, Jetson and logic buck converters, 3.3 V regulator&quot;}, {&quot;s&quot;: &quot;images/work/pcb/schematic-motors.webp&quot;, &quot;w&quot;: 1800, &quot;h&quot;: 1016, &quot;c&quot;: &quot;Motor sheet: four DRV8874 H-bridges with current sense and encoder connectors&quot;}, {&quot;s&quot;: &quot;images/work/pcb/schematic-mcu.webp&quot;, &quot;w&quot;: 1471, &quot;h&quot;: 1333, &quot;c&quot;: &quot;Microcontroller sheet: ATmega2560 with decoupling, 16 MHz crystal, reset and ISP header, IO ports, status LEDs&quot;}, {&quot;s&quot;: &quot;images/work/pcb/schematic-sensors.webp&quot;, &quot;w&quot;: 1729, &quot;h&quot;: 1029, &quot;c&quot;: &quot;Sensor sheet: BMI088 IMU, I2C and UART level shifters, Qwiic port&quot;}, {&quot;s&quot;: &quot;images/work/pcb/layout-front-copper.webp&quot;, &quot;w&quot;: 1800, &quot;h&quot;: 1171, &quot;c&quot;: &quot;Front copper: signal routing, the VBAT trunk to the motor drivers and the power pours&quot;}, {&quot;s&quot;: &quot;images/work/pcb/layout-back-copper.webp&quot;, &quot;w&quot;: 1800, &quot;h&quot;: 1171, &quot;c&quot;: &quot;Back copper: signal routing and ground pour&quot;}]">
           <a class="card__media" href="projects/pcb.html" tabindex="-1" aria-hidden="true"><img src="images/work/pcb/board-iso.webp" width="1600" height="1237" loading="lazy" alt=""></a>
           <p class="label card__kind">Electronics hardware, designed, not yet fabricated</p>
           <h3><a href="projects/pcb.html">Control and power board for the rover</a></h3>
-          <p class="card__line">A board to replace my lane robot’s loose wiring: power for the Jetson Nano, four H-bridges for the encoder motors, an on-board IMU and labelled test points, designed in KiCad from the datasheets. It is designed and checked, not yet fabricated.</p>
-          <ul class="card__nums"><li><strong>5 V, 5 A</strong> buck converter for the Jetson Nano, sized from the TPS54560B datasheet, on its own rail away from the motors</li><li><strong>4 × DRV8874</strong> H-bridges with current sense and a 3 A limit, one per encoder motor, driven by the Arduino Mega it plugs onto</li><li><strong>59</strong> labelled test points, so every rail and signal can be probed for in-circuit and functional test</li></ul>
+          <p class="card__line">A fully custom control board for my lane robot: the Arduino Mega’s processor on the board, power for the Jetson Nano, four H-bridges for the encoder motors, an on-board IMU and labelled test points, designed in KiCad from the datasheets. It is designed and checked, not yet fabricated.</p>
+          <ul class="card__nums"><li><strong>5 V, 5 A</strong> buck converter for the Jetson Nano, sized from the TPS54560B datasheet, on its own rail away from the motors</li><li><strong>ATmega2560</strong> on the board with the Arduino Mega pinout and bootloader, programmed over USB-C, so the rover firmware runs unchanged</li><li><strong>67</strong> labelled test points, so every rail and signal can be probed for in-circuit test, MCU bring-up and functional test</li></ul>
           <p class="card__part"><span class="label">My part</span> All of it: requirements, schematic, layout, test plan and test firmware</p>
-          <p class="card__skills"><span class="label">Skills</span> Schematic design, PCB layout, power electronics, motor drivers, sensor interfacing, design for test, KiCad scripting</p>
+          <p class="card__skills"><span class="label">Skills</span> Schematic design, microcontroller hardware, USB, PCB layout, power electronics, motor drivers, sensor interfacing, design for test, KiCad scripting</p>
           <div class="card__links"><a class="btn" href="projects/pcb.html">Read the project</a><a class="card__gh" href="https://github.com/kundansingh012/Jetty-Rover-Control-Board">Code on GitHub</a></div>
         </article>
         <article class="card" data-slug="ros2" data-short="ROS 2 rover" id="p-ros2" data-photos="[{&quot;s&quot;: &quot;images/work/ros2/rover-waypoints.webp&quot;, &quot;w&quot;: 1100, &quot;h&quot;: 284, &quot;c&quot;: &quot;The rover at its pickup waypoints in the sandbox&quot;}, {&quot;s&quot;: &quot;images/work/ros2/boom-gate-wiring.webp&quot;, &quot;w&quot;: 1100, &quot;h&quot;: 817, &quot;c&quot;: &quot;Boom gate wiring: Arduino Uno, two ultrasonic sensors and a servo&quot;}, {&quot;s&quot;: &quot;images/work/ros2/boom-gate-workflow.webp&quot;, &quot;w&quot;: 1100, &quot;h&quot;: 520, &quot;c&quot;: &quot;Boom gate workflow: either proximity sensor opens the gate, otherwise it closes&quot;}, {&quot;s&quot;: &quot;images/work/ros2/slam-map.webp&quot;, &quot;w&quot;: 459, &quot;h&quot;: 383, &quot;c&quot;: &quot;2D map of the sandbox generated with SLAM, shown in RViz&quot;}]">
