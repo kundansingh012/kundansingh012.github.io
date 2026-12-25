@@ -280,9 +280,48 @@
         cmd.textContent = { stop: "command 0: stop", forward: "focus: command 3, forward", turn: "left arm flex: turn", reverse: "both arms: reverse" }[ph];
       };
     },
+    // Jetty control board: the power tree, drawn rail by rail as the board comes up from the battery
+    pcb(D) {
+      const box = (x, y, w, h, a, b) => { const r = el("rect", { x, y, width: w, height: h, rx: 6, class: "a-dash" }); const t1 = txt(x + w / 2, y + h / 2 - 3, a, "a-label", "middle"); const t2 = txt(x + w / 2, y + h / 2 + 15, b, "a-label a-acc", "middle"); return [r, t1, t2]; };
+      const N = [
+        { at: 0.0, parts: box(20, 170, 104, 60, "4S battery", "12.8 to 16.8 V") },
+        { at: 0.5, parts: box(144, 170, 132, 60, "Fuse, P-FET, TVS", "reverse-proof") },
+        { at: 1.4, parts: box(320, 40, 124, 56, "Jetson buck", "5 V, 5 A") },
+        { at: 1.9, parts: box(320, 130, 124, 56, "Logic buck", "5 V, 3 A") },
+        { at: 2.6, parts: box(470, 130, 110, 56, "LDO", "3.3 V") },
+        { at: 1.6, parts: box(320, 330, 124, 50, "4 x DRV8874", "motor bridges") },
+        { at: 2.9, parts: box(320, 240, 124, 56, "Mega, encoders", "5 V logic") },
+        { at: 3.3, parts: box(470, 222, 110, 56, "BMI088 IMU", "3.3 V, I2C") },
+      ];
+      const W = [
+        { at: 0.3, pts: [[124, 200], [144, 200]] },
+        { at: 1.0, pts: [[276, 200], [296, 200], [296, 68], [320, 68]] },
+        { at: 1.4, pts: [[296, 158], [320, 158]] },
+        { at: 1.2, pts: [[296, 200], [296, 355], [320, 355]] },
+        { at: 2.3, pts: [[444, 158], [470, 158]] },
+        { at: 2.5, pts: [[382, 186], [382, 240]] },
+        { at: 3.0, pts: [[525, 186], [525, 222]] },
+      ].map((w) => ({ ...w, L: pathLen(w.pts), line: el("polyline", { class: "a-trace", points: "" }) }));
+      const dots = W.map(() => el("circle", { r: 3.5, class: "a-acc-fill" }));
+      const out = txt(300, 22, "", "a-label a-acc", "middle");
+      return (t) => {
+        N.forEach((n) => n.parts.forEach((e) => e.setAttribute("opacity", ease(seg(t, n.at, n.at + 0.4)).toFixed(3))));
+        W.forEach((w, i) => {
+          const f = ease(seg(t, w.at, w.at + 0.5));
+          const L = w.L, d = f * L[L.length - 1];
+          const q = w.pts.filter((_, k) => L[k] <= d); if (f > 0) { const a = along(w.pts, L, f); q.push([a.x, a.y]); }
+          w.line.setAttribute("points", f > 0 ? pts2d(q) : "");
+          // a pulse keeps running along each powered rail
+          const on = f >= 1, a = along(w.pts, L, (t * 0.6 + i * 0.17) % 1);
+          dots[i].setAttribute("cx", a.x.toFixed(1)); dots[i].setAttribute("cy", a.y.toFixed(1));
+          dots[i].setAttribute("opacity", on ? 1 : 0);
+        });
+        out.textContent = t < 1.2 ? "battery in, protected" : t < 2.4 ? "two 5 V rails, one for the Jetson" : t < 3.4 ? "3.3 V for the IMU" : "every rail has a test point";
+      };
+    },
   };
 
-  const name = fig.dataset.anim, DUR = { "ball-beam": 3.4, thesis: 6, lane: 6, ros2: 8.6, iiot: 6, plc: 6.6, abb: 6, eeg: 7.2 }[name] || 5;
+  const name = fig.dataset.anim, DUR = { "ball-beam": 3.4, thesis: 6, lane: 6, ros2: 8.6, iiot: 6, plc: 6.6, abb: 6, eeg: 7.2, pcb: 4.2 }[name] || 5;
   if (!SCENES[name]) return;
   const draw = SCENES[name](DUR);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;

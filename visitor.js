@@ -6,7 +6,7 @@
     title: "Mechatronics engineer, from CAD to control.",
     lead: "Six years building medical devices and industrial machines, now a robotics engineer in Sydney. I design the hardware, write the firmware and tune the control.",
     tools: ["cad", "embedded", "controls", "robotics", "automation", "quality", "software", "mfg", "lab"],
-    projects: ["ball-beam", "thesis", "lane", "ros2", "iiot", "plc", "abb", "eeg"],
+    projects: ["ball-beam", "thesis", "lane", "pcb", "ros2", "iiot", "plc", "abb", "eeg"],
     skills: ["mechanical", "controls", "robotics", "embedded", "vision", "automation", "medical"],
     sections: ["work", "bring", "experience"],
   };
@@ -17,7 +17,7 @@
       name: "robotics",
       lead: "Robotics engineer at Prenten Robotics, working on a K9 quadruped’s sensors, network and localisation. At Macquarie I built mobile robots from chassis to navigation.",
       tools: ["robotics", "embedded", "software", "controls", "cad", "automation", "lab", "mfg", "quality"],
-      projects: ["thesis", "lane", "ros2", "ball-beam", "abb", "eeg", "iiot", "plc"],
+      projects: ["thesis", "lane", "ros2", "pcb", "ball-beam", "abb", "eeg", "iiot", "plc"],
       skills: ["robotics", "controls", "embedded", "vision", "mechanical", "automation", "medical"],
     },
     mechanical: {
@@ -26,7 +26,7 @@
       name: "mechanical design and CAD",
       lead: "Six years in SolidWorks, Creo and AutoCAD, taking medical devices and machines from concept through FEA and DFM to production.",
       tools: ["cad", "mfg", "quality", "embedded", "controls", "automation", "robotics", "software", "lab"],
-      projects: ["lane", "ball-beam", "abb", "thesis", "eeg", "plc", "ros2", "iiot"],
+      projects: ["lane", "ball-beam", "abb", "pcb", "thesis", "eeg", "plc", "ros2", "iiot"],
       skills: ["mechanical", "medical", "automation", "controls", "embedded", "robotics", "vision"],
       sections: ["experience", "work", "bring"],
     },
@@ -36,8 +36,19 @@
       name: "embedded software",
       lead: "Firmware for hardware I designed: control loops on a Teensy, a radio protocol on an 8-bit Arduino, and BLE and IoT nodes on ESP32 boards.",
       tools: ["embedded", "software", "lab", "controls", "robotics", "automation", "cad", "quality", "mfg"],
-      projects: ["ball-beam", "thesis", "eeg", "iiot", "lane", "ros2", "plc", "abb"],
+      projects: ["pcb", "ball-beam", "thesis", "eeg", "iiot", "lane", "ros2", "plc", "abb"],
       skills: ["embedded", "controls", "robotics", "vision", "automation", "mechanical", "medical"],
+      hero: "board",
+    },
+    hardware: {
+      short: "Hardware engineer",
+      title: "Hardware engineer, from schematic to test plan.",
+      name: "electronics hardware",
+      lead: "A control and power board for my rover, designed in KiCad from the datasheets up, with test points and a written in-circuit and functional test plan.",
+      tools: ["embedded", "lab", "cad", "software", "controls", "robotics", "automation", "quality", "mfg"],
+      projects: ["pcb", "ball-beam", "eeg", "iiot", "thesis", "lane", "ros2", "plc", "abb"],
+      skills: ["embedded", "controls", "robotics", "mechanical", "automation", "vision", "medical"],
+      hero: "board",
     },
     controls: {
       short: "Controls engineer",
@@ -45,7 +56,7 @@
       name: "controls",
       lead: "I measure the plant, model it, then tune on the hardware. My ball-beam model matched the real rig’s overshoot to within half a percent.",
       tools: ["controls", "embedded", "software", "robotics", "automation", "cad", "lab", "mfg", "quality"],
-      projects: ["ball-beam", "thesis", "lane", "iiot", "eeg", "plc", "ros2", "abb"],
+      projects: ["ball-beam", "thesis", "lane", "iiot", "pcb", "eeg", "plc", "ros2", "abb"],
       skills: ["controls", "embedded", "robotics", "vision", "automation", "mechanical", "medical"],
     },
     automation: {
@@ -54,7 +65,7 @@
       name: "PLC and automation",
       lead: "Omron PLC ladder logic with interlocks and an HMI, ABB robots programmed offline, and IIoT condition monitoring, after years designing special-purpose machines.",
       tools: ["automation", "controls", "embedded", "robotics", "software", "cad", "lab", "quality", "mfg"],
-      projects: ["plc", "abb", "iiot", "ros2", "ball-beam", "thesis", "lane", "eeg"],
+      projects: ["plc", "abb", "iiot", "ros2", "ball-beam", "thesis", "lane", "pcb", "eeg"],
       skills: ["automation", "controls", "embedded", "robotics", "mechanical", "vision", "medical"],
     },
     product: {
@@ -63,7 +74,7 @@
       name: "product development",
       lead: "Six years taking regulated medical devices and machines from concept to production: ISO 13485, ISO 14971 risk files, DFMEA, clinical trials with ENT surgeons and TGA documentation.",
       tools: ["quality", "cad", "mfg", "embedded", "lab", "controls", "software", "robotics", "automation"],
-      projects: ["eeg", "iiot", "ball-beam", "thesis", "lane", "plc", "abb", "ros2"],
+      projects: ["eeg", "iiot", "ball-beam", "pcb", "thesis", "lane", "plc", "abb", "ros2"],
       skills: ["medical", "mechanical", "embedded", "controls", "vision", "robotics", "automation"],
       sections: ["experience", "work", "bring"],
     },
@@ -156,6 +167,9 @@
     openBtn.textContent = tailored ? "Change" : "Tailor this page";
     resetBtn.hidden = !tailored;
     document.dispatchEvent(new CustomEvent("ks:order")); // the project shelf rebuilds in the new order
+    // Embedded and hardware roles see the circuit board in the hero; everyone else the robot
+    document.documentElement.dataset.hero = cfg.hero || "rover";
+    document.dispatchEvent(new CustomEvent("ks:hero"));
   }
 
   function load() { try { return migrate(JSON.parse(localStorage.getItem(KEY))) || null; } catch { return null; } }
