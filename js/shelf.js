@@ -13,7 +13,7 @@
   const view = q("[data-view]"), stage = q("[data-stage]"), index = q("[data-index]"), idot = q("[data-idot]");
   const capKind = q("[data-cap-kind]"), capTitle = q("[data-cap-title]"), capLine = q("[data-cap-line]");
   const openBtn = q("[data-open-project]");
-  const COPIES = 3, P = 1400; // three copies so the wrap happens out of sight; P matches the CSS perspective
+  const COPIES = 4, P = 1400; // four copies so the wrap happens out of sight, also on wide screens; P matches the CSS perspective
 
   /* ---------- projects, read from the cards ---------- */
   let items = [], tapes = [], N = 0, TOT = 0;
@@ -33,18 +33,44 @@
     });
   }
 
+  // one colour per kind of work, so the shelf reads by discipline at a glance (tokens in tokens.css)
+  const CAT = [[/control/i, "control"], [/robotics,|thesis|team of three/i, "robotics"], [/vision|machine learning|iiot/i, "vision"],
+               [/electronics|biosignal/i, "electronics"], [/industrial/i, "industrial"]];
+  const catOf = (it) => (CAT.find(([re]) => re.test(it.kind || it.field || "")) || [0, "control"])[1];
+  function legend() { // the colour key, next to the heading; only the kinds this shelf actually holds
+    const head = root.closest(".work")?.querySelector(".work__head"); if (!head) return;
+    head.querySelector(".shelf__legend")?.remove();
+    const NAMES = { control: "Control", robotics: "Robotics", vision: "Vision and ML", electronics: "Electronics", industrial: "Industrial" };
+    const have = new Set(items.map(catOf)), ul = document.createElement("ul");
+    ul.className = "shelf__legend"; ul.setAttribute("aria-label", "Show projects by kind");
+    Object.keys(NAMES).filter((k) => have.has(k)).forEach((k) => {
+      const li = document.createElement("li"), bt = document.createElement("button");
+      li.dataset.cat = k; bt.type = "button"; bt.textContent = NAMES[k];
+      // each press turns the shelf to the next project of this kind
+      bt.addEventListener("click", () => {
+        const from = active < 0 ? 0 : active;
+        for (let j = 1; j <= N; j++) { const i = (from + j) % N; if (catOf(items[i]) === k) { jumpTo(i); break; } }
+      });
+      li.append(bt); ul.append(li);
+    });
+    head.append(ul);
+  }
   function build() {
-    items = read(); N = items.length; TOT = N * COPIES;
+    items = read(); N = items.length; TOT = N * COPIES; legend();
     stage.textContent = ""; tapes = [];
     for (let c = 0; c < COPIES; c++) items.forEach((it, i) => {
       const el = document.createElement("div");
-      el.className = "tape";
+      el.className = "tape"; el.dataset.cat = catOf(it);
       el.innerHTML = `<div class="tape__face tape__spine tone-${i % 3}"><span class="tape__no">${String(i + 1).padStart(2, "0")}</span><span class="tape__name"></span><span class="tape__field"></span></div>
-        <div class="tape__face tape__cover"><span class="tape__pic"><img alt="" decoding="async"><img alt="" decoding="async" class="is-back"></span><span class="tape__ct"><span class="tape__ctt"></span><span class="tape__n"></span></span></div>`;
+        <div class="tape__face tape__cover"><span class="tape__pic"><img alt="" decoding="async"><img alt="" decoding="async" class="is-back"></span><span class="tape__ct"><span class="tape__ctt"></span><span class="tape__n"></span></span></div>
+        <div class="tape__face tape__side" aria-hidden="true"><span class="tape__pic"><img alt="" decoding="async"></span><span class="tape__ct"><span class="tape__ctt"></span></span></div>`;
       el.querySelector(".tape__name").textContent = it.short;
       el.querySelector(".tape__field").textContent = it.field;
       el.querySelector(".tape__ctt").textContent = it.title;
       const im = el.querySelector("img"); im.src = it.src; im.width = it.w; im.height = it.h;
+      // books right of the open one turn their other side to the viewer: show the cover there too
+      const sd = el.querySelector(".tape__side"); sd.querySelector(".tape__ctt").textContent = it.title;
+      const si = sd.querySelector("img"); si.src = it.src; si.width = it.w; si.height = it.h;
       if (it.photos.length > 1) el.querySelector(".tape__n").textContent = `1 / ${it.photos.length}`;
       const v = c * N + i;
       stage.append(el);
@@ -71,11 +97,22 @@
   function measure() {
     const probe = document.createElement("div"); probe.style.cssText = "position:absolute;height:var(--H)";
     view.append(probe); H = probe.getBoundingClientRect().height; probe.remove();
-    ws = H * 0.17; d = H * 0.74; gap = H * 0.035; W = view.clientWidth;
-    U = H * (W < 768 ? 1.05 : 1.3);
+    ws = H * 0.19; d = H * 0.74; gap = H * 0.035; W = view.clientWidth;
+    // the arc spreads to about the width of the section on wide screens, not only with the height
+    U = W < 768 ? H * 1.05 : Math.max(H * 1.3, W * 0.4);
+    // each project shows once: only the nearest copy of each tape is drawn, so on wide screens the nine
+    // spines spread further apart to fill the arc instead of repeating
     // screen x along the arc is the integral of the depth scale, so spines pack tighter as they recede
     XS.length = 0; let acc = 0;
-    for (let u = 0; u <= U * 3; u += 2) { XS.push(acc); acc += 2 / (1 + Math.pow(u / U, 1.6)); }
+    for (let u = 0; u <= U * 4; u += 2) { XS.push(acc); acc += 2 / (1 + Math.pow(u / U, 1.6)); }
+    // all N spines must be on screen at once: pick the widest gap that still puts the outermost spine
+    // inside the section (clear of the arrows and the edge fade)
+    if (N > 1 && W >= 768) {
+      const rMax = Math.floor(N / 2), lim = W / 2 - Math.max(ws, W * 0.07);
+      let lo = 0, hi = ws * 0.6;
+      for (let k = 0; k < 24; k++) { const m = (lo + hi) / 2; gap = m; if (xsc(F(rMax)) <= lim) lo = m; else hi = m; }
+      gap = lo;
+    }
     stage.style.setProperty("--ws", ws + "px"); stage.style.setProperty("--d", d + "px");
   }
   const rel = (v, x) => { let r = (((v - x) % TOT) + TOT) % TOT; if (r >= TOT / 2) r -= TOT; return r; };
@@ -106,6 +143,7 @@
   }
   function setActive(i, dir) {
     if (i === active) return; active = i; const it = items[i];
+    root.dataset.cat = catOf(it);
     swap(capKind, it.kind, dir); swap(capTitle, it.title, dir); swap(capLine, it.line, dir);
     index.querySelectorAll("button").forEach((b, k) => b.toggleAttribute("aria-current", k === i));
   }
@@ -220,8 +258,9 @@
       const r = rel(tp.v, s), ar = Math.abs(r);
       const o = ss(Math.max(0, 1 - ar)); // 0 spine, 1 cover
       const u = F(r);
-      if (Math.abs(u) > U * 1.95) { tp.el.style.visibility = "hidden"; continue; }
+      if (ar > N / 2 + 0.01) { tp.el.style.visibility = "hidden"; continue; }
       tp.el.style.visibility = "";
+      tp.el.style.opacity = Math.min(1, (N / 2 + 0.01 - ar) / 0.5).toFixed(3); // fades only while it wraps to the other end
       const lift = tp.v === hover && ar > 0.5 && !isOpen ? 1 : 0;
       tp.lift += (lift - tp.lift) * (reduce ? 1 : 1 - Math.exp(-dt * 12));
       if (Math.abs(lift - tp.lift) > 1e-3) moving = true;

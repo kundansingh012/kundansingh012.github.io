@@ -11,6 +11,15 @@
     sections: ["work", "bring", "experience"],
   };
   const FIELDS = {
+    mechatronics: {
+      short: "Mechatronics engineer",
+      title: "Mechatronics engineer, from CAD to control.",
+      name: "mechatronics",
+      lead: "The whole machine: the lane robot’s chassis in SolidWorks, its control board in KiCad, and the firmware and control loops that run it. Six years in medical devices and industrial machines before that.",
+      tools: ["cad", "embedded", "software", "controls", "robotics", "mfg", "automation", "lab", "quality"],
+      projects: ["lane", "pcb", "ball-beam", "thesis", "ros2", "abb", "iiot", "plc", "eeg"],
+      skills: ["mechanical", "embedded", "controls", "robotics", "vision", "automation", "medical"],
+    },
     robotics: {
       short: "Robotics engineer",
       title: "Robotics engineer, from chassis to navigation.",
@@ -123,6 +132,18 @@
   const steps = [...dlg.querySelectorAll("[data-step]")];
   const stepLabel = $("[data-step-label]", dlg);
   const back = $("[data-back]", dlg);
+  // A way back into the questions where people look: a button in the top bar (in the Menu sheet on phones).
+  // The bar further down the page stays as well.
+  const navList = $(".nav__links");
+  const navLi = document.createElement("li"); navLi.className = "nav__role";
+  const navBtn = document.createElement("button"); navBtn.type = "button"; navBtn.className = "nav__rolebtn";
+  navLi.append(navBtn);
+  const contactLi = navList && $(".btn", navList)?.closest("li");
+  if (navList) navList.insertBefore(navLi, contactLi || null);
+  // phones: the top bar has no room, so the same button heads the Menu sheet
+  const sheet = $("#menu-all");
+  const sheetBtn = document.createElement("button"); sheetBtn.type = "button"; sheetBtn.className = "nav__rolebtn nav__rolebtn--sheet";
+  if (sheet) sheet.prepend(sheetBtn);
 
   function reorder(container, attr, order) {
     if (!container) return;
@@ -165,6 +186,15 @@
     const tailored = !!((f && f.name) || ind);
     status.textContent = tailored ? `Showing ${what} first.` : "See the work most relevant to you first.";
     openBtn.textContent = tailored ? "Change" : "Tailor this page";
+    for (const bt of [navBtn, sheetBtn]) {
+      bt.innerHTML = "";
+      const main = document.createElement("span"), act = document.createElement("span");
+      main.textContent = f && f.short ? `Hiring for: ${f.short}` : "Hiring? Pick the role";
+      act.className = "nav__roleact"; act.textContent = f && f.short ? "Change" : "";
+      bt.append(main); if (act.textContent) bt.append(act);
+      bt.dataset.short = f && f.short ? "Change role" : "Pick role"; // the label on mid-size screens
+      bt.setAttribute("aria-label", f && f.short ? `Hiring for ${f.short}. Change the role` : "Pick the role you are hiring for");
+    }
     resetBtn.hidden = !tailored;
     document.dispatchEvent(new CustomEvent("ks:order")); // the project shelf rebuilds in the new order
     // Embedded and hardware roles see the circuit board in the hero; everyone else the robot
@@ -205,6 +235,8 @@
   dlg.addEventListener("cancel", () => { const s = load(); if (!s) save({ skip: true }); }); // Esc counts as skip
   dlg.addEventListener("click", (e) => { if (e.target === dlg) { dlg.close(); const s = load(); if (!s) save({ skip: true }); } }); // click outside
   openBtn.addEventListener("click", ask);
+  navBtn.addEventListener("click", ask);
+  sheetBtn.addEventListener("click", ask);
   resetBtn.addEventListener("click", () => { form.reset(); done({ skip: true }); });
 
   const saved = load();

@@ -1,4 +1,4 @@
-@import url("tokens.css?v=dec75b07");
+@import url("tokens.css?v=cc377d35");
 
 /* Phase 1: static foundation. Nothing in this file moves; motion arrives in Phase 3. */
 
@@ -1228,3 +1228,74 @@ section[id], .skills, .skill h3 { scroll-margin-top: calc(var(--navh) + 12px); }
 .paper { padding-block: var(--space-2xl); }
 .exp { padding-top: var(--space-2xl); }
 .exp__edu { border-top: 0; padding-top: 0; margin-top: var(--space-lg); color: var(--text-secondary); }
+
+/* ---------- Projects shelf: the whole block (heading, shelf, caption, button, numbers) fits one screen under the nav,
+   and the arc runs edge to edge on wide screens ---------- */
+@media (min-width: 48.01rem) {
+  .work.has-shelf { scroll-snap-align: start; scroll-margin-top: var(--navh); min-height: calc(100svh - var(--navh));
+    padding-block: var(--space-md); display: flex; flex-direction: column; justify-content: center; }
+  .shelf { --H: clamp(200px, min(calc(100svh - var(--navh) - 350px - 4vw), 30vw), 540px); }
+  .shelf__view { -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+  .shelf__view::after { width: min(100%, calc(var(--H) * 5)); }
+  /* heading and its line share one row; the caption runs wider so it takes two or three lines, not four */
+  .work.has-shelf .work__head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-md); row-gap: 0; max-width: none; }
+  .work.has-shelf .work__head h2 { font-size: var(--text-2xl); }
+  .shelf__cap .shelf__ln { width: min(100%, 60rem); }
+  .shelf__line { min-height: calc(var(--text-sm) * 1.6 * 2); }
+  .shelf__index { margin-top: var(--space-xs); }
+}
+
+/* ---------- Project shelf colour: each spine carries its discipline colour, names larger and easier to read ---------- */
+.tape[data-cat="control"], .shelf[data-cat="control"] { --cat: var(--cat-control); }
+.tape[data-cat="robotics"], .shelf[data-cat="robotics"] { --cat: var(--cat-robotics); }
+.tape[data-cat="vision"], .shelf[data-cat="vision"] { --cat: var(--cat-vision); }
+.tape[data-cat="electronics"], .shelf[data-cat="electronics"] { --cat: var(--cat-electronics); }
+.tape[data-cat="industrial"], .shelf[data-cat="industrial"] { --cat: var(--cat-industrial); }
+.tape__spine { border-top: calc(var(--ws) * 0.07) solid var(--cat, var(--accent));
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--cat, var(--accent)) 16%, transparent), transparent 70%); }
+.tape__no { display: grid; place-items: center; min-width: calc(var(--ws) * 0.62); padding: calc(var(--ws) * 0.05) 0;
+  border-radius: 2px; background: var(--cat, var(--accent)); color: var(--accent-ink); font-weight: 600; font-size: calc(var(--ws) * 0.24); }
+.tape__name { font-size: calc(var(--ws) * 0.4); font-weight: 600; letter-spacing: 0; }
+.tape__field { display: none; } /* the caption under the shelf names the kind of work; the spine keeps its length for the name */
+.tape__ct { border-top-color: var(--cat, var(--accent)); }
+.shelf__cap [data-cap-kind] { color: var(--cat, var(--text-muted)); }
+.shelf__index .shelf__dot { background: var(--cat, var(--accent)); }
+.shelf__legend { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); list-style: none; margin: 0 0 0 auto; padding: 0;
+  font-size: var(--text-xs); color: var(--text-secondary); }
+.shelf__legend li { display: contents; }
+.shelf__legend button { display: inline-flex; align-items: center; gap: 0.45em; padding: 0.3em 0.6em; margin: -0.3em -0.6em;
+  border: 1px solid transparent; border-radius: 999px; background: none; color: inherit; font: inherit; cursor: pointer;
+  transition: color 0.15s, border-color 0.15s; }
+.shelf__legend button::before { content: ""; width: 0.75em; height: 0.75em; border-radius: 2px; background: var(--cat); }
+.shelf__legend button:hover { color: var(--text-primary); border-color: var(--cat); }
+.shelf__legend button:focus-visible { outline: 2px solid var(--cat); outline-offset: 2px; }
+.shelf__legend [data-cat="control"] { --cat: var(--cat-control); }
+.shelf__legend [data-cat="robotics"] { --cat: var(--cat-robotics); }
+.shelf__legend [data-cat="vision"] { --cat: var(--cat-vision); }
+.shelf__legend [data-cat="electronics"] { --cat: var(--cat-electronics); }
+.shelf__legend [data-cat="industrial"] { --cat: var(--cat-industrial); }
+@media (max-width: 48rem) { .shelf__legend { margin: var(--space-xs) 0 0; } }
+/* one type voice on the shelf: names in capitals like book spines, numbers and the kind line in the same face */
+.tape__name { text-transform: uppercase; font-size: calc(var(--ws) * 0.35); letter-spacing: 0.02em; }
+.tape__no, .shelf__cap [data-cap-kind] { font-family: var(--font-display); }
+.shelf__cap [data-cap-kind] { font-weight: 500; letter-spacing: 0; }
+
+/* ---------- Role picker in the top bar (in the Menu sheet on small screens) ---------- */
+.nav__rolebtn { display: inline-flex; align-items: center; gap: 0.5em; padding: 0.55em 1em; border: 1px solid var(--accent);
+  border-radius: 999px; background: transparent; color: var(--text-primary); font: inherit; font-size: var(--text-sm); cursor: pointer;
+  white-space: nowrap; transition: background-color 0.15s, color 0.15s; }
+.nav__rolebtn::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.nav__rolebtn:hover { background: var(--accent); color: var(--accent-ink); }
+.nav__rolebtn:hover::before { background: var(--accent-ink); }
+.nav__rolebtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 56rem) { .nav__role { display: none; } }
+@media (min-width: 56.01rem) and (max-width: 72rem) { .nav__role .nav__rolebtn > span { display: none; } .nav__role .nav__rolebtn::after { content: attr(data-short); } }
+.nav__roleact { padding-left: 0.6em; margin-left: 0.1em; border-left: 1px solid var(--rule-strong); color: var(--accent); font-weight: 500; }
+.nav__rolebtn:hover .nav__roleact { color: var(--accent-ink); border-color: currentColor; }
+.nav__rolebtn--sheet { display: flex; width: 100%; justify-content: center; margin-bottom: var(--space-md); }
+
+/* the cover again on the book's other side, for the books right of the open one */
+.tape__side { width: var(--d); left: calc(var(--d) / -2); transform: rotateY(-90deg) translateZ(calc(var(--ws) / 2));
+  display: grid; grid-template-rows: minmax(0, 1fr) auto; background: var(--bg-surface); border: 1px solid var(--rule-strong); }
+.tape__side .tape__ct { border-top-color: var(--cat, var(--accent)); }

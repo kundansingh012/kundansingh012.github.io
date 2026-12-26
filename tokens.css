@@ -40,6 +40,12 @@
   --sky-ink: #F2F0EC;
   /* Diagram colours on project pages: blue tape and water, UV lamp */
   --tape-blue: #3B82C4;
+  /* project shelf: one colour per kind of work */
+  --cat-control: #FF5A1F;
+  --cat-robotics: #2FB5A3;
+  --cat-vision: #9B7BF2;
+  --cat-electronics: #4C93D9;
+  --cat-industrial: #E8A93A;
   --uv-violet: #8E6BF0;
 
   /* Type: Archivo display, IBM Plex Sans body, IBM Plex Mono labels */
