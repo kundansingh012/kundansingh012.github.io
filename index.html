@@ -12,8 +12,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=433bcdd0">
-<script src="visitor.js?v=c7c382af" defer></script>
+<link rel="stylesheet" href="site.css?v=402b97fe">
+<script src="visitor.js?v=3d743f8a" defer></script>
 <script src="js/rover-model.js?v=b7d424cb"></script>
 <script src="js/stage.js?v=d7d63c71" defer></script>
 <script src="js/shelf.js?v=55810383" defer></script>
@@ -24,6 +24,12 @@
 <script src="js/hero-fit.js?v=69cb0b59" defer></script>
 <script src="js/skillstage.js?v=a4c1b64e" defer></script>
 <script src="js/nav.js?v=4ef88507" defer></script>
+<script src="js/vendor/gsap.min.js?v=5e6e6cba" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js?v=00a3e5c7" defer></script>
+<script src="js/vendor/SplitText.min.js?v=253d6559" defer></script>
+<script src="js/vendor/lenis.min.js?v=81fb34b5" defer></script>
+<script src="js/motion.js?v=35866b4b" defer></script>
+<script src="js/mhero.js?v=9f9507da" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -45,7 +51,7 @@
 </header>
 
 <main id="main">
-  <section class="stage" data-stage data-board-src="js/board-model.js?v=04a5ab40" aria-labelledby="home-title">
+  <section class="stage" data-stage data-board-src="js/board-model.js?v=04a5ab40" data-part-src="js/part3d.js?v=df86ea0e" aria-labelledby="home-title">
     <div class="stage__pin">
       <div class="stage__view" data-view>
         <img class="stage__poster" src="rover-poster.webp" alt="My lane-following robot, exploded from its SolidWorks assembly" width="1200" height="960">
@@ -134,7 +140,7 @@
         <div class="chips">
           <label><input type="radio" name="field" value="mechatronics"><span>Mechatronics engineer</span></label>
           <label><input type="radio" name="field" value="robotics"><span>Robotics engineer</span></label>
-          <label><input type="radio" name="field" value="mechanical"><span>Mechanical design engineer</span></label>
+          <label><input type="radio" name="field" value="mechanical"><span>Mechanical engineer</span></label>
           <label><input type="radio" name="field" value="embedded"><span>Embedded engineer</span></label>
           <label><input type="radio" name="field" value="hardware"><span>Hardware engineer</span></label>
           <label><input type="radio" name="field" value="controls"><span>Controls engineer</span></label>

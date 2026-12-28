@@ -30,12 +30,18 @@
       skills: ["robotics", "controls", "embedded", "vision", "mechanical", "automation", "medical"],
     },
     mechanical: {
-      short: "Mechanical design engineer",
-      title: "Mechanical design engineer, from CAD to production.",
+      short: "Mechanical engineer",
+      title: "Mechanical engineer, from concept to manufactured product.",
       name: "mechanical design and CAD",
-      lead: "Six years in SolidWorks, Creo and AutoCAD, taking medical devices and machines from concept through FEA and DFM to production.",
-      tools: ["cad", "mfg", "quality", "embedded", "controls", "automation", "robotics", "software", "lab"],
-      projects: ["lane", "ball-beam", "abb", "pcb", "thesis", "eeg", "plc", "ros2", "iiot"],
+      lead: "Six years designing regulated medical devices and machines in SolidWorks and Creo: drawing packages with GD&T, DFMEA and FAI, moulded, cast and machined parts taken to production, and test jigs to prove them.",
+      tools: ["cad", "mfg", "quality", "lab", "embedded", "controls", "automation", "robotics", "software"],
+      projects: ["lane", "ball-beam", "pcb", "abb", "eeg", "thesis", "ros2", "plc", "iiot"],
+      // a mechanical engineer for medical devices: one intro that says both, instead of the industry line added on
+      by: { medical: {
+        lead: "Six years designing medical devices and machines under ISO 13485 and ISO 14971: SolidWorks and Creo models, GD&T drawing packages, DFMEA and FAI, moulded and machined parts taken to production, and test jigs to prove them.",
+        projects: ["lane", "ball-beam", "eeg", "pcb", "abb", "thesis", "ros2", "plc", "iiot"],
+        hero: "story",
+      } },
       skills: ["mechanical", "medical", "automation", "controls", "embedded", "robotics", "vision"],
       sections: ["experience", "work", "bring"],
     },
@@ -170,7 +176,9 @@
       if (ind.sections) cfg.sections = ind.sections;
     }
     if (extra && f && f.short) cfg.title = `${f.short} ${ind.phrase}.`;
-    if (extra) cfg.lead = `${cfg.lead} ${ind.line}`;
+    const by = f && f.by && f.by[state.industry];
+    if (by) { if (by.lead) cfg.lead = by.lead; if (by.projects) cfg.projects = by.projects; if (by.hero) cfg.hero = by.hero; }
+    else if (extra) cfg.lead = `${cfg.lead} ${ind.line}`;
     reorder($("[data-cards]"), "data-slug", cfg.projects);
     reorder($("[data-skills]"), "data-skill", cfg.skills);
     sections(cfg.sections);
@@ -202,7 +210,15 @@
     document.dispatchEvent(new CustomEvent("ks:hero"));
   }
 
-  function load() { try { return migrate(JSON.parse(localStorage.getItem(KEY))) || null; } catch { return null; } }
+  function load() {
+    // A link can set the role, so an application can point straight at the right view:
+    // index.html?role=mechanical&industry=medical
+    try {
+      const q = new URLSearchParams(location.search), f = q.get("role");
+      if (f && FIELDS[f]) { const st = { field: f, industry: INDUSTRIES[q.get("industry")] ? q.get("industry") : "any" }; localStorage.setItem(KEY, JSON.stringify(st)); return st; }
+    } catch {}
+    try { return migrate(JSON.parse(localStorage.getItem(KEY))) || null; } catch { return null; }
+  }
   function save(state) { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
 
   function show(n) {
