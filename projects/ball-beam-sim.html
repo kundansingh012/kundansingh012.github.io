@@ -12,8 +12,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../site.css?v=402b97fe">
-<script src="anim.js?v=c415b2e9" defer></script>
+<link rel="stylesheet" href="../site.css?v=aac64ee7">
+<script src="anim.js?v=ebc410ed" defer></script>
 <script src="../js/explore.js?v=97125336" defer></script>
 <script src="../js/nav.js?v=4ef88507" defer></script>
 </head>
@@ -48,6 +48,7 @@
         <figcaption id="rig-cap" class="visually-hidden">Live model of the ball-beam rig running the firmware’s cascaded PID controller.</figcaption>
         <div class="rig__stage">
           <canvas id="rig" tabindex="0" role="img" aria-label="Ball-beam model. Arrow keys move the target by 5 mm."></canvas>
+          <p class="rig__hint" aria-hidden="true"><span class="rig__hintdot"></span>Interactive: drag the ball, click the beam, drag around it to turn</p>
           <p class="rig__fallback">The live model needs JavaScript. The measured run is in the table below.</p>
         </div>
         <dl class="rig__read" aria-live="off">
@@ -138,5 +139,6 @@
 <script src="../js/sim/ballbeam-cad.js?v=6c052aaf" defer></script>
 <script src="../js/sim/rig3d.js?v=7f84665b" defer></script>
 <script src="../js/sim/ballbeam.js?v=0b275b36" defer></script>
+<script>(()=>{const s=document.querySelector(".rig__stage"),h=s&&s.querySelector(".rig__hint");if(!h)return;const off=()=>h.classList.add("is-gone");s.addEventListener("pointerdown",off,{once:true});s.addEventListener("keydown",off,{once:true});})();</script>
 </body>
 </html>

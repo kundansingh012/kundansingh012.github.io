@@ -12,8 +12,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../site.css?v=402b97fe">
-<script src="anim.js?v=c415b2e9" defer></script>
+<link rel="stylesheet" href="../site.css?v=aac64ee7">
+<script src="anim.js?v=ebc410ed" defer></script>
 <script src="../js/explore.js?v=97125336" defer></script>
 <script src="../js/nav.js?v=4ef88507" defer></script>
 <script src="../js/vendor/gsap.min.js?v=5e6e6cba" defer></script>
@@ -78,8 +78,9 @@
           <figure class="anim" data-anim="ball-beam">
             <div class="anim__stage"></div>
             <figcaption class="label">Drawn from the measured step: 0 to 40 mm, 72% overshoot, settling in about 3 s.</figcaption>
-            <button type="button" class="anim__replay" data-replay hidden>Replay</button>
+            <button type="button" class="anim__replay" data-replay hidden>Pause</button>
           </figure>
+          <a class="anim__try" href="ball-beam-sim.html"><span class="anim__trytag">Interactive</span><span><strong>Try it yourself.</strong> Run my controller live: set a target, flick or drag the ball and change the gains.</span><span aria-hidden="true" class="anim__tryarrow">→</span></a>
         </div>
       </section>
       <section class="proj__sec" aria-labelledby="res">

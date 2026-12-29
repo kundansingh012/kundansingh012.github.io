@@ -1,5 +1,5 @@
 // Opening animation on each project page: a short animated diagram of what the project does.
-// Plays once when the page opens (with a Replay button); people who reduce motion see the last frame.
+// Loops while it is on screen, with a Pause button; people who reduce motion see the last frame and can press Play.
 (() => {
   const fig = document.querySelector("[data-anim]");
   if (!fig) return;
@@ -326,15 +326,24 @@
   const draw = SCENES[name](DUR);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const btn = fig.querySelector("[data-replay]");
-  let start = 0, raf = 0;
+  const HOLD = 2.5; // seconds the finished diagram stays up before it plays again
+  let start = 0, raf = 0, paused = reduce, shown = false;
   function tick(now) {
     if (!start) start = now;
-    const t = (now - start) / 1000;
+    let t = (now - start) / 1000;
+    if (t > DUR + HOLD) { start = now; t = 0; }
     draw(Math.min(t, DUR));
-    raf = t < DUR ? requestAnimationFrame(tick) : 0;
+    raf = requestAnimationFrame(tick);
   }
-  function play() { cancelAnimationFrame(raf); start = 0; raf = requestAnimationFrame(tick); }
-  if (reduce) draw(DUR); else play();
-  if (btn) { btn.hidden = false; btn.addEventListener("click", play); }
+  const run = () => { if (!raf && !paused && shown && !document.hidden) { start = 0; raf = requestAnimationFrame(tick); } };
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+  draw(reduce ? DUR : 0);
+  new IntersectionObserver(([e]) => { shown = e.isIntersecting; if (shown) run(); else stop(); }, { threshold: 0.25 }).observe(fig);
+  document.addEventListener("visibilitychange", () => (document.hidden ? stop() : run()));
+  if (btn) {
+    const label = () => { btn.textContent = paused ? "Play" : "Pause"; btn.setAttribute("aria-pressed", String(paused)); };
+    btn.hidden = false; label();
+    btn.addEventListener("click", () => { paused = !paused; label(); paused ? stop() : run(); });
+  }
   fig.classList.add("is-live");
 })();
