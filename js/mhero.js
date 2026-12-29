@@ -113,9 +113,9 @@
         <p>SolidWorks and Creo models, GD&amp;T drawings and DFM reviews on moulded, cast and machined parts.</p>
       </li>
       <li class="mcard">
-        <p class="mcard__n">02 Risk</p>
+        <p class="mcard__n">02 Compliance</p>
         <svg class="mcard__art mcard__risk" viewBox="0 0 240 110" aria-hidden="true"><rect x="30" y="8" width="32" height="18" rx="3" class=""/><rect x="66" y="8" width="32" height="18" rx="3" class=""/><rect x="102" y="8" width="32" height="18" rx="3" class=""/><rect x="138" y="8" width="32" height="18" rx="3" class=""/><rect x="174" y="8" width="32" height="18" rx="3" class="warm"/><rect x="30" y="30" width="32" height="18" rx="3" class=""/><rect x="66" y="30" width="32" height="18" rx="3" class=""/><rect x="102" y="30" width="32" height="18" rx="3" class=""/><rect x="138" y="30" width="32" height="18" rx="3" class="hot"/><rect x="174" y="30" width="32" height="18" rx="3" class="warm"/><rect x="30" y="52" width="32" height="18" rx="3" class=""/><rect x="66" y="52" width="32" height="18" rx="3" class=""/><rect x="102" y="52" width="32" height="18" rx="3" class="warm"/><rect x="138" y="52" width="32" height="18" rx="3" class="warm"/><rect x="174" y="52" width="32" height="18" rx="3" class="warm"/><rect x="30" y="74" width="32" height="18" rx="3" class=""/><rect x="66" y="74" width="32" height="18" rx="3" class="warm"/><rect x="102" y="74" width="32" height="18" rx="3" class="warm"/><rect x="138" y="74" width="32" height="18" rx="3" class="warm"/><rect x="174" y="74" width="32" height="18" rx="3" class="warm"/><text x="0" y="56" transform="rotate(-90 10 52)">Severity</text><text x="110" y="106">Occurrence</text></svg>
-        <h3>Quality and risk</h3>
+        <h3>Quality and compliance</h3>
         <p>DFMEA and PFMEA, ISO 14971 risk files, FAI, QCP and IIP, under ISO 13485.</p>
       </li>
       <li class="mcard">
