@@ -102,3 +102,13 @@
   --stage-shade-soft: rgb(12 12 13 / 0.36);
   --signal: #FF5A1F;
 }
+
+/* Snap the fluid spacing tokens to the 4px grid where the browser supports round(); others keep the clamp. */
+@supports (width: round(nearest, 1px, 4px)) {
+  :root {
+    --space-xl: round(nearest, clamp(2rem, 1.6rem + 1.6vw, 3rem), 4px);
+    --space-2xl: round(nearest, clamp(3rem, 2.2rem + 3.2vw, 5rem), 4px);
+    --space-3xl: round(nearest, clamp(4.5rem, 3rem + 6vw, 9rem), 4px);
+    --gutter: round(nearest, clamp(1.25rem, 0.25rem + 4vw, 6rem), 4px);
+  }
+}
